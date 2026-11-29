@@ -233,7 +233,6 @@ function vroundEnd(){
     <p class="vx-how">${pct === 1 ? 'Flawless round!' : pct >= .8 ? 'Great round!' : 'Keep going – the next round will help you remember.'}</p>
     ${last ? '<button class="btn" id="vxNext" type="button">BACK TO FLASHCARDS 🃏</button>'
       : `<button class="btn" id="vxNext" type="button">NEXT: ROUND ${VG.i + 2} · ${VROUNDS[VG.i + 1].name} ▶</button>`}</section>`);
-  if (pct === 1) confetti(80);
   $('#vxNext').onclick = () => {
     if (last){ VG = null; return vrender(); }
     if (VG.practice){ VG = { i: VG.i + 1, practice: true }; return vintro(); }
@@ -248,8 +247,8 @@ function vfinish(){
   VS.phase = 'done'; VS.sid = VS.sid || makeSid(); vsave(); VG = null;
   vsend();
   vdone(true);
-  if (score === total){ confetti(); sfx('win'); } else sfx('ok');
-  setTimeout(() => { if (!checkRank()) checkBadges(); }, 2200);
+  if (score === total) sfx('win'); else sfx('ok'); // không pháo giấy che điểm
+  setTimeout(checkRewards, 2200); // lên hạng / thành tựu = toast nhỏ
 }
 function vdone(fresh){
   const R = VS.r1, z = missionXP(VS);

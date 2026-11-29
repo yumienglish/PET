@@ -252,7 +252,8 @@ const LESSONS = {
       /* Bài 7 (sách Ex 10) – NGHE rồi điền thì + động từ (bỏ động từ cho sẵn) */
       { id: '10', type: 'text', track: 'u5-ex10',
         title: 'What’s he doing?',
-        how: 'Listen to the conversation and write the missing words: the verb in the present simple or present continuous. Some gaps need more than one word.',
+        how: 'Listen and write the verb: present simple or present continuous. Some gaps need more than one word.',
+        howVi: 'Nghe và viết động từ ở thì hiện tại đơn hoặc hiện tại tiếp diễn. Có chỗ cần hơn 1 từ.',
         paras: [
           { t: '<b>A</b> What <span class="exv">are you doing</span>?<br><b>B</b> I [[’m watching|am watching]] that man over there.<br><b>A</b> Oh yes! What [[’s he doing|is he doing]]?<br><b>B</b> I [[don’t know|do not know]].<br><b>A</b> [[Is he digging]]?<br><b>B</b> Yes, and now he [[’s jumping|is jumping]] up and down!',
             h: ['Việc B <b>đang</b> làm lúc nói.', 'Hỏi việc ông ấy <b>đang</b> làm. Nhớ trật tự câu hỏi (2 từ trở lên).', 'B không có thông tin → câu phủ định, động từ trạng thái.', 'Câu hỏi Yes/No về việc <b>đang</b> diễn ra. Bắt đầu bằng trợ động từ (3 từ).', '“now” → đang diễn ra lúc nói.'] },
@@ -319,7 +320,9 @@ const LESSONS = {
       /* Exercise 2 – ghi tên tranh */
       { id: '2', type: 'label', page: 'p.7',
         title: 'Label the pictures',
-        how: 'Label the pictures with the words in the box. Use <b>a</b>, <b>an</b> or a number with the countable nouns. Count the things in each picture. Use a plural form where necessary. Numbers 1–4 are topics.',
+        // 29/11: rút gọn hướng dẫn (học sinh ngại đọc) + dòng dịch nhỏ howVi
+        how: 'Use <b>a / an</b> or a number: <i>a sofa</i> · <i>two buses</i>.',
+        howVi: 'Đồ đếm được: a/an + số ít, hoặc số đếm + số nhiều (đếm trong tranh). Dòng số 1–4 ghi từ chủ đề.',
         box: ['bus', 'car', '~chair', 'boy', '{{drop of rain}}', '~{{furniture}}', 'people', '{{lorry}}', 'man', 'motorbike',
           '{{puddle}}', 'girl', 'weather', 'raincoat', 'sofa', '{{shelf}}', '~table', 'transport', 'umbrella', 'woman'],
         groups: [
@@ -501,7 +504,8 @@ const LESSONS = {
       /* Bài 3 (sách Ex 6, đổi thành nói về bản thân + ghi âm) */
       { id: '6', type: 'speak',
         title: 'Talk about yourself',
-        how: 'Finish each sentence about <b>you</b>. Say two or three things that are true for you. Use the -ing form, like the example. Record your answer.',
+        how: 'Finish each sentence about <b>you</b> with the -ing form, like the example. Record your answer.',
+        howVi: 'Nói 2–3 điều đúng về em, dùng dạng -ing như câu mẫu, rồi ghi âm.',
         prompts: [
           { lead: 'I like …', ex: 'I like meeting my friends, listening to music and kicking a ball.' },
           { lead: 'I’m not very good at …', ex: 'I’m not very good at singing, dancing or drawing.' },
@@ -513,7 +517,8 @@ const LESSONS = {
       /* Bài 4 (sách Ex 7) – V-ing + ✓/✗ (không chấm) */
       { id: '7', type: 'list', tick: true,
         title: 'What’s important to you?',
-        how: 'Complete the phrases with the -ing form of the verbs in the box. Then tap ✓ (important to you) or ✗ (not important).',
+        how: 'Complete with the -ing form of the verbs in the box. Then tap ✓ (important to you) or ✗ (not important).',
+        howVi: 'Điền dạng -ing của động từ trong khung, rồi bấm ✓ (quan trọng với em) hoặc ✗ (không quan trọng).',
         box: ['be', 'do', 'have', 'have', '{{own}}', 'spend'],
         examples: [ '[[having]] lots of friends' ],
         items: [

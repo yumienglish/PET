@@ -34,7 +34,7 @@ function sfx(kind){
 function paintSnd(){
   const b = $('#sndBtn'); if (!b) return;
   b.textContent = soundOn() ? '🔊' : '🔇';
-  b.title = soundOn() ? 'Tắt âm thanh' : 'Bật âm thanh';
+  b.title = soundOn() ? 'Sound off' : 'Sound on';
 }
 function initArena(){
   const b = $('#sndBtn');
@@ -57,12 +57,18 @@ function confetti(n){
   }
   document.body.appendChild(box); setTimeout(() => box.remove(), 5000);
 }
-// dòng nhắc nổi ở đầu màn hình, tự tắt
-function toast(html, ms = 4200){
+// dòng nhắc nhỏ ở cuối màn hình, tự tắt, không chặn bấm. Nhiều dòng → xếp hàng hiện lần lượt (không bao giờ chồng nhau)
+const TOASTQ = [];
+function toast(html, ms = 2800){
+  TOASTQ.push([html, ms]);
+  if (TOASTQ.length === 1) toastNext();
+}
+function toastNext(){
   let t = $('#toast');
   if (!t){ document.body.insertAdjacentHTML('beforeend', '<div class="toast" id="toast" role="status" hidden></div>'); t = $('#toast'); }
+  const [html, ms] = TOASTQ[0];
   t.innerHTML = html; t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
-  clearTimeout(toast.tm); toast.tm = setTimeout(() => { t.hidden = true; }, ms);
+  setTimeout(() => { t.hidden = true; TOASTQ.shift(); if (TOASTQ.length) setTimeout(toastNext, 250); }, ms);
 }
 
 /* ---------- Hình vẽ bằng ChatGPT (img/ai/<tên>.webp). Chưa có file → dùng giao diện cũ (emoji / CSS) ---------- */
@@ -173,83 +179,84 @@ function gameData(){
 }
 
 /* ---------- Thành tựu ---------- */
+// d = mô tả ngắn tiếng Anh
 const BADGES = [
-  { id: 'first', icon: '🎯', name: 'First Clear', vi: 'Hoàn thành mission đầu tiên', test: d => d.done.length >= 1 },
-  { id: 'flawless', icon: '💎', name: 'Flawless', vi: 'Đúng hết ngay lần nộp đầu', test: d => d.done.some(x => x.s.r1 && x.s.r1.total && x.s.r1.score === x.s.r1.total) },
-  { id: 'comeback', icon: '🔁', name: 'Comeback', vi: 'Lần 2 sửa đúng hết câu sai', test: d => d.done.some(x => x.s.r2 && x.s.r2.score === x.s.r2.total) },
-  { id: 'locked', icon: '🎧', name: 'Locked In', vi: 'Xong 1 mission mà không rời trang lần nào', test: d => d.done.some(x => !((x.s.r2 || x.s.r1 || {}).leaves)) },
-  { id: 'fire', icon: '🔥', name: 'On Fire', vi: 'Hoàn thành 3 tuần liên tiếp', test: d => d.maxStreak >= 3 },
-  { id: 'rush', icon: '⚡', name: 'Word Rush 10/10', vi: 'Đúng 10/10 trong Word Rush', test: d => d.rush.best >= 10 },
-  { id: 'vocab', icon: '📚', name: 'Vocab Hoarder', vi: 'Học được 50 từ mới', test: d => d.words >= 50 },
-  { id: 'gold', icon: '🥇', name: 'Gold Rank', vi: 'Lên hạng Gold', test: d => d.rank.i >= 2 },
+  { id: 'first', icon: '🎯', name: 'First Clear', d: 'Finish your first mission', test: d => d.done.length >= 1 },
+  { id: 'flawless', icon: '💎', name: 'Flawless', d: 'All correct on try 1', test: d => d.done.some(x => x.s.r1 && x.s.r1.total && x.s.r1.score === x.s.r1.total) },
+  { id: 'comeback', icon: '🔁', name: 'Comeback', d: 'Fix every mistake on try 2', test: d => d.done.some(x => x.s.r2 && x.s.r2.score === x.s.r2.total) },
+  { id: 'locked', icon: '🎧', name: 'Locked In', d: 'Finish without leaving the page', test: d => d.done.some(x => !((x.s.r2 || x.s.r1 || {}).leaves)) },
+  { id: 'fire', icon: '🔥', name: 'On Fire', d: '3 weeks in a row', test: d => d.maxStreak >= 3 },
+  { id: 'rush', icon: '⚡', name: 'Word Rush 10/10', d: '10/10 in Word Rush', test: d => d.rush.best >= 10 },
+  { id: 'vocab', icon: '📚', name: 'Vocab Hoarder', d: 'Learn 50 new words', test: d => d.words >= 50 },
+  { id: 'gold', icon: '🥇', name: 'Gold Rank', d: 'Reach Gold rank', test: d => d.rank.i >= 2 },
 ];
 const earnedBadges = d => BADGES.filter(b => b.test(d)).map(b => b.id);
 // hình huy chương img/ai/badge-1…8.webp theo thứ tự BADGES (chưa có → emoji)
 const badgeIcon = b => aiImg('badge-' + (BADGES.indexOf(b) + 1), 'bimg', b.icon);
 const coachImg = () => aiImg('coach', 'coach');
+// Thành tựu ở Lobby: gập thành 1 dòng "🏅 Achievements 2/8 ▸", mở ra là lưới icon nhỏ
 function badgesHtml(d){
   const got = earnedBadges(d);
-  return `<section class="card ach"><h2 class="sech">🏅 Achievements <span class="cnt">${got.length}/${BADGES.length}</span></h2>
+  return `<details class="card ach"><summary class="sech">🏅 Achievements <span class="cnt">${got.length}/${BADGES.length}</span><span class="chev">▸</span></summary>
     <div class="bgrid">${BADGES.map(b => { const on = got.includes(b.id);
-      return `<div class="bdg${on ? ' on' : ''}"><span class="bic">${badgeIcon(b)}${on ? '' : '<i class="blk">🔒</i>'}</span><b>${b.name}</b><small>${b.vi}</small></div>`; }).join('')}</div></section>`;
+      return `<div class="bdg${on ? ' on' : ''}"><span class="bic">${badgeIcon(b)}${on ? '' : '<i class="blk">🔒</i>'}</span><b>${b.name}</b><small>${b.d}</small></div>`; }).join('')}</div></details>`;
 }
-function overlay(html){
-  const ov = document.createElement('div'); ov.className = 'fxov';
-  ov.innerHTML = `<div class="fxcard">${html}<button class="btn" type="button">GG 🎉</button></div>`;
-  ov.addEventListener('click', ev => { if (ev.target === ov || ev.target.closest('button')) ov.remove(); });
-  document.body.appendChild(ov);
-}
+// Thành tựu mới / lên hạng → toast nhỏ (không popup chắn màn hình, không che điểm). Gọi cả hai, toast tự xếp hàng.
 function checkBadges(){
   const d = gameData(), got = earnedBadges(d), seen = lsGet(BADGE_KEY) || [];
   const fresh = got.filter(id => !seen.includes(id));
   if (!fresh.length) return false;
   lsSet(BADGE_KEY, seen.concat(fresh));
-  overlay(`${coachImg()}<div class="fxt">ACHIEVEMENT UNLOCKED</div>
-    ${fresh.map(id => { const b = BADGES.find(x => x.id === id); return `<div class="fxb"><span class="bic">${badgeIcon(b)}</span><div><b>${b.name}</b><small>${b.vi}</small></div></div>`; }).join('')}`);
-  confetti(100); sfx('badge'); return true;
+  fresh.forEach(id => { const b = BADGES.find(x => x.id === id); toast(`🏅 Achievement: <b>${b.name}</b><small>${b.d}</small>`); });
+  sfx('badge'); return true;
 }
-// Lên hạng / lên bậc → màn chúc mừng
 function checkRank(){
   const d = gameData(), last = lsGet(RANK_KEY);
   if (last === null || last === undefined){ lsSet(RANK_KEY, d.rank.tier); if (d.rank.tier === 0) return false; }
   else if (d.rank.tier <= last){ if (d.rank.tier < last) lsSet(RANK_KEY, d.rank.tier); return false; }
   lsSet(RANK_KEY, d.rank.tier);
-  overlay(`${coachImg()}<div class="fxt">RANK UP</div>${emblem(d.rank, true)}<div class="fxr" style="color:${d.rank.c}">${d.rank.label}</div>
-    <p class="muted">${d.xp} XP${d.rank.next ? ` · còn ${d.rank.next.x - d.xp} XP nữa lên ${d.rank.next.n}` : ' · hạng cao nhất!'}</p>`);
-  confetti(160); sfx('rank'); return true;
+  toast(`⬆️ RANK UP · <b style="color:${d.rank.c}">${d.rank.label}</b><small>${d.xp} XP${d.rank.next ? ` · ${d.rank.next.x - d.xp} XP to ${d.rank.next.n}` : ' · top rank!'}</small>`);
+  sfx('rank'); return true;
 }
+const checkRewards = () => { checkRank(); checkBadges(); };
 
 /* ---------- Sảnh chính (trang chủ) ---------- */
 const two = n => String(n).padStart(2, '0');
 function lobbyHtml(){
   const d = gameData(), me = lsGet(ME_KEY) || {}, rk = d.rank;
   const first = (typeof YA !== 'undefined' && YA && YA.me()) ? YA.me().name : String(me.name || '').trim().split(/\s+/).pop(); // đăng nhập → nguyên nickname
+  const tw = thisWeek(d);
+  // thẻ chào gọn 1 dòng + 1 nút TO "This week" (bài tập lên đầu); nút Ranking / Wardrobe do yaHome() gắn thêm bên dưới
   return `<section class="card player">
-      <div class="pl-top">
-        <div class="pl-av">${avHtml(me.av, 'av big')}</div>
-        <div class="pl-id"><div class="pl-tag">PLAYER</div><h2>${first ? esc(first) : 'New player'}</h2>${me.cls ? `<div class="pl-cls">Class ${esc(me.cls)}</div>` : ''}</div>
-        <div class="pl-rank">${emblem(rk)}<div class="rk-n" style="color:${rk.c}">${rk.label}</div></div>
+      <div class="pl-line">
+        <div class="pl-av">${avHtml(me.av, 'av')}</div>
+        <div class="pl-id"><h2>Hi ${first ? esc(first) : 'there'}! 👋</h2>
+          <div class="pl-sub"><b style="color:${rk.c}">${rk.label}</b> · ${d.xp} XP${d.streak ? ` · 🔥 ${d.streak}` : ''}</div></div>
+        <div class="pl-rank">${emblem(rk)}</div>
       </div>
-      <div class="xpbox"><div class="xp-t"><span><b>${d.xp}</b> XP</span><span>${rk.next ? `${rk.next.x - d.xp} XP → ${rk.next.n}` : 'MAX RANK'}</span></div>
-        <div class="xp-bar"><i style="width:${rk.pct}%;--rc:${rk.c}"></i></div></div>
-      <div class="stats">
-        <div class="stat"><b>🎯 ${d.done.length ? d.acc + '%' : '–'}</b><span>accuracy</span></div>
-        <div class="stat"><b>🔥 ${d.streak}</b><span>week streak</span></div>
-        <div class="stat"><b>📒 ${d.words}</b><span>new words</span></div>
-        <div class="stat"><b>🏁 ${d.done.length}/${d.states.length}</b><span>missions</span></div>
-      </div>
-      <p class="hiline">${hiLine()}</p>
+      ${tw ? `<a class="btn tw${tw.done ? ' done' : ''}" id="twBtn" href="${tw.href}">${tw.label}<small>${esc(tw.sub)}</small></a>` : ''}
     </section>
     ${mapHtml(d)}
     ${rushCard(d)}
-    ${badgesHtml(d)}
-    <p class="muted small xpnote">⚡ XP = độ chính xác lần nộp đầu (tối đa 100) · sửa đúng ở lần 2: tối đa +50 · +20 nếu không rời trang · +50 nếu đúng hết ngay lần đầu · Word Rush +2/câu đúng · Hạ boss lần đầu +150.</p>`;
+    ${badgesHtml(d)}`;
+}
+// Mission của TUẦN ĐANG MỞ (tuần mới nhất đã mở theo ngày), không phải tuần cũ nhất chưa xong.
+// Trong tuần: Grammar trước rồi Vocab. Xong hết → "This week done – Review".
+function thisWeek(d){
+  const ws = d.states.filter(x => x.w === OPEN_WEEK); if (!ws.length) return null;
+  const href = x => `?w=${x.w}${x.vocab ? '&m=vocab' : ''}`;
+  const name = x => `Mission ${two(x.w)} · ${x.vocab ? 'Vocab' : x.L.code} · ${x.L.title}`;
+  const x = ws.find(y => y.s.phase !== 'done');
+  if (!x) return { href: href(ws[0]), label: '✅ This week done – Review', sub: name(ws[0]), done: true };
+  const label = x.s.phase === 'retry' || x.s.phase === 'review' ? '✏️ This week: fix your mistakes' : x.s.startedAt ? '▶ This week: continue' : '▶ This week';
+  return { href: href(x), label, sub: name(x) };
 }
 function afterHome(){
   drawMap(); setTimeout(drawMap, 300); // vẽ lại khi chữ / hình đã hiện
   const b = $('#rushBtn'); if (b) b.onclick = () => { sfx('tick'); startRush(); };
+  const o = $('#mapOld'); if (o) o.onclick = () => { const m = $('#map'), on = m.classList.toggle('showold'); o.textContent = on ? 'Hide ▴' : o.dataset.t; drawMap(); };
   if (typeof afterHomeBattle === 'function') afterHomeBattle();
-  setTimeout(() => { if (!checkRank()) checkBadges(); }, 500);
+  setTimeout(checkRewards, 500);
 }
 
 /* ---------- Bản đồ season (giống B2 First) ----------
@@ -259,8 +266,11 @@ const MAP_XS = [50, 72, 50, 28];
 function mapHtml(d){
   const me = lsGet(ME_KEY) || {};
   const list = d.states.slice().sort((x, y) => x.w - y.w || (x.vocab ? 1 : 0) - (y.vocab ? 1 : 0));
-  const cur = list.find(x => x.s.phase !== 'done') || null, here = cur || list[list.length - 1];
-  const rows = list.map(x => ({ x }));
+  // chặng sáng + avatar = mission chưa xong của TUẦN ĐANG MỞ (tuần cũ chưa làm chỉ có nhãn "Missed", vẫn bấm vào làm được)
+  const curWeek = list.filter(x => x.w === OPEN_WEEK);
+  const cur = curWeek.find(x => x.s.phase !== 'done') || null, here = cur || curWeek[curWeek.length - 1] || list[list.length - 1];
+  const rows = list.map(x => ({ x, old: x.w < OPEN_WEEK && x.s.phase === 'done' })); // chặng cũ đã xong: gập lại
+  const nOld = rows.filter(r => r.old).length;
   if (LESSONS[OPEN_WEEK + 1]) rows.push({ lock: OPEN_WEEK + 1 });
   if (typeof BOSSES !== 'undefined'){
     const bst = batState().boss || {}; let nextShown = false;
@@ -272,7 +282,8 @@ function mapHtml(d){
   }
   rows.push({ exam: true });
   const node = (img, alt, go = '') => `<span class="node"><img src="img/ui/${img}.webp" alt="${alt}" onerror="this.replaceWith(document.createTextNode(this.alt))">${go}</span>`;
-  return `<h2 class="sech">🗺️ Season map</h2><section class="map" id="map"><svg class="mpath" id="mpath" aria-hidden="true"></svg>
+  const oldT = `✓ ${nOld} earlier stage${nOld === 1 ? '' : 's'} ▾`;
+  return `<h2 class="sech">🗺️ Season map${nOld ? `<button class="linkbtn mold" type="button" id="mapOld" data-t="${oldT}">${oldT}</button>` : ''}</h2><section class="map" id="map"><svg class="mpath" id="mpath" aria-hidden="true"></svg>
     ${rows.map((r, i) => {
       const X = MAP_XS[i % MAP_XS.length];
       if (r.exam) return `<div class="mrow"><div class="st lock exam" style="left:${X}%">${node('node-4', '🎓')}<span class="slab"><b>FINAL BOSS</b><span>B1 Preliminary exam 🎓</span></span></div></div>`;
@@ -289,9 +300,9 @@ function mapHtml(d){
       const { w, L, s, vocab } = r.x, res = s.r2 || s.r1, isCur = cur === r.x;
       const tag = s.phase === 'done' ? `<span class="sst">${starRow(starsOf(s))}${res ? ' ' + res.score + '/' + res.total : ''} · +${missionXP(s).total} XP</span>`
         : s.phase === 'retry' || s.phase === 'review' ? '<span class="sst warn">✏️ Fix your mistakes</span>'
-        : s.startedAt ? '<span class="sst">⏳ In progress</span>' : '<span class="sst new">🆕 New</span>';
+        : s.startedAt ? '<span class="sst">⏳ In progress</span>' : w < OPEN_WEEK ? '<span class="sst miss">Missed</span>' : '<span class="sst new">🆕 New</span>';
       const go = !isCur ? '' : s.phase === 'retry' || s.phase === 'review' ? 'FIX ✏️' : s.startedAt ? 'CONTINUE ▶' : 'PLAY ▶';
-      return `<div class="mrow"><a class="st${vocab ? ' vocab' : ''}${s.phase === 'done' ? ' done' : ''}${isCur ? ' cur' : ''}" style="left:${X}%" href="?w=${w}${vocab ? '&m=vocab' : ''}">
+      return `<div class="mrow${r.old ? ' old' : ''}"><a class="st${vocab ? ' vocab' : ''}${s.phase === 'done' ? ' done' : ''}${isCur ? ' cur' : ''}" style="left:${X}%" href="?w=${w}${vocab ? '&m=vocab' : ''}">
         ${here === r.x ? `<span class="me">${avHtml(me.av, 'av')}</span>` : ''}
         ${node(vocab ? 'node-2' : 'node-1', vocab ? '📒' : '⚡', go ? `<em class="go">${go}</em>` : '')}
         <span class="slab"><b>STAGE ${two(w)} · ${vocab ? 'VOCAB' : 'GRAMMAR'}</b><span>${esc(L.title)}</span><small class="scode">${esc(L.code)}${w === OPEN_WEEK ? ' · <i>THIS WEEK</i>' : ''}</small>${tag}</span></a></div>`;
@@ -301,10 +312,10 @@ function mapHtml(d){
 function drawMap(){
   const m = $('#map'), svg = $('#mpath'); if (!m || !svg) return;
   const mr = m.getBoundingClientRect();
-  const pts = $$('#map .node').map(n => { const r = n.getBoundingClientRect(); return [r.left - mr.left + r.width / 2, r.top - mr.top + r.height / 2]; });
+  const pts = $$('#map .node').filter(n => n.offsetParent).map(n => { /* bỏ chặng đang gập */ const r = n.getBoundingClientRect(); return [r.left - mr.left + r.width / 2, r.top - mr.top + r.height / 2]; });
   svg.setAttribute('width', mr.width); svg.setAttribute('height', mr.height); svg.setAttribute('viewBox', `0 0 ${mr.width} ${mr.height}`);
   const path = ps => ps.map((p, i) => { if (!i) return `M${p[0]},${p[1]}`; const q = ps[i - 1], my = (q[1] + p[1]) / 2; return ` C${q[0]},${my} ${p[0]},${my} ${p[0]},${p[1]}`; }).join('');
-  const all = $$('#map .st'), firstOpen = all.findIndex(x => !x.classList.contains('done'));
+  const all = $$('#map .st').filter(x => x.offsetParent), firstOpen = all.findIndex(x => !x.classList.contains('done'));
   const doneN = firstOpen < 0 ? all.length - 1 : firstOpen; // đường sáng chạy tới chặng đang làm
   svg.innerHTML = `<path d="${path(pts)}" class="pth"/>${doneN ? `<path d="${path(pts.slice(0, doneN + 1))}" class="pth done"/>` : ''}`;
 }
@@ -312,11 +323,11 @@ window.addEventListener('resize', () => { if (document.body.classList.contains('
 
 /* ---------- Word Rush: 10 từ / 60 giây ---------- */
 function rushCard(d){
-  const ok = d.pool.length >= 4;
-  return `<section class="card rush${ok ? '' : ' off'}"><div class="rush-ic">${aiImg('word-rush', 'rimg', '⚡')}</div>
-    <div class="rush-t"><b>WORD RUSH</b><span>${ok ? `${Math.min(10, d.pool.length)} words · 60 seconds · +2 XP mỗi câu đúng` : 'Hoàn thành 1 mission để mở khoá Word Rush.'}</span>
+  if (d.pool.length < 4) return ''; // còn khoá → ẩn hẳn
+  return `<section class="card rush"><div class="rush-ic">${aiImg('word-rush', 'rimg', '⚡')}</div>
+    <div class="rush-t"><b>WORD RUSH</b><span>${Math.min(10, d.pool.length)} words · 60 seconds · +2 XP per correct answer</span>
     ${d.rush.plays ? `<small>Best ${d.rush.best}/10 · Played ${d.rush.plays}×</small>` : ''}</div>
-    <button class="btn" id="rushBtn" type="button"${ok ? '' : ' disabled'}>PLAY ▶</button></section>`;
+    <button class="btn" id="rushBtn" type="button">PLAY ▶</button></section>`;
 }
 const todayStr = () => new Date().toLocaleDateString('en-CA');
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -370,8 +381,8 @@ function startRush(){
     lsSet(RUSH_KEY, r);
     const pct = G.score / Q.length;
     body.innerHTML = `<div class="gend">${pct >= .7 ? coachImg() : ''}<div class="gbig">${G.score} / ${Q.length}</div>
-      <p class="gmsg">${pct === 1 ? 'Flawless run! 💎' : pct >= .7 ? 'Nice run, keep grinding! 💪' : 'GG. Chơi lại để nhớ từ lâu hơn 🔁'}</p>
-      <p class="muted small">${gain ? `+${gain} XP` : 'Hôm nay em đã nhận đủ XP Word Rush (3 lượt). Vẫn chơi tiếp để nhớ từ nhé!'}</p>
+      <p class="gmsg">${pct === 1 ? 'Flawless run! 💎' : pct >= .7 ? 'Nice run, keep grinding! 💪' : 'GG. Play again to remember the words 🔁'}</p>
+      <p class="muted small">${gain ? `+${gain} XP` : 'No more Word Rush XP today (3 plays). Keep playing to remember the words!'}</p>
       <div class="gbtns"><button class="btn" type="button" id="gAgain">PLAY AGAIN 🔁</button><button class="btn ghost" type="button" id="gClose">LOBBY</button></div></div>`;
     if (pct === 1){ confetti(); sfx('win'); } else sfx('ok');
     body.querySelector('#gAgain').onclick = () => { clearInterval(G.timer); ov.remove(); document.removeEventListener('keydown', onKey); startRush(); };
@@ -389,8 +400,8 @@ function startRush(){
 /* ---------- Sau khi nộp bài ---------- */
 function afterSubmit(){
   const r = S.r2 || S.r1;
-  if (S.phase === 'done' && r && r.score === r.total){ confetti(); sfx('win'); } else sfx('ok');
-  if (S.phase === 'done') setTimeout(() => { if (!checkRank()) checkBadges(); }, 2200);
+  if (S.phase === 'done' && r && r.score === r.total) sfx('win'); else sfx('ok'); // không pháo giấy: không che điểm / đáp án
+  if (S.phase === 'done') setTimeout(checkRewards, 2200); // lên hạng / thành tựu = toast nhỏ ở cuối màn hình
 }
 // thẻ XP trong ô kết quả (khi đã xong)
 function xpLine(){
@@ -399,56 +410,59 @@ function xpLine(){
   return `<div class="xpgain"><b>+${z.total} XP</b><span>${parts.map(p => `${p[0]} +${p[1]}`).join(' · ')}</span></div>`;
 }
 
-/* ---------- Câu chọc / khen của cô (tiếng Việt, chọn ngẫu nhiên, không lặp câu vừa dùng) ---------- */
+/* ---------- Câu chọc / khen của cô (tiếng Anh + dòng dịch nhỏ, chọn ngẫu nhiên, không lặp câu vừa dùng) ---------- */
+// Mỗi câu = [tiếng Anh, dịch tiếng Việt] (dịch rỗng = câu ngắn, không cần dịch)
 const TEASE = {
   empty: [ // nộp khi còn trống > 25%
-    'Mới clear <b>{x}/{n}</b> câu đã đòi về base? Còn <b>{e} câu</b> đang chờ kìa 😏',
-    'Bỏ trống <b>{e} câu</b> mà đòi nộp, em tính AFK giữa trận à? 🎮',
-    'Nộp kiểu này chắc cô phải chấm bằng tâm linh 🔮 Làm nốt đi em!',
-    'Chưa đi hết map mà đã muốn end game? Còn <b>{e} câu</b> nha 🗺️'],
+    ['Only <b>{x}/{n}</b> done and you want to leave? <b>{e} answers</b> still waiting 😏', 'Mới làm {x}/{n} câu đã đòi nộp? Còn {e} câu đang chờ kìa.'],
+    ['<b>{e} blanks</b>? Going AFK mid-game? 🎮', 'Bỏ trống {e} câu mà đòi nộp, em tính AFK giữa trận à?'],
+    ['I can’t mark empty boxes with my mind 🔮 Finish it!', 'Nộp kiểu này cô phải chấm bằng tâm linh. Làm nốt đi em!'],
+    ['The map isn’t finished yet. <b>{e} answers</b> to go 🗺️', 'Chưa đi hết map mà đã muốn end game? Còn {e} câu nha.']],
   early: [ // nộp khi chưa đủ 3 phút
-    '<b>{m} phút</b> clear {n} câu? Bật hack tốc độ à em? 🚩 Soát lại thêm <b>{r} phút</b> nhé.',
-    'Đây là bài tập chứ có phải speedrun đâu 😌 Còn <b>{r} phút</b> nữa mới nộp được.',
-    'Nhanh vậy chắc có buff hả? 🤨 Đọc lại đề thêm <b>{r} phút</b> đi.',
-    'Tốc độ này cô hơi nghi đó nha 🕵️ Kiểm tra lại thêm <b>{r} phút</b> rồi tính.'],
+    ['<b>{m} min</b> for {n} answers? Speed hack? 🚩 Check again for <b>{r} more min</b>.', '{m} phút làm {n} câu? Soát lại thêm {r} phút nhé.'],
+    ['This is homework, not a speedrun 😌 <b>{r} more min</b> before you can submit.', 'Đây là bài tập chứ không phải speedrun. Còn {r} phút nữa mới nộp được.'],
+    ['That fast? Got a buff? 🤨 Read again for <b>{r} more min</b>.', 'Nhanh vậy chắc có buff hả? Đọc lại đề thêm {r} phút đi.'],
+    ['That speed looks sus 🕵️ Check again for <b>{r} more min</b>.', 'Tốc độ này cô hơi nghi đó nha. Kiểm tra lại thêm {r} phút.']],
   away: [ // quay lại trang sau hơn 5 lần rời trang
-    'Tab nào hấp dẫn hơn bài của cô vậy? 👀',
-    'Alt-tab hơi nhiều rồi đó nha 😏',
-    'Cô thấy hết đó, đừng tưởng cô không biết 🕵️',
-    'Đang chat với crush hay đang tra Google vậy? 🤭',
-    'Rời trận nhiều quá là bị report đó nha 🚩'],
+    ['Which tab is more fun than my homework? 👀', 'Tab nào hấp dẫn hơn bài của cô vậy?'],
+    ['That’s a lot of alt-tab 😏', 'Alt-tab hơi nhiều rồi đó nha.'],
+    ['I can see everything 🕵️', 'Cô thấy hết đó nha.'],
+    ['Chatting or googling? 🤭', 'Đang chat hay đang tra Google vậy?'],
+    ['Leave the game too often = report 🚩', 'Rời trận nhiều quá là bị report đó nha.']],
   low1: [ // điểm lần 1 dưới 70%
-    '{s}/{t}… Trận này hơi feed rồi đó em 😬 Vào làm lại câu sai gỡ lại đi!',
-    'Sai {w} câu, đánh vậy là rớt hạng đó nha 📉 Comeback cho cô xem nào!',
-    '{s}/{t}? Cô biết em không chỉ có vậy. Bật mode nghiêm túc lên! 😤',
-    'Hơi toang nhẹ rồi 😅 Mở ô Grammar ra đọc lại rồi phục thù!'],
+    ['{s}/{t}… a bit of a feed game 😬 Fix your mistakes and bounce back!', 'Trận này hơi feed rồi đó em. Làm lại câu sai gỡ lại đi!'],
+    ['{w} wrong – that’s a rank drop 📉 Show me a comeback!', 'Sai {w} câu là rớt hạng đó nha. Comeback cho cô xem nào!'],
+    ['{s}/{t}? I know you can do better. Serious mode on! 😤', 'Cô biết em không chỉ có vậy. Bật mode nghiêm túc lên!'],
+    ['A rough round 😅 Read the hints and get revenge!', 'Hơi toang nhẹ rồi. Đọc gợi ý rồi phục thù!']],
   fixAll: [ // lần 2: sửa đúng hết
-    'Comeback quá đỉnh, sửa sạch không trượt câu nào! MVP tuần này 🏆',
-    'Clear 100%! Gọi em là main character được rồi đó 😎',
-    'Flawless comeback, cô duyệt! 🔥',
-    'Sửa hết luôn, đúng kiểu ăn trọn điểm. Respect! 🫡'],
+    ['Huge comeback – every mistake fixed! MVP 🏆', 'Sửa sạch không trượt câu nào!'],
+    ['Cleared 100%! Main character energy 😎', ''],
+    ['Flawless comeback, approved! 🔥', 'Sửa hết luôn, cô duyệt!'],
+    ['Fixed them all. Respect! 🫡', '']],
   fixSome: [ // lần 2: sửa đúng một phần
-    'Gỡ lại được {f} câu, không tệ chút nào! Mấy câu còn lại lên lớp cô cân 💪',
-    '{f} câu đã được hồi sinh ✨ Cố thêm chút là lên hạng rồi!',
-    'Tiến bộ thật sự, {f} câu xanh rồi đó. Keep grinding! 📈',
-    'Không bỏ cuộc là có điểm. +{f} câu, cô ghi nhận 👏'],
+    ['{f} fixed – not bad at all! We’ll do the rest in class 💪', 'Gỡ lại được {f} câu! Mấy câu còn lại lên lớp cô cân.'],
+    ['{f} answers revived ✨ Almost a rank up!', '{f} câu đã được hồi sinh. Cố thêm chút là lên hạng rồi!'],
+    ['Real progress: {f} now green. Keep grinding! 📈', 'Tiến bộ thật sự, {f} câu xanh rồi đó.'],
+    ['Never give up: +{f} answers 👏', 'Không bỏ cuộc là có điểm. +{f} câu, cô ghi nhận.']],
   fixNone: [ // lần 2: chưa sửa đúng câu nào
-    'Lần này chưa ăn được câu nào, nhưng thua keo này ta bày keo khác. Xem đáp án bên dưới nha 👇',
-    'Hơi xui xíu thôi. Đọc kĩ đáp án rồi tuần sau gỡ lại cho cô 💪'],
+    ['No fixes this time. Check the answers below 👇', 'Lần này chưa sửa được câu nào. Xem đáp án bên dưới nha.'],
+    ['Unlucky! Read the answers and bounce back next week 💪', 'Hơi xui thôi. Đọc kĩ đáp án rồi tuần sau gỡ lại cho cô.']],
   nofix: [ // bấm Nộp lần 2 khi chưa sửa câu nào
-    'Nộp lại y chang bản cũ? Cô không cần bản copy đâu 😑',
-    'Chưa sửa gì mà đòi nộp lần 2, em đang test cô à? 🙄',
-    'Hai bản giống nhau như sinh đôi vậy, sửa đi rồi nộp! 👯'],
+    ['Same answers again? I don’t need a copy 😑', 'Nộp lại y chang bản cũ? Cô không cần bản copy đâu.'],
+    ['Nothing fixed yet – are you testing me? 🙄', 'Chưa sửa gì mà đòi nộp lần 2, em đang test cô à?'],
+    ['Twins! Fix something first 👯', 'Hai bản giống nhau như sinh đôi, sửa đi rồi nộp!']],
   flawless: [ // đúng hết ngay lần 1
-    'Flawless! Không một vết xước 💎',
-    'Ace luôn! Trận này em gánh team rồi 🏆',
-    'Perfect run, cô không có gì để chê 😎'],
+    ['Flawless! Not a scratch 💎', ''],
+    ['Ace! You carried the team 🏆', ''],
+    ['Perfect run, nothing to fix 😎', '']],
 };
 function tease(kind, vars = {}){
   const list = TEASE[kind], last = lsGet(TEASE_KEY) || {};
   let i; do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && i === last[kind]);
   last[kind] = i; lsSet(TEASE_KEY, last);
-  return list[i].replace(/\{(\w)\}/g, (_, k) => vars[k] !== undefined ? vars[k] : '');
+  const fill = t => t.replace(/\{(\w)\}/g, (_, k) => vars[k] !== undefined ? vars[k] : '');
+  const [en, vi] = list[i];
+  return fill(en) + (vi ? `<small class="vsub">${fill(vi)}</small>` : '');
 }
 // Lần 1 dưới 70% → câu chọc; đúng hết → câu khen; lần 2 → câu khen theo số câu đã sửa đúng. Giữ cố định khi mở lại trang.
 function teaseLine1(){
