@@ -414,55 +414,53 @@ function xpLine(){
 // Mỗi câu = [tiếng Anh, dịch tiếng Việt] (dịch rỗng = câu ngắn, không cần dịch)
 const TEASE = {
   empty: [ // nộp khi còn trống > 25%
-    ['Only <b>{x}/{n}</b> done and you want to leave? <b>{e} answers</b> still waiting 😏', 'Mới làm {x}/{n} câu đã đòi nộp? Còn {e} câu đang chờ kìa.'],
-    ['<b>{e} blanks</b>? Going AFK mid-game? 🎮', 'Bỏ trống {e} câu mà đòi nộp, em tính AFK giữa trận à?'],
-    ['I can’t mark empty boxes with my mind 🔮 Finish it!', 'Nộp kiểu này cô phải chấm bằng tâm linh. Làm nốt đi em!'],
-    ['The map isn’t finished yet. <b>{e} answers</b> to go 🗺️', 'Chưa đi hết map mà đã muốn end game? Còn {e} câu nha.']],
+    'Mới clear <b>{x}/{n}</b> câu đã đòi về base? Còn <b>{e} câu</b> đang chờ kìa 😏',
+    'Bỏ trống <b>{e} câu</b> mà đòi nộp, em tính AFK giữa trận à? 🎮',
+    'Nộp kiểu này chắc cô phải chấm bằng tâm linh 🔮 Làm nốt đi em!',
+    'Chưa đi hết map mà đã muốn end game? Còn <b>{e} câu</b> nha 🗺️'],
   early: [ // nộp khi chưa đủ 3 phút
-    ['<b>{m} min</b> for {n} answers? Speed hack? 🚩 Check again for <b>{r} more min</b>.', '{m} phút làm {n} câu? Soát lại thêm {r} phút nhé.'],
-    ['This is homework, not a speedrun 😌 <b>{r} more min</b> before you can submit.', 'Đây là bài tập chứ không phải speedrun. Còn {r} phút nữa mới nộp được.'],
-    ['That fast? Got a buff? 🤨 Read again for <b>{r} more min</b>.', 'Nhanh vậy chắc có buff hả? Đọc lại đề thêm {r} phút đi.'],
-    ['That speed looks sus 🕵️ Check again for <b>{r} more min</b>.', 'Tốc độ này cô hơi nghi đó nha. Kiểm tra lại thêm {r} phút.']],
+    '<b>{m} phút</b> clear {n} câu? Bật hack tốc độ à em? 🚩 Soát lại thêm <b>{r} phút</b> nhé.',
+    'Đây là bài tập chứ có phải speedrun đâu 😌 Còn <b>{r} phút</b> nữa mới nộp được.',
+    'Nhanh vậy chắc có buff hả? 🤨 Đọc lại đề thêm <b>{r} phút</b> đi.',
+    'Tốc độ này cô hơi nghi đó nha 🕵️ Kiểm tra lại thêm <b>{r} phút</b> rồi tính.'],
   away: [ // quay lại trang sau hơn 5 lần rời trang
-    ['Which tab is more fun than my homework? 👀', 'Tab nào hấp dẫn hơn bài của cô vậy?'],
-    ['That’s a lot of alt-tab 😏', 'Alt-tab hơi nhiều rồi đó nha.'],
-    ['I can see everything 🕵️', 'Cô thấy hết đó nha.'],
-    ['Chatting or googling? 🤭', 'Đang chat hay đang tra Google vậy?'],
-    ['Leave the game too often = report 🚩', 'Rời trận nhiều quá là bị report đó nha.']],
+    'Tab nào hấp dẫn hơn bài của cô vậy? 👀',
+    'Alt-tab hơi nhiều rồi đó nha 😏',
+    'Cô thấy hết đó, đừng tưởng cô không biết 🕵️',
+    'Đang chat với crush hay đang tra Google vậy? 🤭',
+    'Rời trận nhiều quá là bị report đó nha 🚩'],
   low1: [ // điểm lần 1 dưới 70%
-    ['{s}/{t}… a bit of a feed game 😬 Fix your mistakes and bounce back!', 'Trận này hơi feed rồi đó em. Làm lại câu sai gỡ lại đi!'],
-    ['{w} wrong – that’s a rank drop 📉 Show me a comeback!', 'Sai {w} câu là rớt hạng đó nha. Comeback cho cô xem nào!'],
-    ['{s}/{t}? I know you can do better. Serious mode on! 😤', 'Cô biết em không chỉ có vậy. Bật mode nghiêm túc lên!'],
-    ['A rough round 😅 Read the hints and get revenge!', 'Hơi toang nhẹ rồi. Đọc gợi ý rồi phục thù!']],
+    '{s}/{t}… Trận này hơi feed rồi đó em 😬 Vào làm lại câu sai gỡ lại đi!',
+    'Sai {w} câu, đánh vậy là rớt hạng đó nha 📉 Comeback cho cô xem nào!',
+    '{s}/{t}? Cô biết em không chỉ có vậy. Bật mode nghiêm túc lên! 😤',
+    'Hơi toang nhẹ rồi 😅 Mở ô Grammar ra đọc lại rồi phục thù!'],
   fixAll: [ // lần 2: sửa đúng hết
-    ['Huge comeback – every mistake fixed! MVP 🏆', 'Sửa sạch không trượt câu nào!'],
-    ['Cleared 100%! Main character energy 😎', ''],
-    ['Flawless comeback, approved! 🔥', 'Sửa hết luôn, cô duyệt!'],
-    ['Fixed them all. Respect! 🫡', '']],
+    'Comeback quá đỉnh, sửa sạch không trượt câu nào! MVP tuần này 🏆',
+    'Clear 100%! Gọi em là main character được rồi đó 😎',
+    'Flawless comeback, cô duyệt! 🔥',
+    'Sửa hết luôn, đúng kiểu ăn trọn điểm. Respect! 🫡'],
   fixSome: [ // lần 2: sửa đúng một phần
-    ['{f} fixed – not bad at all! We’ll do the rest in class 💪', 'Gỡ lại được {f} câu! Mấy câu còn lại lên lớp cô cân.'],
-    ['{f} answers revived ✨ Almost a rank up!', '{f} câu đã được hồi sinh. Cố thêm chút là lên hạng rồi!'],
-    ['Real progress: {f} now green. Keep grinding! 📈', 'Tiến bộ thật sự, {f} câu xanh rồi đó.'],
-    ['Never give up: +{f} answers 👏', 'Không bỏ cuộc là có điểm. +{f} câu, cô ghi nhận.']],
+    'Gỡ lại được {f} câu, không tệ chút nào! Mấy câu còn lại lên lớp cô cân 💪',
+    '{f} câu đã được hồi sinh ✨ Cố thêm chút là lên hạng rồi!',
+    'Tiến bộ thật sự, {f} câu xanh rồi đó. Keep grinding! 📈',
+    'Không bỏ cuộc là có điểm. +{f} câu, cô ghi nhận 👏'],
   fixNone: [ // lần 2: chưa sửa đúng câu nào
-    ['No fixes this time. Check the answers below 👇', 'Lần này chưa sửa được câu nào. Xem đáp án bên dưới nha.'],
-    ['Unlucky! Read the answers and bounce back next week 💪', 'Hơi xui thôi. Đọc kĩ đáp án rồi tuần sau gỡ lại cho cô.']],
+    'Lần này chưa ăn được câu nào, nhưng thua keo này ta bày keo khác. Xem đáp án bên dưới nha 👇',
+    'Hơi xui xíu thôi. Đọc kĩ đáp án rồi tuần sau gỡ lại cho cô 💪'],
   nofix: [ // bấm Nộp lần 2 khi chưa sửa câu nào
-    ['Same answers again? I don’t need a copy 😑', 'Nộp lại y chang bản cũ? Cô không cần bản copy đâu.'],
-    ['Nothing fixed yet – are you testing me? 🙄', 'Chưa sửa gì mà đòi nộp lần 2, em đang test cô à?'],
-    ['Twins! Fix something first 👯', 'Hai bản giống nhau như sinh đôi, sửa đi rồi nộp!']],
+    'Nộp lại y chang bản cũ? Cô không cần bản copy đâu 😑',
+    'Chưa sửa gì mà đòi nộp lần 2, em đang test cô à? 🙄',
+    'Hai bản giống nhau như sinh đôi vậy, sửa đi rồi nộp! 👯'],
   flawless: [ // đúng hết ngay lần 1
-    ['Flawless! Not a scratch 💎', ''],
-    ['Ace! You carried the team 🏆', ''],
-    ['Perfect run, nothing to fix 😎', '']],
+    'Flawless! Không một vết xước 💎',
+    'Ace luôn! Trận này em gánh team rồi 🏆',
+    'Perfect run, cô không có gì để chê 😎'],
 };
 function tease(kind, vars = {}){
   const list = TEASE[kind], last = lsGet(TEASE_KEY) || {};
   let i; do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && i === last[kind]);
   last[kind] = i; lsSet(TEASE_KEY, last);
-  const fill = t => t.replace(/\{(\w)\}/g, (_, k) => vars[k] !== undefined ? vars[k] : '');
-  const [en, vi] = list[i];
-  return fill(en) + (vi ? `<small class="vsub">${fill(vi)}</small>` : '');
+  return list[i].replace(/\{(\w)\}/g, (_, k) => vars[k] !== undefined ? vars[k] : '');
 }
 // Lần 1 dưới 70% → câu chọc; đúng hết → câu khen; lần 2 → câu khen theo số câu đã sửa đúng. Giữ cố định khi mở lại trang.
 function teaseLine1(){
