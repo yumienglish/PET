@@ -213,6 +213,7 @@ function battleSentence0(q){
   }
   const only = s.replace('\u0001', '').trim() === '';
   let html = only ? '' : esc(s).replace('\u0001', '<span class="bblank">_______</span>');
+  if (q.e.type === 'label') html = `<b class="bbase">Picture ${esc(q.it.grp)}${q.it.head ? ' – Topic' : ' – ' + esc(q.it.n.slice(-1))}</b> ` + (html || '<span class="bblank">_______</span>');
   if (q.it.v) html += ` <em class="bv">(${esc(plain(q.it.v))})</em>`;
   if (q.base) html += ` <b class="bbase">${esc(q.base)}</b>`;
   if (q.first) html = `<div class="bfirst">${esc(q.first)}</div><div class="bkey">${esc(q.key)}</div>` + html;
@@ -221,7 +222,7 @@ function battleSentence0(q){
 function battleAnswers(q){
   const t = q.tok, e = q.e;
   if (q.vocab) return { type: 'type', check: v => typeof vsame === 'function' ? vsame(v, t.alts) : t.alts.some(a => nrm(a) === nrm(v)), answer: t.alts[0] };
-  if (t.kind === 'ch') return { type: 'opt', opts: shuffle(t.opts.map((o, i) => ({ label: plain(unv(o)), ok: t.correct.includes(i) }))) };
+  if (t.kind === 'ch') return { type: 'opt', need: t.need || 1, opts: shuffle(t.opts.map((o, i) => ({ label: plain(unv(o)), ok: t.correct.includes(i) }))) };
   if (typeof chipsOf === 'function' && (e.drag && e.box || e.sents)){
     const chips = chipsOf(e), right = t.alts[0];
     const pick = shuffle(chips.filter(c => c.w === right).concat(shuffle(chips.filter(c => c.w !== right)).slice(0, 3)));
@@ -518,7 +519,7 @@ function startBattle(cfg){
   const lockUI = on => $$('#btQ .bt-opt, #btQ .bt-in, #btQ button').forEach(x => { if (on) x.disabled = true; else if (!B.cur.lock) x.disabled = false; });
 
   function show(){
-    const q = qs[B.i], A = battleAnswers(q); B.cur = { q, A, lock: false };
+    const q = qs[B.i], A = battleAnswers(q); B.cur = { q, A, lock: false, picked: [] };
     $('#btCount').textContent = `${B.i + 1} / ${qs.length}`;
     $('#btQ').innerHTML = `
       ${q.ult ? '<div class="bt-ulttag">⚡ ULTIMATE QUESTION · ×2 damage</div>' : ''}
@@ -534,7 +535,23 @@ function startBattle(cfg){
     const inp = $('#btQ .bt-in'); if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 50);
     paintSkills();
   }
-  ov.addEventListener('click', ev => { const b = ev.target.closest('.bt-opt'); if (b && B.cur && !B.cur.lock && !B.busy) answer(B.cur.A.opts[+b.dataset.i].ok, b.textContent, b); });
+  ov.addEventListener('click', ev => {
+    const b = ev.target.closest('.bt-opt');
+    if (!b || !B.cur || B.cur.lock || B.busy) return;
+    const A = B.cur.A, idx = +b.dataset.i;
+    if ((A.need || 1) > 1){
+      const pos = B.cur.picked.indexOf(idx);
+      if (pos >= 0){ B.cur.picked.splice(pos, 1); b.classList.remove('pick'); return; }
+      B.cur.picked.push(idx); b.classList.add('pick');
+      if (B.cur.picked.length < A.need) return;
+      const ok = B.cur.picked.every(i => A.opts[i].ok);
+      const ans = B.cur.picked.map(i => A.opts[i].label).join(' + ');
+      B.cur.picked.forEach(i => { const el = $(`#btQ .bt-opt[data-i="${i}"]`); if (el && el !== b) el.classList.add(ok ? 'ok' : 'bad'); });
+      answer(ok, ans, b);
+      return;
+    }
+    answer(A.opts[idx].ok, b.textContent, b);
+  });
   ov.addEventListener('submit', ev => { ev.preventDefault(); const inp = $('#btQ .bt-in'); if (!B.cur || B.cur.lock || B.busy || !inp.value.trim()) return; answer(B.cur.A.check(inp.value), inp.value.trim(), inp); });
   $('#skSuper').onclick = async () => {
     if (B.ki < 100 || !B.cur || B.cur.lock || B.busy || B.done) return;
