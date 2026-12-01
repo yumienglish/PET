@@ -213,6 +213,7 @@ img.av{padding:0}
 .ex-head h2{margin:0;font-size:20px}
 .badge{font-family:var(--disp);background:rgba(34,211,238,.12);border:1px solid var(--brand);color:var(--brand);font-weight:700;font-size:14px;border-radius:8px;padding:2px 10px;letter-spacing:.06em;text-transform:uppercase}
 .src{font-size:13.5px;color:var(--muted);margin:4px 0 8px}
+.listen{position:sticky;top:var(--stick,8px);z-index:12;background:var(--card,#131932);padding:4px 0 2px}
 .listen audio{width:100%;margin:2px 0 6px;color-scheme:light;border-radius:10px}
 .how{margin:6px 0;font-weight:700;font-size:17px;color:#d7def3}
 .vn{margin:6px 0 12px;background:var(--brand-soft);border-radius:12px;padding:8px 12px;font-size:15.5px}

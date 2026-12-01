@@ -377,7 +377,7 @@ function startRush(){
     if (window.YumiAvatar && G.score >= 5) YumiAvatar.gamePlayed('word-rush'); // +5 xu (≥5/10 câu đúng, máy chủ giới hạn 3 lượt/ngày)
     const r = Object.assign({ plays: 0, best: 0, xp: 0, days: {} }, lsGet(RUSH_KEY) || {});
     const t = todayStr(), n = r.days[t] || 0, gain = n < 3 ? G.score * 2 : 0; // mỗi ngày tính XP 3 lượt đầu
-    r.plays++; r.best = Math.max(r.best, Q.length >= 10 ? G.score : 0); r.xp = (r.xp || 0) + gain; r.days = { [t]: n + 1 };
+    r.plays++; r.best = Math.max(r.best, Q.length ? G.score : 0); r.xp = (r.xp || 0) + gain; r.days = { [t]: n + 1 };
     lsSet(RUSH_KEY, r);
     const pct = G.score / Q.length;
     body.innerHTML = `<div class="gend">${pct >= .7 ? coachImg() : ''}<div class="gbig">${G.score} / ${Q.length}</div>
