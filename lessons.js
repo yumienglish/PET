@@ -656,16 +656,17 @@ const LESSONS = {
       </ul>`,
     ex: [
       /* Bài 1 (sách Ex 1) – mỗi câu 1 khung từ riêng, dùng mỗi từ 1 lần */
-      { id: '1', type: 'list',
+      { id: '1', type: 'list', drag: true,
         title: 'Complete the descriptions',
-        how: 'Complete the sentences with the quantifiers in the box above each one. Use each quantifier once.',
-        examples: [ '<div class="wordbox"><span>several</span><span>a couple of</span><span>a few</span></div>We’ve got [[several]] bottles, [[a few]] glasses and [[a couple of]] spoons.' ],
+        how: 'Drag the quantifiers into the gaps. Each sentence has its own words – use each word once.',
+        exBox: ['several', 'a couple of', 'a few'],
+        examples: [ 'We’ve got [[several]] bottles, [[a few]] glasses and [[a couple of]] spoons.' ],
         items: [
-          { t: '<div class="wordbox"><span>many</span><span>several</span><span>much</span></div>We had [[several]] pots of paint but didn’t have [[many]] {{paintbrush|paintbrushes}} and we didn’t have [[much]] paper.',
+          { box: ['many', 'several', 'much'], t: 'We had [[several]] pots of paint but didn’t have [[many]] {{paintbrush|paintbrushes}} and we didn’t have [[much]] paper.',
             h: ['Câu khẳng định + danh từ đếm được số nhiều.', 'Câu phủ định + danh từ đếm được số nhiều.', '“paper” không đếm được, câu phủ định.'] },
-          { t: '<div class="wordbox"><span>a little</span><span>a lot of</span><span>several</span><span>a few</span></div>Only [[a few]] people came to the meeting, but we only had [[a little]] {{space}} because there was [[a lot of]] {{furniture}} and [[several]] large boxes in the room.',
+          { box: ['a little', 'a lot of', 'several', 'a few'], t: 'Only [[a few]] people came to the meeting, but we only had [[a little]] {{space}} because there was [[a lot of]] {{furniture}} and [[several]] large boxes in the room.',
             h: ['“Only …” + danh từ đếm được: chỉ một vài người.', '“space” không đếm được, chỉ có một ít.', '“furniture” không đếm được, rất nhiều đồ.', 'Danh từ đếm được số nhiều (boxes), khoảng 3–4 cái.'] },
-          { t: '<div class="wordbox"><span>a lot of</span><span>much</span><span>a couple of</span><span>a bit of</span></div>We’ve got [[a bit of]] tomato sauce, [[a couple of|a lot of]] green peppers and [[a lot of|a couple of]] mushrooms but we haven’t got [[much]] cheese.',
+          { box: ['a lot of', 'much', 'a couple of', 'a bit of'], t: 'We’ve got [[a bit of]] tomato sauce, [[a couple of|a lot of]] green peppers and [[a lot of|a couple of]] mushrooms but we haven’t got [[much]] cheese.',
             h: ['“sauce” không đếm được, chỉ một ít.', 'Danh từ đếm được số nhiều.', 'Danh từ đếm được số nhiều.', 'Câu phủ định + danh từ không đếm được.'] },
         ] },
 
@@ -746,9 +747,9 @@ const LESSONS = {
         ] },
 
       /* Bài 7 (sách Ex 13) – bảng câu hỏi, 12 chỗ trống */
-      { id: '13', type: 'text',
+      { id: '13', type: 'text', drag: true,
         title: 'What’s right for you?',
-        how: 'Read the questionnaire and complete it with the words below.',
+        how: 'Read the questionnaire. Drag the words from the box into the gaps (use each word once).',
         box: ['~lots of', 'a bit', 'little', 'many', 'any', 'a few', 'couple', 'a lot', 'too much', 'too many', 'enough', 'how much', 'how many'],
         paras: [
           { t: 'We’re all different. Some people love being with people and they need <span class="exv">lots of</span> friends. For them, ten friends isn’t [[enough]]. Other people don’t need [[many]] good friends – just two or three. For them, ten friends is [[too many]]. Choose the best answers for you, then compare your answers with [[a few]] different friends. You’ll be surprised at how different your answers are!',
@@ -882,17 +883,14 @@ const VOCAB_LESSONS = {
     code: 'Unit 11', title: 'Describing character', book: 'English Vocabulary in Use Pre-intermediate',
     // 2 bộ flashcards theo 2 buổi kiểm tra trên lớp (set: 1 | 2 trên mỗi thẻ)
     sets: ['Set 1 · Test 1', 'Set 2 · Test 2'],
+    rounds: ['mean', 'pic', 'form', 'ctx'], img: 'u11',
     story: {
       title: 'Team Phoenix',
       paras: [
-        'Hi, I’m Khoa. For the school science fair, our teacher put me in a team with three people I hardly knew. ‘This project will teach you a lot about {{character}},’ she said. She was right.',
-        'First, there’s Vy. She’s {{confident}} and {{positive}} about everything: ‘We’re going to win, guys!’ She’s also {{hard-working}} – she stays in the library until it closes. And she’s {{reliable}}: if Vy says she’ll do something, it’s done. She has a great {{sense of humour}}, too. Her jokes are terrible, but we laugh anyway.',
-        'Then there’s Nam. He’s very {{serious}} – he almost never smiles. In our first meeting he didn’t say a word. But he’s incredibly {{patient}}: he explained the maths to me five times and didn’t get angry once. I’m the {{impatient}} one. When the computer is slow, I want to throw it out of the window.',
-        'And then there’s Duc. To be fair, he’s quite {{generous}} – he bought everyone bubble tea. But he promised to bring the poster paper and forgot. Twice. He’s the most {{unreliable}} person I know. When things go wrong, he gets {{negative}} and says, ‘We’re going to fail anyway.’',
-        'The night before the fair, I was so {{nervous}} that I couldn’t sleep, and Nam was even more {{anxious}} than me. Then Duc did something {{stupid}}: he knocked a glass of water all over our model. But Vy stayed {{calm}}. ‘OK, no problem. We can fix it,’ she said. That’s why we all {{trust}} her.',
-        'And guess what? Duc fixed it! It turns out he’s really {{creative}} – he made a new model from old boxes in two hours. He’s a {{talented}} artist; he just never shows his {{talent}}. Nam is the most {{intelligent}} student in our class, but Duc is {{clever}} in a different way.',
-        'At the fair, one judge was really {{unpleasant}}. He didn’t smile once and said our idea was ‘nothing special’. The other judge was {{pleasant}} and {{kind}}: she asked lots of questions and listened to every answer. Another team said they built their robot alone, but everyone knew their parents did it. That was {{dishonest}}. We were {{honest}}: we told the judges about the water and the new model.',
-        'We came second. Not bad! My mum said, ‘You didn’t panic – you just fixed the problem.’ Next year I want the same team. Even Duc.',
+        'Our science-fair team had four very different {{character|characters}}. Vy is {{confident}}, {{positive}} and {{hard-working}}, and she’s {{reliable}} – we all {{trust}} her. Duc is {{generous}} and has a great {{sense of humour}}, but he’s {{unreliable}}: he forgot the poster paper twice, and he gets {{negative}} when things go wrong.',
+        'Nam is {{serious}} and the most {{intelligent}} student in our class. He’s also very {{patient}}: he explained the maths to me five times. I’m the {{impatient}} one! Duc isn’t good at maths, but he’s {{clever}} in a different way.',
+        'The night before the fair, I was {{nervous}} and Nam was {{anxious}}. Then Duc did something {{stupid}}: he knocked water all over our model! Vy stayed {{calm}}, and Duc – who is really {{creative}} – made a new model from old boxes. He’s a {{talented}} artist; he just hides his {{talent}}.',
+        'At the fair, one judge was {{unpleasant}} and didn’t smile once, but the other was {{pleasant}} and {{kind}}. One team was {{dishonest}} – their parents built their robot. We were {{honest}} and told the judges everything. We came second!',
       ],
     },
     cards: [
@@ -935,10 +933,10 @@ const VOCAB_LESSONS = {
         c: 'My aunt is so [[generous]] – she gave every child in the family a new bike.' },
 
       /* ---- Set 2 · Test 2 (16 từ) ---- */
-      { set: 2, k: 'honest', w: 'honest', ipa: '/ˈɒnɪst/', vi: 'thật thà, trung thực', en: 'telling the truth',
+      { set: 1, k: 'honest', w: 'honest', ipa: '/ˈɒnɪst/', vi: 'thật thà, trung thực', en: 'telling the truth',
         ex: 'Thank you for being honest with me.', f: '{honest}',
         c: 'The boy found a wallet and took it to the police. He was very [[honest]].' },
-      { set: 2, k: 'dishonest', w: 'dishonest', ipa: '/dɪsˈɒnɪst/', vi: 'không trung thực', en: 'not honest; telling lies',
+      { set: 1, k: 'dishonest', w: 'dishonest', ipa: '/dɪsˈɒnɪst/', vi: 'không trung thực', en: 'not honest; telling lies',
         ex: 'It’s dishonest to copy your friend’s homework.', f: '{dishonest}',
         c: 'The shop sold fake shoes as real ones. That was [[dishonest]].' },
       { set: 2, k: 'clever', w: 'clever', ipa: '/ˈklevə/', vi: 'thông minh, lanh lợi (nhanh trí)', en: 'able to learn and understand things quickly',
@@ -950,7 +948,7 @@ const VOCAB_LESSONS = {
       { set: 2, k: 'stupid', w: 'stupid', ipa: '/ˈstjuːpɪd/', vi: 'ngốc nghếch, dại dột', en: 'not intelligent or sensible',
         ex: 'I felt stupid when I forgot my own phone number.', f: '{stupid}',
         c: 'It was [[stupid|silly]] of me to leave my bike outside without a lock.' },
-      { set: 2, k: 'calm', w: 'calm', ipa: '/kɑːm/', vi: 'điềm tĩnh, bình tĩnh', en: 'relaxed and not worried or frightened',
+      { set: 1, k: 'calm', w: 'calm', ipa: '/kɑːm/', vi: 'điềm tĩnh, bình tĩnh', en: 'relaxed and not worried or frightened',
         ex: 'Take a deep breath and try to stay calm.', f: '{calm}',
         c: 'When the fire alarm rang, our teacher stayed [[calm]] and led us outside.' },
       { set: 2, k: 'nervous', w: 'nervous', ipa: '/ˈnɜːvəs/', vi: 'hồi hộp, lo lắng (trước 1 việc sắp xảy ra)', en: 'worried and a bit afraid',
@@ -975,10 +973,10 @@ const VOCAB_LESSONS = {
         ex: 'Our art teacher gives us creative projects every week.', f: '{creative}',
         c: 'Phuong turns old jeans into bags and hats. She’s so [[creative]]!' },
       { set: 2, k: 'talent', w: 'talent', ipa: '/ˈtælənt/', vi: 'tài năng (danh từ)', en: 'a natural ability to do something well',
-        ex: 'Hai has a real talent for languages.', f: '{talent} (noun)',
+        ex: 'Hai has a real talent for languages.', f: '{talent} (noun)', nd: ['talented'],
         c: 'Everyone has a [[talent]] – mine is cooking.' },
       { set: 2, k: 'talented', w: 'talented', ipa: '/ˈtæləntɪd/', vi: 'có tài (tính từ)', en: 'having a natural ability to do something well',
-        ex: 'She’s a talented dancer.', f: '{talented} (adjective)',
+        ex: 'She’s a talented dancer.', f: '{talented} (adjective)', nd: ['talent'],
         c: 'Ten-year-old Tuan can draw like an adult. He’s really [[talented]].' },
     ],
   },

@@ -40,6 +40,7 @@ function say(text){
 function showPop(btn){
   const v = VOCAB[btn.dataset.v]; if (!v) return;
   const p = $('#pop');
+  p.classList.remove('picker', 'sheet'); p.onclick = null;
   p.innerHTML = `<div class="pw"><b>${esc(v.w)}</b> <button type="button" class="say" aria-label="Nghe lại">🔊</button></div>
     <div class="pi">${esc(v.ipa || '')}</div><div class="pv">${esc(v.vi)}</div>`;
   p.hidden = false;
@@ -54,7 +55,7 @@ function showPop(btn){
   $('.say', p).onclick = () => say(v.w);
   say(v.w);
 }
-const hidePop = () => { const p = $('#pop'); if (p) p.hidden = true; };
+const hidePop = () => { const p = $('#pop'); if (p){ p.hidden = true; p.classList.remove('picker', 'sheet'); p.onclick = null; } };
 document.addEventListener('click', e => {
   const b = e.target.closest('.vw');
   if (b){ e.preventDefault(); e.stopPropagation(); showPop(b); return; }
@@ -376,6 +377,8 @@ function renderT(t, keys, example){
     }
     if (example) return `<span class="exv">${esc(tok.kind === 'gap' ? tok.alts[0] : tok.sg)}</span>`;
     const q = qOf(k), num = q && q.e.type === 'text' ? `<sup class="bnum">${q.label}</sup>` : '';
+    // bài kéo thả: chỗ trống là ô thả (chạm để chọn từ)
+    if (q && q.e.drag) return `${num}<span class="gw"><button type="button" class="slot" data-k="${k}" aria-label="Gap ${esc(q.label)}"></button></span>`;
     // ô trống giãn theo đáp án dài nhất (không để chữ bị che)
     const w = tok.kind === 'gap' ? Math.max(...tok.alts.map(a => a.length)) : 0;
     const st = w > 7 ? ` style="width:${Math.min(13, w * .62 + 2).toFixed(1)}em"` : '';
@@ -395,15 +398,128 @@ function exHead(e){
     ${e.track ? `<div class="listen"><audio controls preload="none" src="audio/${e.track}.mp3"></audio></div>` : ''}
     <p class="how">${unv(e.how)}${e.howVi ? `<small class="vsub">${e.howVi}</small>` : ''}</p>
     ${ws.length ? `<div class="words"><span class="wl">📒 New words:</span> ${ws.map(w => vt(`{{${w}}}`)).join(' ')}</div>` : ''}
-    ${e.box && e.type !== 'label' ? `<div class="wordbox">${e.box.map(w => w.startsWith('~') ? `<span><s>${vt(w.slice(1))}</s></span>` : `<span>${vt(w)}</span>`).join('')}</div>` : ''}
+    ${e.box && e.type !== 'label' && !e.drag ? `<div class="wordbox">${e.box.map(w => w.startsWith('~') ? `<span><s>${vt(w.slice(1))}</s></span>` : `<span>${vt(w)}</span>`).join('')}</div>` : ''}
     ${e.img ? `<img class="eximg" src="img/${e.img}" alt="" loading="lazy">` : ''}`;
 }
 // nút ✓/✗ (ý kiến riêng, không chấm điểm)
 const tickBtns = k => `<span class="tk" data-tk="${k}"><button type="button" class="tkb" data-v="y" aria-label="Important">✓</button><button type="button" class="tkb" data-v="n" aria-label="Not important">✗</button></span>`;
+/* ============ KÉO THẢ / CHẠM ĐỂ ĐIỀN (bài drag: true, chuyển từ B2 First) ============
+   Khay từ: e.box (chung cả bài, đứng cột phải, dính khi cuộn) hoặc it.box (riêng từng câu, nằm trên câu).
+   Mỗi thẻ chỉ nằm ở 1 chỗ trong cùng phạm vi (scope = cả bài hoặc từng câu). Từ ~ = từ ở câu ví dụ, không có thẻ. */
+const scopeOf = q => q.it && q.it.box ? q.e.id + '-' + q.it.n : q.e.id;
+const chipsOf = (e, it) => ((it && it.box) || e.box || []).filter(w => !w.startsWith('~')).map(w => ({ w: unv(w), key: (w.match(/^\{\{([^}|]+)/) || [])[1] }));
+const chipsOfQ = q => chipsOf(q.e, q.it && q.it.box ? q.it : null);
+function bankOf(e, it){
+  const sc = it ? e.id + '-' + it.n : e.id;
+  return `<div class="bank${it ? ' ibank' : ''}" data-bank="${sc}">
+    ${it ? '' : `<div class="bank-h">👆 Drag a word into a gap<span class="bh2"> – or tap it, then tap a gap</span>.</div>`}
+    <div class="chips">${chipsOf(e, it).map(c => `<div class="chip" data-sc="${sc}" data-w="${esc(c.w)}" role="button" tabindex="0">${esc(c.w)}</div>`).join('')}</div>
+  </div>`;
+}
+let SEL = null; // thẻ đang chọn: { sc, w }
+const slotOpen = k => !!S && (S.phase === 'work' || (S.phase === 'retry' && S.r1 && !S.r1.items[k].ok));
+function paintSlots(){
+  $$('.slot').forEach(b => {
+    const q = qOf(b.dataset.k); if (!q) return;
+    const v = String(S.a[q.k] || '');
+    b.innerHTML = v ? esc(v) : '<span class="sph">&nbsp;</span>';
+    b.classList.toggle('filled', !!v);
+    b.disabled = !slotOpen(q.k);
+    b.classList.toggle('target', !!SEL && SEL.sc === scopeOf(q) && !b.disabled);
+  });
+  $$('.chip').forEach(c => {
+    c.classList.toggle('used', QS.some(q => scopeOf(q) === c.dataset.sc && String(S.a[q.k] || '') === c.dataset.w));
+    c.classList.toggle('sel', !!SEL && SEL.sc === c.dataset.sc && SEL.w === c.dataset.w);
+    c.classList.toggle('off', !(S.phase === 'work' || S.phase === 'retry'));
+  });
+}
+function setSlot(k, v){
+  if (!slotOpen(k)) return;
+  const q0 = qOf(k), sc = scopeOf(q0), moved = [];
+  if (v) QS.forEach(q => { if (q.k !== k && scopeOf(q) === sc && S.a[q.k] === v && slotOpen(q.k)){ S.a[q.k] = ''; moved.push(q); } }); // 1 thẻ chỉ ở 1 chỗ
+  S.a[k] = v || '';
+  const el = $(`.slot[data-k="${k}"]`); if (el) el.classList.remove('bad', 'ok');
+  save(); paintSlots(); progress(); if (S.phase === 'retry') topProgress();
+  if (v && el){ sfx('pop'); el.classList.remove('popin'); void el.offsetWidth; el.classList.add('popin'); }
+  moved.forEach(q => {
+    toast(`↪️ “${esc(v)}” moved from gap ${esc(q.label)} – that gap is empty now.`, 3000);
+    const o = $(`.slot[data-k="${q.k}"]`); if (o){ o.classList.remove('flash'); void o.offsetWidth; o.classList.add('flash'); }
+  });
+}
+// chạm vào ô trống (chưa chọn thẻ) → bảng chọn (điện thoại: khay trượt từ dưới lên)
+function openPicker(slot){
+  const q = qOf(slot.dataset.k), sc = scopeOf(q), cur = String(S.a[q.k] || '');
+  const usedAt = {}; QS.forEach(x => { if (scopeOf(x) === sc && x.k !== q.k && S.a[x.k]) usedAt[String(S.a[x.k])] = x.label; });
+  const p = $('#pop'), sheet = window.innerWidth <= 700;
+  p.classList.add('picker'); p.classList.toggle('sheet', sheet);
+  p.innerHTML = `<div class="pk-h">Gap ${esc(q.label)} · Choose a word:${sheet ? '<button type="button" class="pk-x" aria-label="Close">✕</button>' : ''}</div>
+    <div class="pks">${chipsOfQ(q).map(c => `<button type="button" class="pk${c.w === cur ? ' on' : ''}${usedAt[c.w] ? ' used' : ''}" data-w="${esc(c.w)}">${esc(c.w)}</button>`).join('')}</div>
+    ${cur ? '<button type="button" class="pk clr" data-w="">✖ Clear</button>' : ''}`;
+  p.hidden = false;
+  if (sheet){
+    p.style.left = p.style.top = p.style.width = '';
+    const r = slot.getBoundingClientRect(), room = window.innerHeight - p.offsetHeight;
+    if (r.bottom > room - 8 || r.top < 70) window.scrollBy({ top: r.top - Math.max(70, Math.min(room - r.height - 16, window.innerHeight * .28)) });
+  } else {
+    const r = slot.getBoundingClientRect(), pw = Math.min(320, window.innerWidth - 24);
+    p.style.width = pw + 'px';
+    p.style.left = Math.max(12 + window.scrollX, Math.min(r.left + window.scrollX, window.scrollX + window.innerWidth - pw - 12)) + 'px';
+    const h = p.offsetHeight, below = r.bottom + 8 + h < window.innerHeight || r.top < h + 16;
+    p.style.top = (below ? r.bottom + 8 : r.top - h - 8) + window.scrollY + 'px';
+  }
+  p.onclick = ev => {
+    if (ev.target.closest('.pk-x')){ hidePop(); return; }
+    const b = ev.target.closest('.pk'); if (!b) return; setSlot(q.k, b.dataset.w); hidePop();
+  };
+}
+// kéo thả bằng pointer (chuột + cảm ứng)
+let DRAG = null, dragAt = 0;
+document.addEventListener('pointerdown', ev => {
+  const chip = ev.target.closest('.chip');
+  if (!chip || !S || !(S.phase === 'work' || S.phase === 'retry')) return;
+  DRAG = { chip, id: ev.pointerId, x: ev.clientX, y: ev.clientY, on: false, vy: 0 };
+});
+function dragTick(){
+  if (!DRAG || !DRAG.on) return;
+  if (DRAG.vy) window.scrollBy(0, DRAG.vy);
+  requestAnimationFrame(dragTick);
+}
+document.addEventListener('pointermove', ev => {
+  if (!DRAG || ev.pointerId !== DRAG.id) return;
+  if (!DRAG.on){
+    if (Math.hypot(ev.clientX - DRAG.x, ev.clientY - DRAG.y) < 8) return;
+    DRAG.on = true; hidePop();
+    const g = DRAG.ghost = document.createElement('div');
+    g.className = 'ghost'; g.textContent = DRAG.chip.dataset.w;
+    document.body.appendChild(g); document.body.classList.add('dragging');
+    requestAnimationFrame(dragTick);
+  }
+  ev.preventDefault();
+  DRAG.ghost.style.left = ev.clientX + 'px'; DRAG.ghost.style.top = ev.clientY + 'px';
+  // tự cuộn ở mép màn hình (chưa kéo ra khỏi khay thì không cuộn)
+  const side = DRAG.chip.closest('.dz-side, .ibank'), sr = side && side.getBoundingClientRect();
+  const inSide = sr && ev.clientX >= sr.left && ev.clientX <= sr.right && ev.clientY >= sr.top && ev.clientY <= sr.bottom;
+  if (!inSide) DRAG.out = true;
+  DRAG.vy = !DRAG.out ? 0 : ev.clientY < 80 ? -14 : ev.clientY > window.innerHeight - 90 ? 14 : 0;
+  const over = (document.elementFromPoint(ev.clientX, ev.clientY) || document.body).closest('.slot');
+  $$('.slot.over').forEach(s => { if (s !== over) s.classList.remove('over'); });
+  if (over && !over.disabled && scopeOf(qOf(over.dataset.k)) === DRAG.chip.dataset.sc) over.classList.add('over');
+}, { passive: false });
+function dragEnd(ev, drop){
+  if (!DRAG || ev.pointerId !== DRAG.id) return;
+  const d = DRAG; DRAG = null;
+  if (!d.on) return;
+  d.ghost.remove(); document.body.classList.remove('dragging'); dragAt = Date.now();
+  const over = $('.slot.over'); $$('.slot.over').forEach(s => s.classList.remove('over'));
+  if (drop && over){ SEL = null; setSlot(over.dataset.k, d.chip.dataset.w); }
+}
+document.addEventListener('pointerup', ev => dragEnd(ev, true));
+document.addEventListener('pointercancel', ev => dragEnd(ev, false));
+
 function exList(e){
-  const ex = (e.examples || []).map((t, j) => `<div class="it example${e.conv ? ' conv' : ''}"><span class="cn">▶</span><div class="itb">${renderT(t, null, true)}${e.tick ? tickBtns(e.id + '-ex' + (j || '')) : ''}</div></div>`).join('');
+  const ex = (e.examples || []).map((t, j) => `<div class="it example${e.conv ? ' conv' : ''}"><span class="cn">▶</span><div class="itb">${e.exBox ? `<div class="wordbox">${e.exBox.map(w => `<span>${vt(w)}</span>`).join('')}</div>` : ''}${renderT(t, null, true)}${e.tick ? tickBtns(e.id + '-ex' + (j || '')) : ''}</div></div>`).join('');
   return `<div class="items">${ex}${itemsOfEx(e).map(it => `<div class="it${e.conv ? ' conv' : ''}" data-item="${e.id}-${it.n}">
-      <span class="cn">${it.n}</span><div class="itb">${renderT(it.t, keysOf(e, it))}${it.v ? ` <span class="vb">(${vt(it.v)})</span>` : ''}${e.tick ? tickBtns(e.id + '-' + it.n) : ''}${fixBox(e, it)}</div></div>`).join('')}</div>
+      <span class="cn">${it.n}</span><div class="itb">${e.drag && it.box ? bankOf(e, it) : ''}${renderT(it.t, keysOf(e, it))}${it.v ? ` <span class="vb">(${vt(it.v)})</span>` : ''}${e.tick ? tickBtns(e.id + '-' + it.n) : ''}${fixBox(e, it)}</div></div>`).join('')}</div>
     ${e.readAloud ? `<div class="recbox"><h3>🎙 Read aloud</h3><p class="how">Now read all the sentences above aloud (with your answers) and record yourself.</p>
       <div class="sq" id="sq-${e.id}-ra"></div></div>` : ''}`;
 }
@@ -464,8 +580,8 @@ function buildLesson(){
           <div class="vgrid">${allWords.map(k => `<div class="vi">${vt('{{' + k + '}}')}<span class="vipa">${esc(VOCAB[k].ipa)}</span><span class="vmean">${esc(VOCAB[k].vi)}</span></div>`).join('')}</div></div></details>` : ''}
         ${LESSON.grammar ? `<details class="gram"><summary>📘 Grammar: ${esc(LESSON.title)} ▸</summary><div class="gbody">${LESSON.grammar}</div></details>` : ''}
       </section>
-      ${LESSON.ex.map(e => `<section class="card ex" id="ex${e.id}">${exHead(e)}${
-        e.type === 'label' ? exLabel(e) : e.type === 'pics' ? exPics(e) : e.type === 'text' ? exText(e) : e.type === 'speak' ? exSpeak(e) : exList(e)}</section>`).join('')}
+      ${LESSON.ex.map(e => { const body = e.type === 'label' ? exLabel(e) : e.type === 'pics' ? exPics(e) : e.type === 'text' ? exText(e) : e.type === 'speak' ? exSpeak(e) : exList(e);
+        return `<section class="card ex" id="ex${e.id}">${exHead(e)}${e.drag && e.box ? `<div class="dz"><div class="dz-work">${body}</div><aside class="dz-side">${bankOf(e)}</aside></div>` : body}</section>`; }).join('')}
     </div>`;
 
   // gõ chữ
@@ -485,6 +601,21 @@ function buildLesson(){
   });
   // chạm lựa chọn
   $('#app').addEventListener('click', ev => {
+    // kéo thả: chạm thẻ từ → chọn; chạm ô trống → đặt thẻ đang chọn, hoặc mở bảng chọn
+    const chip = ev.target.closest('.chip');
+    if (chip){
+      if (Date.now() - dragAt < 400 || !(S.phase === 'work' || S.phase === 'retry')) return;
+      SEL = SEL && SEL.sc === chip.dataset.sc && SEL.w === chip.dataset.w ? null : { sc: chip.dataset.sc, w: chip.dataset.w };
+      if (SEL) sfx('tick'); paintSlots(); return;
+    }
+    const slot = ev.target.closest('.slot');
+    if (slot){
+      if (slot.disabled || Date.now() - dragAt < 400) return;
+      const q = qOf(slot.dataset.k);
+      if (SEL && SEL.sc === scopeOf(q)){ const w = SEL.w; SEL = null; setSlot(q.k, w); }
+      else openPicker(slot);
+      return;
+    }
     // ✓/✗ (không chấm điểm)
     const tb = ev.target.closest('.tkb');
     if (tb && !tb.disabled && S.phase === 'work'){
@@ -653,6 +784,15 @@ function paintChoices(){
 }
 function paintMarks(){
   QS.filter(q => q.tok.kind !== 'ch').forEach(q => {
+    const sl = $(`.slot[data-k="${q.k}"]`);
+    if (sl){
+      sl.classList.remove('ok', 'bad'); const old = sl.parentNode.querySelector('.sol'); if (old) old.remove();
+      if (S.phase === 'work') return;
+      if (S.phase === 'review' || S.phase === 'retry'){ const r1 = S.r1.items[q.k]; if (r1.ok || sameAns(q.k)) sl.classList.add(r1.ok ? 'ok' : 'bad'); return; }
+      const R = (S.r2 || S.r1).items[q.k]; sl.classList.add(R.ok ? 'ok' : 'bad');
+      if (!R.ok) sl.insertAdjacentHTML('afterend', `<span class="sol">→ ${esc(q.tok.alts[0])}</span>`);
+      return;
+    }
     const el = $(`input.txt[data-k="${q.k}"]`); if (!el) return;
     el.classList.remove('ok', 'bad');
     const sol = el.parentNode.querySelector('.sol'); if (sol) sol.remove();
@@ -681,7 +821,7 @@ function paintMarks(){
   $$('.gw, .ch[data-k]').forEach(w => w.removeAttribute('data-n'));
   if (S.phase === 'retry') wrongKeys().forEach(k => {
     const q = qOf(k); if (toks(q.it.t).length < 2 || q.e.type === 'text') return;
-    const el = $(`input.txt[data-k="${k}"]`), w = el ? el.parentNode : $(`.ch[data-k="${k}"]`);
+    const el = $(`input.txt[data-k="${k}"], .slot[data-k="${k}"]`), w = el ? el.parentNode : $(`.ch[data-k="${k}"]`);
     if (w) w.setAttribute('data-n', q.ti + 1);
   });
 }
@@ -724,7 +864,7 @@ function renderSummary(){
     ${R.score < R.total ? '<div class="big">Let’s review the answers below 👇</div>' : ''}</div></div>`;
   updateStatus();
 }
-function paintAll(){ paintGuide(); paintMarks(); paintChoices(); paintTicks(); paintRec(); focusWrong(S.phase === 'retry'); renderTop(); renderSummary(); renderWho(); progress(); }
+function paintAll(){ paintGuide(); paintSlots(); paintMarks(); paintChoices(); paintTicks(); paintRec(); focusWrong(S.phase === 'retry'); renderTop(); renderSummary(); renderWho(); progress(); }
 
 /* ============ CHỐNG NỘP NHẦM + LINK LÀM LẠI CỦA CÔ ============ */
 // Còn trống quá tỉ lệ này thì không cho nộp lần 1; làm chưa đủ số phút này thì chưa cho nộp.

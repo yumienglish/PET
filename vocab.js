@@ -7,14 +7,22 @@
    Nạp TRƯỚC app.js, chỉ khai báo; app.js boot() gọi vocabBoot() khi có &m=vocab.
    ===================================================================== */
 const VMODE = new URLSearchParams(location.search).get('m') === 'vocab';
-const VROUNDS = [
+// Các loại vòng. Bài nào cũng dùng VROUNDS (tính lại trong vocabBoot theo VL.rounds; không khai báo = 4 vòng gốc rec/mean/form/ctx).
+// 'pic' cần hình: img/vocab/<VL.img>/<khoá, dấu cách → ->.webp
+const VROUND_DEFS = [
   { id: 'rec', icon: '👀', name: 'Recognition', how: 'Look at the word and listen. Tap the correct meaning.', vi: 'Nhìn từ, nghe phát âm rồi chọn nghĩa đúng.' },
   { id: 'mean', icon: '🧠', name: 'Meaning recall', how: 'Read the word and the example. Say the meaning in your head, then flip the card and check. Be honest!',
     vi: 'Đọc từ và câu ví dụ, tự nhớ nghĩa trong đầu rồi lật thẻ để kiểm tra. Trung thực nhé!' },
+  { id: 'pic', icon: '🖼️', name: 'Picture match', how: 'Listen and read the word. Tap the picture that shows it.', vi: 'Nghe và đọc từ, chạm vào hình đúng với từ đó.' },
   { id: 'form', icon: '⌨️', name: 'Form recall', how: 'Read the meaning. Type the missing English word or phrase.', vi: 'Đọc nghĩa rồi gõ từ / cụm từ tiếng Anh còn thiếu.' },
   { id: 'ctx', icon: '🧩', name: 'Context', how: 'Complete each sentence. Change the form if needed (die → died, let → lets…).', vi: 'Điền từ vào câu. Nhớ đổi dạng từ khi cần.' },
 ];
+let VROUNDS = VROUND_DEFS.filter(r => r.id !== 'pic');
 let VL = null, VS = null, VG = null; // bài từ vựng, trạng thái đã lưu, vòng đang chơi
+const vres = id => (VS && VS.res && VS.res[id]) || { score: 0, total: 0, wrong: [] };
+const vimg = c => VL && VL.img ? `img/vocab/${VL.img}/${c.k.replace(/\s+/g, '-')}.webp` : '';
+// 2 thẻ gần nghĩa / cùng hình → không làm đáp án nhiễu của nhau
+const vnd = (a, b) => (a.nd || []).includes(b.k) || (b.nd || []).includes(a.k);
 const vKey = w => 'pet-vocab-' + String(VOCAB_LESSONS[w].code).toLowerCase().replace(/\s+/g, '');
 const vsave = () => lsSet(vKey(WEEK_NO), VS);
 const vblank = () => ({ name: '', cls: '', startedAt: null, leaves: 0, phase: 'learn', seen: {}, noted: false, res: {}, r1: null, sid: '', sent1: false });
@@ -39,7 +47,12 @@ function vocabBoot(){
   $('#back').hidden = false;
   document.title = `Vocab ${String(WEEK_NO).padStart(2, '0')} · ${VL.title} – PET Arena`;
   $('#heroSub').textContent = `MISSION ${String(WEEK_NO).padStart(2, '0')} · VOCAB · ${VL.code}: ${VL.title}`;
+  VROUNDS = (VL.rounds || ['rec', 'mean', 'form', 'ctx']).map(id => VROUND_DEFS.find(r => r.id === id));
   VS = Object.assign(vblank(), vocabState(WEEK_NO));
+  // bài đổi bộ vòng khi em đang làm dở → về vòng đầu của bộ mới (giữ từ đã xem + đã chép vở)
+  if (!['learn', 'done'].concat(VROUNDS.map(r => r.id)).includes(VS.phase)){ VS.phase = VS.noted ? VROUNDS[0].id : 'learn'; VS.res = {}; }
+  const pi = VROUNDS.findIndex(r => r.id === VS.phase), miss = pi > 0 && VROUNDS.slice(0, pi).find(r => !VS.res[r.id]);
+  if (miss) VS.phase = miss.id;
   const me = lsGet(ME_KEY) || {};
   if (!VS.name && me.name){ VS.name = me.name; VS.cls = me.cls || ''; }
   if (!VS.startedAt){ VS.startedAt = new Date().toISOString(); }
@@ -165,13 +178,29 @@ function vq(){
       if (!ok) b.classList.add('bad');
       vmark(j, ok, VL.cards[Number(b.dataset.j)].vi); vnext(ok ? 750 : 1700);
     });
+  } else if (id === 'pic'){
+    const pool = VL.cards.map((_, x) => x).filter(x => x !== j && !vnd(c, VL.cards[x]));
+    const opts = shuffle([j].concat(shuffle(pool).slice(0, 3)));
+    vwrap(`<section class="card vx-game">${vprog()}${tagAgain}
+      <div class="vx-q"><button class="vx-say" type="button" aria-label="Listen">🔊</button> ${esc(c.w)}</div>
+      <div class="vx-sub">Tap the picture that shows this word.</div>
+      <div class="vx-pics">${opts.map(x => `<button class="vx-pic" type="button" disabled data-j="${x}"><img src="${vimg(VL.cards[x])}" alt=""><span class="vx-pl">${esc(VL.cards[x].w)}</span></button>`).join('')}</div></section>`);
+    say(c.say || c.w); $('.vx-say').onclick = () => say(c.say || c.w);
+    setTimeout(() => $$('.vx-pic').forEach(b => { b.disabled = false; }), 300);
+    $$('.vx-pic').forEach(b => b.onclick = () => {
+      if (VG.lock) return; VG.lock = true;
+      const ok = Number(b.dataset.j) === j;
+      $$('.vx-pic').forEach(x => { x.classList.add('shown'); if (Number(x.dataset.j) === j) x.classList.add('ok'); });
+      if (!ok) b.classList.add('bad');
+      vmark(j, ok, VL.cards[Number(b.dataset.j)].w); vnext(ok ? 900 : 2200);
+    });
   } else if (id === 'mean'){
     vwrap(`<section class="card vx-game">${vprog()}${tagAgain}
       <div class="vx-flip" id="vxFlip"><div class="vx-face front">
           <div class="vx-q"><button class="vx-say" type="button" aria-label="Listen">🔊</button> ${esc(c.w)}</div>
           <div class="vx-ex">“${esc(c.ex)}”</div>
           <div class="vx-sub">Say the meaning in your head… 🤔</div></div>
-        <div class="vx-face back"><div class="vx-mean">${esc(c.vi)}</div><div class="vx-en">${esc(c.en)}</div><div class="vx-ipa">${esc(c.ipa)}</div></div></div>
+        <div class="vx-face back">${vimg(c) ? `<img class="vx-bimg" src="${vimg(c)}" alt="">` : ''}<div class="vx-mean">${esc(c.vi)}</div><div class="vx-en">${esc(c.en)}</div><div class="vx-ipa">${esc(c.ipa)}</div></div></div>
       <div class="vx-row" id="vxRow"><button class="btn" id="vxShow" type="button">🔄 FLIP</button></div></section>`);
     say(c.say || c.w); $('.vx-say').onclick = ev => { ev.stopPropagation(); say(c.say || c.w); };
     const flip = () => {
@@ -242,7 +271,7 @@ function vroundEnd(){
 
 /* ---------- Xong 4 vòng: chấm, gửi bài, mở Flashcards ---------- */
 function vfinish(){
-  const score = VROUNDS.reduce((a, R) => a + VS.res[R.id].score, 0), total = VROUNDS.reduce((a, R) => a + VS.res[R.id].total, 0);
+  const score = VROUNDS.reduce((a, R) => a + vres(R.id).score, 0), total = VROUNDS.reduce((a, R) => a + vres(R.id).total, 0);
   VS.r1 = { at: new Date().toISOString(), leaves: VS.leaves || 0, score, total, items: {} };
   VS.phase = 'done'; VS.sid = VS.sid || makeSid(); vsave(); VG = null;
   vsend();
@@ -257,7 +286,7 @@ function vdone(fresh){
     <section class="card summary vx-sum">
       <div class="sumr"><div class="pl-tag">MISSION CLEAR${fresh ? ' 🎉' : ''}</div>
         <div class="score">${R.score}<span>/${R.total}</span></div>
-        <div class="vx-rounds">${VROUNDS.map((r, i) => `<span class="tag${VS.res[r.id].score === VS.res[r.id].total ? ' ok' : ''}">${r.icon} R${i + 1} ${VS.res[r.id].score}/${VS.res[r.id].total}</span>`).join('')}</div>
+        <div class="vx-rounds">${VROUNDS.map((r, i) => `<span class="tag${vres(r.id).score === vres(r.id).total ? ' ok' : ''}">${r.icon} R${i + 1} ${vres(r.id).score}/${vres(r.id).total}</span>`).join('')}</div>
         ${z.total ? `<div class="xpgain"><b>+${z.total} XP</b><span>${parts.map(p => `${p[0]} +${p[1]}`).join(' · ')}</span></div>` : ''}
         <div class="status" id="vxStatus"></div>
         <div class="vx-row left"><button class="btn ghost" id="vxPractice" type="button">🔁 PRACTICE AGAIN</button>
@@ -306,7 +335,7 @@ function vflashBind(){
     const c = VL.cards[VF.order[VF.i]];
     $('#vxFc').classList.remove('on');
     $('#vxFcF').innerHTML = `<div class="vx-q"><button class="vx-say" type="button" aria-label="Listen">🔊</button> ${esc(c.w)}</div><div class="vx-ipa">${esc(c.ipa)}</div>`;
-    $('#vxFcB').innerHTML = `<div class="vx-mean">${esc(c.vi)}</div><div class="vx-en">${esc(c.en)}</div><div class="vx-ex">“${esc(c.ex)}”</div>`;
+    $('#vxFcB').innerHTML = `${vimg(c) ? `<img class="vx-bimg" src="${vimg(c)}" alt="">` : ''}<div class="vx-mean">${esc(c.vi)}</div><div class="vx-en">${esc(c.en)}</div><div class="vx-ex">“${esc(c.ex)}”</div>`;
     $('#vxFcN').textContent = (VF.i + 1) + '/' + VF.order.length;
     $('#vxFcF .vx-say').onclick = ev => { ev.stopPropagation(); say(c.say || c.w); };
   };
@@ -331,13 +360,13 @@ function vstatus(){
 function vpayload(){
   const me = lsGet(ME_KEY) || {};
   const sections = VROUNDS.map((R, i) => ({ id: String(i + 1), title: `Round ${i + 1} · ${R.name}${R.id === 'mean' ? ' (học sinh tự đánh giá)' : ''}`,
-    score: VS.res[R.id].score, total: VS.res[R.id].total }));
-  const q = { rec: c => `${c.w} → chọn nghĩa`, mean: c => `${c.w} → tự nhớ nghĩa`, form: c => `${c.vi} → ${c.f.replace(/[{}]/g, '')}`, ctx: c => cPlain(c) };
-  const right = { rec: c => c.vi, mean: c => c.vi, form: c => fTarget(c), ctx: c => cParts(c).alts[0] };
+    score: vres(R.id).score, total: vres(R.id).total }));
+  const q = { rec: c => `${c.w} → chọn nghĩa`, mean: c => `${c.w} → tự nhớ nghĩa`, pic: c => `${c.w} → chọn hình`, form: c => `${c.vi} → ${c.f.replace(/[{}]/g, '')}`, ctx: c => cPlain(c) };
+  const right = { rec: c => c.vi, mean: c => c.vi, pic: c => "hình “" + c.w + "”", form: c => fTarget(c), ctx: c => cParts(c).alts[0] };
   const items = [];
-  VROUNDS.forEach((R, i) => VS.res[R.id].wrong.forEach(x => { const c = VL.cards[x.j];
+  VROUNDS.forEach((R, i) => vres(R.id).wrong.forEach(x => { const c = VL.cards[x.j];
     items.push({ sec: String(i + 1), n: c.w, q: q[R.id](c), ans: x.ans, correct: right[R.id](c), ok: false }); }));
-  const hard = VL.cards.filter((c, j) => VROUNDS.filter(R => VS.res[R.id].wrong.some(x => x.j === j)).length >= 2).map(c => c.w);
+  const hard = VL.cards.filter((c, j) => VROUNDS.filter(R => vres(R.id).wrong.some(x => x.j === j)).length >= 2).map(c => c.w);
   return { app: 'btvn', unit: 'PET', title: `PET Vocab ${VL.code} ${VL.title} – Week ${WEEK_NO}`, name: VS.name || me.name || '', cls: VS.cls || me.cls || '',
     sid: VS.sid, redo: 0, attempt: 1, canRetry: false,
     startedAt: VS.startedAt, submittedAt: VS.r1.at, timeTakenSec: secsBetween(VS.startedAt, VS.r1.at), leaves: VS.r1.leaves,
