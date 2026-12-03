@@ -177,7 +177,7 @@ function yaHome(){
   const row = document.createElement('div'); row.className = 'yarow';
   row.appendChild(YA.trophy({ theme: YA_OPTS.theme }));
   const out = document.createElement('button'); out.type = 'button'; out.className = 'linkbtn'; out.textContent = 'Log out';
-  out.onclick = async () => { if (await modal('Log out of PET Arena?<br><small class="muted">Đăng xuất? Lần sau em phải nhập lại nickname + PIN.</small>', 'Log out', 'Stay')) YA.logout(); };
+  out.onclick = async () => { if (await modal('Log out of PET Arena?<br><small class="muted">Đăng xuất? Lần sau em phải nhập lại nickname + PIN.</small>', 'Log out', 'Stay')) YA.logout(true); };
   if (window.YumiAvatar) row.appendChild(YumiAvatar.button({ style: 'teen', theme: YA_OPTS.theme, onSave: () => { yaSync(); renderHome(); } }));
   row.appendChild(out); card.appendChild(row);
   yaAvatar();

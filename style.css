@@ -250,8 +250,8 @@ input.txt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
 input.txt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
 input.txt:disabled{opacity:1;-webkit-text-fill-color:currentColor}
 .gw{display:inline-block;position:relative;vertical-align:middle}
-input.txt.gap{width:5.2em;text-align:center;padding:6px 6px;line-height:1.4}
-input.txt.noun{width:12em;max-width:100%;padding:6px 8px}
+input.txt.gap{width:5.2em;text-align:center;min-height:38px;padding:6px 6px;line-height:1.4}
+input.txt.noun{width:12em;max-width:100%;min-height:38px;padding:6px 8px}
 .sol{font-size:15px;font-weight:800;color:var(--ok);margin-left:6px;white-space:nowrap}
 .gw[data-n]::before,.ch[data-n]::before{content:attr(data-n);position:absolute;top:-9px;left:-7px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;border-radius:999px;width:17px;height:17px;display:flex;align-items:center;justify-content:center;line-height:1;z-index:1}
 .ch[data-n]{position:relative}
