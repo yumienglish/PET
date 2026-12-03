@@ -17,7 +17,7 @@
 /* ---- MỞ TUẦN ----
    OPEN_WEEK_SET = tuần mở tay (như trước đây). OPEN_DATES = ngày TỰ MỞ từng tuần (0h giờ Việt Nam), VD { 3: '2026-12-01', 4: '2026-12-08' }:
    đến ngày đó tuần tự mở, không cần sửa số. Chỉ tự mở khi tuần đó đã có bài. Tuần chưa mở vẫn xem trước được bằng ?preview. */
-const OPEN_WEEK_SET = 3;
+const OPEN_WEEK_SET = 4;
 const OPEN_DATES = {};
 
 // Máy chủ nhận bài (Code.gs dùng chung với các trang BTVN khác)
@@ -122,14 +122,6 @@ const VOCAB = {
   'violinist':     { w: 'violinist', ipa: '/ˌvaɪəˈlɪnɪst/', vi: 'người chơi đàn vi-ô-lông' },
   'on the positive side': { w: 'on the positive side', ipa: '/ɒn ðə ˈpɒzətɪv saɪd/', vi: 'về mặt tích cực, điều tốt là…' },
   'publicity':     { w: 'publicity', ipa: '/pʌbˈlɪsəti/', vi: 'sự quảng bá, sự chú ý của báo chí' },
-  'cloth':         { w: 'a cloth', ipa: '/klɒθ/', vi: 'khăn lau, miếng vải' },
-  'flour':         { w: 'flour', ipa: '/ˈflaʊə/', vi: 'bột mì' },
-  'gift wrap':     { w: 'gift wrap', ipa: '/ˈɡɪft ræp/', vi: 'giấy gói quà' },
-  'glue':          { w: 'glue', ipa: '/ɡluː/', vi: 'keo dán, hồ dán' },
-  'ribbon':        { w: 'ribbon', ipa: '/ˈrɪbən/', vi: 'ruy băng' },
-  'scissors':      { w: 'scissors', ipa: '/ˈsɪzəz/', vi: 'cái kéo' },
-  'sticky tape':   { w: 'sticky tape', ipa: '/ˈstɪki teɪp/', vi: 'băng dính' },
-  'string':        { w: 'string', ipa: '/strɪŋ/', vi: 'dây, sợi dây nhỏ' },
   'spare time':    { w: 'spare time', ipa: '/speə taɪm/', vi: 'thời gian rảnh' },
   'crowded':       { w: 'crowded', ipa: '/ˈkraʊdɪd/', vi: 'đông đúc, chật người' },
   'material':      { w: 'material', ipa: '/məˈtɪəriəl/', vi: 'vải, chất liệu' },
@@ -640,7 +632,7 @@ const LESSONS = {
   /* ===================== TUẦN 4 – Unit 2 ===================== */
   4: {
     code: 'Unit 2', title: 'Quantifiers',
-    newWords: ['disappointing', 'what a shame', 'spare time', 'crowded', 'material', 'room', 'flour', 'glue', 'string', 'cloth'],
+    newWords: ['disappointing', 'what a shame', 'spare time', 'crowded', 'material', 'room'],
     // Ô Grammar: tóm tắt thật ngắn, ví dụ KHÔNG trùng với câu / cụm trong bài tập
     grammar: `
       <h4>1. Lượng từ đi với loại danh từ nào?</h4>
@@ -693,21 +685,7 @@ const LESSONS = {
             h: 'Ben đang nói điều tốt: <b>một chút</b> quảng bá (ý tích cực).' },
         ] },
 
-      /* Bài 3 (sách Ex 4, đổi thành nói 1 mình + ghi âm) */
-      { id: '4', type: 'speak',
-        title: 'What do you need?',
-        how: 'What do you need for each activity? Use quantifiers (<i>a lot of, a couple of, a bit of, a few, some, several…</i>), the words in the box and your own ideas. Record your answer.<br>e.g. <i>To play tennis, you need a couple of tennis rackets and lots of tennis balls.</i>',
-        howVi: 'Nói cần những gì cho mỗi hoạt động, dùng lượng từ + từ trong khung, rồi ghi âm.',
-        box: ['bread', 'butter', '{{cloth|a cloth}}', 'eggs', '{{flour}}', 'fruit', '{{gift wrap}}', '{{glue}}', '{{matches}}', 'paper', '{{ribbon}}', 'salt',
-          '{{scissors}}', 'soap', '{{sticky tape}}', '{{string}}', 'sugar', 'tennis balls', 'tennis rackets', 'water', 'wood'],
-        prompts: [
-          { lead: 'What do you need to make a cake?', ex: 'To make a cake, you need a few eggs, a lot of flour, …' },
-          { lead: 'What do you need to wash a very dirty car?', ex: 'To wash a very dirty car, you need lots of water, …' },
-          { lead: 'What do you need to wrap a present?', ex: 'To wrap a present, you need a bit of gift wrap, …' },
-          { lead: 'What do you need to make a picnic for 20 people?', ex: 'To make a picnic for 20 people, you need a lot of bread, …' },
-        ] },
-
-      /* Bài 4 (sách Ex 7 + Ex 8 gộp, cùng 1 bài nghe 2.2 = CD1 Track 07) */
+      /* Bài 3 (sách Ex 7 + Ex 8 gộp, cùng 1 bài nghe 2.2 = CD1 Track 07) */
       { id: '7', type: 'list', track: 'u2-ex7',
         title: 'What are they talking about?',
         how: 'Listen. What is each speaker talking about? Is he / she happy 🙂 or unhappy 🙁? Tap two answers for each speaker.',
@@ -725,7 +703,7 @@ const LESSONS = {
             h: ['Nghe lại: một nơi đông vừa đủ, không khí (atmosphere) dễ chịu.', '“just enough to create a good atmosphere” → vui hay buồn?'] },
         ] },
 
-      /* Bài 5 (sách Ex 9) – chọn, KHÔNG có audio để nghe check */
+      /* Bài 4 (sách Ex 9) – chọn, KHÔNG có audio để nghe check */
       { id: '9', type: 'list',
         title: 'Too much, too many or enough?',
         how: 'Tap the correct option.',
@@ -739,7 +717,7 @@ const LESSONS = {
           { t: 'Don’t eat any more biscuits. You’ve already had ((too many biscuits/*too many)).', h: 'Câu trước đã nói “biscuits” rồi → không cần nhắc lại danh từ.' },
         ] },
 
-      /* Bài 6 (sách Ex 10) – gõ too much / too many / enough */
+      /* Bài 5 (sách Ex 10) – gõ too much / too many / enough */
       { id: '10', type: 'list',
         title: 'Complete the sentences',
         how: 'Complete the sentences with <i>too much</i>, <i>too many</i> or <i>enough</i>.',
@@ -753,7 +731,7 @@ const LESSONS = {
           { t: 'You can make a skirt with this {{material}}, but there isn’t [[enough]] for a dress.', h: 'Đủ may chân váy, nhưng may đầm thì <b>không đủ</b>.' },
         ] },
 
-      /* Bài 7 (sách Ex 11) – for hay to */
+      /* Bài 6 (sách Ex 11) – for hay to */
       { id: '11', type: 'list',
         title: 'For or to?',
         how: 'Add <i>for</i> or <i>to</i> to these sentences.',
@@ -767,7 +745,7 @@ const LESSONS = {
           { t: 'There wasn’t enough light [[for]] me [[to]] see the words on the page.', h: ['Phía sau là <b>người</b> (me).', 'Phía sau là <b>động từ</b> (see).'] },
         ] },
 
-      /* Bài 8 (sách Ex 13) – bảng câu hỏi, 12 chỗ trống */
+      /* Bài 7 (sách Ex 13) – bảng câu hỏi, 12 chỗ trống */
       { id: '13', type: 'text',
         title: 'What’s right for you?',
         how: 'Read the questionnaire and complete it with the words below.',
@@ -785,7 +763,7 @@ const LESSONS = {
             h: ['Phải cố bỏ → ăn <b>quá nhiều</b> (chocolate không đếm được).', 'Câu phủ định: không ăn <b>chút nào</b>.'] },
         ] },
 
-      /* Bài 9 (sách Ex 14 + 3 câu thêm từ bài nghe 2.4 = CD1 Track 09) */
+      /* Bài 8 (sách Ex 14 + 3 câu thêm từ bài nghe 2.4 = CD1 Track 09) */
       { id: '14', type: 'list', track: 'u2-ex14',
         title: 'Frank or Alison?',
         how: 'Listen to Frank and Alison talking about their answers to the questionnaire. Tap <b>Frank</b> or <b>Alison</b>.',
@@ -909,12 +887,12 @@ const VOCAB_LESSONS = {
       paras: [
         'Hi, I’m Khoa. For the school science fair, our teacher put me in a team with three people I hardly knew. ‘This project will teach you a lot about {{character}},’ she said. She was right.',
         'First, there’s Vy. She’s {{confident}} and {{positive}} about everything: ‘We’re going to win, guys!’ She’s also {{hard-working}} – she stays in the library until it closes. And she’s {{reliable}}: if Vy says she’ll do something, it’s done. She has a great {{sense of humour}}, too. Her jokes are terrible, but we laugh anyway.',
-        'Then there’s Nam. He’s very {{serious}} – he almost never smiles – and a bit {{shy}}. In our first meeting he didn’t say a word. But he’s incredibly {{patient}}: he explained the maths to me five times and didn’t get angry once. I’m the {{impatient}} one. When the computer is slow, I want to throw it out of the window.',
-        'And then there’s Duc. To be fair, he isn’t {{mean}} – he’s actually quite {{generous}} and bought everyone bubble tea. But he’s so {{lazy}}! He promised to bring the poster paper and forgot. Twice. He’s the most {{unreliable}} person I know. When things go wrong, he gets {{negative}} and says, ‘We’re going to fail anyway.’',
+        'Then there’s Nam. He’s very {{serious}} – he almost never smiles. In our first meeting he didn’t say a word. But he’s incredibly {{patient}}: he explained the maths to me five times and didn’t get angry once. I’m the {{impatient}} one. When the computer is slow, I want to throw it out of the window.',
+        'And then there’s Duc. To be fair, he’s quite {{generous}} – he bought everyone bubble tea. But he promised to bring the poster paper and forgot. Twice. He’s the most {{unreliable}} person I know. When things go wrong, he gets {{negative}} and says, ‘We’re going to fail anyway.’',
         'The night before the fair, I was so {{nervous}} that I couldn’t sleep, and Nam was even more {{anxious}} than me. Then Duc did something {{stupid}}: he knocked a glass of water all over our model. But Vy stayed {{calm}}. ‘OK, no problem. We can fix it,’ she said. That’s why we all {{trust}} her.',
         'And guess what? Duc fixed it! It turns out he’s really {{creative}} – he made a new model from old boxes in two hours. He’s a {{talented}} artist; he just never shows his {{talent}}. Nam is the most {{intelligent}} student in our class, but Duc is {{clever}} in a different way.',
         'At the fair, one judge was really {{unpleasant}}. He didn’t smile once and said our idea was ‘nothing special’. The other judge was {{pleasant}} and {{kind}}: she asked lots of questions and listened to every answer. Another team said they built their robot alone, but everyone knew their parents did it. That was {{dishonest}}. We were {{honest}}: we told the judges about the water and the new model.',
-        'We came second. Not bad! My mum said, ‘You were {{sensible}}. You didn’t panic – you just fixed the problem.’ Next year I want the same team. Even Duc.',
+        'We came second. Not bad! My mum said, ‘You didn’t panic – you just fixed the problem.’ Next year I want the same team. Even Duc.',
       ],
     },
     cards: [
@@ -937,15 +915,9 @@ const VOCAB_LESSONS = {
       { set: 1, k: 'confident', w: 'confident', ipa: '/ˈkɒnfɪdənt/', vi: 'tự tin', en: 'feeling sure about yourself and your abilities',
         ex: 'She felt confident before her speaking test.', f: '{confident}',
         c: 'After lots of practice, Mai felt [[confident]] enough to sing on stage.' },
-      { set: 1, k: 'shy', w: 'shy', ipa: '/ʃaɪ/', vi: 'nhút nhát, ngại ngùng', en: 'nervous about meeting or talking to new people',
-        ex: 'The shy boy in the corner is actually really funny.', f: '{shy}',
-        c: 'When I was little, I was so [[shy]] that I hid behind my mum when visitors came.' },
       { set: 1, k: 'hard-working', w: 'hard-working', ipa: '/ˌhɑːd ˈwɜːkɪŋ/', vi: 'chăm chỉ', en: 'putting a lot of effort and time into your work',
         ex: 'The hard-working farmers start before sunrise.', f: '{hard-working}', fa: ['hardworking'],
         c: 'Linh studies every evening and at weekends – she’s very [[hard-working|hardworking]].' },
-      { set: 1, k: 'lazy', w: 'lazy', ipa: '/ˈleɪzi/', vi: 'lười biếng', en: 'not wanting to work or make any effort',
-        ex: 'My cat is so lazy – she sleeps eighteen hours a day.', f: '{lazy}',
-        c: 'My brother is too [[lazy]] to walk to school, so he always asks Dad for a lift.' },
       { set: 1, k: 'sense of humour', w: 'sense of humour', ipa: '/sens əv ˈhjuːmə/', vi: 'khiếu hài hước', en: 'the ability to laugh and see when something is funny',
         ex: 'You need a sense of humour when your little brother draws on your homework.', f: 'sense of {humour}', fa: ['sense of humour', 'humor', 'sense of humor'],
         c: 'Bao makes everyone laugh. His [[sense of humour|sense of humor]] is brilliant.' },
@@ -961,9 +933,6 @@ const VOCAB_LESSONS = {
       { set: 1, k: 'generous', w: 'generous', ipa: '/ˈdʒenərəs/', vi: 'hào phóng, rộng rãi', en: 'happy to give more money or help than usual',
         ex: 'It was generous of you to share your lunch.', f: '{generous}',
         c: 'My aunt is so [[generous]] – she gave every child in the family a new bike.' },
-      { set: 1, k: 'mean', w: 'mean', ipa: '/miːn/', vi: 'keo kiệt, bủn xỉn', en: 'not wanting to spend money or share things',
-        ex: 'Don’t be mean – give your sister some of your sweets.', f: '{mean}',
-        c: 'He’s too [[mean]] to buy his friends a birthday present.' },
 
       /* ---- Set 2 · Test 2 (16 từ) ---- */
       { set: 2, k: 'honest', w: 'honest', ipa: '/ˈɒnɪst/', vi: 'thật thà, trung thực', en: 'telling the truth',
@@ -999,9 +968,6 @@ const VOCAB_LESSONS = {
       { set: 2, k: 'unpleasant', w: 'unpleasant', ipa: '/ʌnˈpleznt/', vi: 'khó ưa, khó chịu', en: 'not friendly or nice',
         ex: 'The waiter was quite unpleasant to us.', f: '{unpleasant}',
         c: 'The man shouted at the shop assistant for no reason. He was really [[unpleasant]].' },
-      { set: 2, k: 'sensible', w: 'sensible', ipa: '/ˈsensəbl/', vi: 'chín chắn, biết suy nghĩ', en: 'practical; doesn’t do stupid things',
-        ex: 'Taking an umbrella was a sensible idea.', f: '{sensible}',
-        c: 'Be [[sensible]] – don’t swim in the sea when there’s a storm.' },
       { set: 2, k: 'trust', w: 'trust', ipa: '/trʌst/', vi: 'tin, tin tưởng (động từ)', en: 'to be sure that someone is honest and will do the right thing',
         ex: 'I trust my best friend with all my secrets.', f: '{trust} (verb)',
         c: 'Don’t lend him money. I don’t [[trust]] him.' },
