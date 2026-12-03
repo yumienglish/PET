@@ -115,6 +115,27 @@ const VOCAB = {
   'realize':       { w: 'realize', ipa: '/ˈrɪəlaɪz/', vi: 'nhận ra' },
   'notice':        { w: 'notice', ipa: '/ˈnəʊtɪs/', vi: 'tấm biển, thông báo' },
   'treasure':      { w: 'treasure', ipa: '/ˈtreʒə/', vi: 'kho báu' },
+  // tuần 4 – Unit 2 Quantifiers
+  'paintbrush':    { w: 'paintbrush', ipa: '/ˈpeɪntbrʌʃ/', vi: 'cọ vẽ (số nhiều: paintbrushes)' },
+  'disappointing': { w: 'disappointing', ipa: '/ˌdɪsəˈpɔɪntɪŋ/', vi: 'đáng thất vọng' },
+  'what a shame':  { w: 'What a shame!', ipa: '/wɒt ə ʃeɪm/', vi: 'Tiếc quá! Đáng tiếc thật!' },
+  'violinist':     { w: 'violinist', ipa: '/ˌvaɪəˈlɪnɪst/', vi: 'người chơi đàn vi-ô-lông' },
+  'on the positive side': { w: 'on the positive side', ipa: '/ɒn ðə ˈpɒzətɪv saɪd/', vi: 'về mặt tích cực, điều tốt là…' },
+  'publicity':     { w: 'publicity', ipa: '/pʌbˈlɪsəti/', vi: 'sự quảng bá, sự chú ý của báo chí' },
+  'cloth':         { w: 'a cloth', ipa: '/klɒθ/', vi: 'khăn lau, miếng vải' },
+  'flour':         { w: 'flour', ipa: '/ˈflaʊə/', vi: 'bột mì' },
+  'gift wrap':     { w: 'gift wrap', ipa: '/ˈɡɪft ræp/', vi: 'giấy gói quà' },
+  'glue':          { w: 'glue', ipa: '/ɡluː/', vi: 'keo dán, hồ dán' },
+  'ribbon':        { w: 'ribbon', ipa: '/ˈrɪbən/', vi: 'ruy băng' },
+  'scissors':      { w: 'scissors', ipa: '/ˈsɪzəz/', vi: 'cái kéo' },
+  'sticky tape':   { w: 'sticky tape', ipa: '/ˈstɪki teɪp/', vi: 'băng dính' },
+  'string':        { w: 'string', ipa: '/strɪŋ/', vi: 'dây, sợi dây nhỏ' },
+  'spare time':    { w: 'spare time', ipa: '/speə taɪm/', vi: 'thời gian rảnh' },
+  'crowded':       { w: 'crowded', ipa: '/ˈkraʊdɪd/', vi: 'đông đúc, chật người' },
+  'material':      { w: 'material', ipa: '/məˈtɪəriəl/', vi: 'vải, chất liệu' },
+  'room':          { w: 'room', ipa: '/ruːm/', vi: 'chỗ, khoảng trống (không đếm được)' },
+  'ink':           { w: 'ink', ipa: '/ɪŋk/', vi: 'mực' },
+  'asleep':        { w: 'asleep', ipa: '/əˈsliːp/', vi: 'đang ngủ' },
 };
 
 /* ---------- BÀI HỌC THEO TUẦN ---------- */
@@ -615,6 +636,170 @@ const LESSONS = {
         ] },
     ],
   },
+
+  /* ===================== TUẦN 4 – Unit 2 ===================== */
+  4: {
+    code: 'Unit 2', title: 'Quantifiers',
+    newWords: ['disappointing', 'what a shame', 'spare time', 'crowded', 'material', 'room', 'flour', 'glue', 'string', 'cloth'],
+    // Ô Grammar: tóm tắt thật ngắn, ví dụ KHÔNG trùng với câu / cụm trong bài tập
+    grammar: `
+      <h4>1. Lượng từ đi với loại danh từ nào?</h4>
+      <table>
+        <tr><th>Không đếm được</th><th>Cả hai loại</th><th>Đếm được số nhiều</th></tr>
+        <tr><td>much, a little, little, a bit of</td><td>a lot of, lots of, some, any, no</td><td>many, a few, few, a couple of (= 2), several (≈ 3–4)</td></tr>
+      </table>
+      <ul>
+        <li><b>much / many</b> thường dùng trong <b>câu hỏi</b> và <b>câu phủ định</b>: <i>How <b>many</b> cousins have you got? I don’t drink <b>much</b> coffee.</i></li>
+        <li><b>a lot of / lots of</b> = nhiều, dùng tự nhiên trong câu khẳng định: <i>She reads <b>lots of</b> comics.</i> Đứng một mình: <i>Ten dogs? That’s <b>a lot</b>!</i></li>
+        <li><b>a few / a little</b> = một ít, <b>vẫn có</b> (ý tích cực): <i>Don’t worry, I’ve got <b>a little</b> money.</i></li>
+        <li><b>few / little</b> (không có a) = rất ít, <b>gần như không có</b> (ý tiêu cực): <i><b>Few</b> students finished the test on time.</i></li>
+      </ul>
+      <h4>2. too much / too many / (not) enough</h4>
+      <ul>
+        <li><b>too many</b> + danh từ đếm được số nhiều, <b>too much</b> + danh từ không đếm được = quá nhiều (gây vấn đề): <i>My street has <b>too many</b> cars. We’ve got <b>too much</b> homework!</i></li>
+        <li><b>enough</b> = đủ, đứng <b>TRƯỚC</b> danh từ: <i>Have we got <b>enough</b> plates?</i> · <b>not enough</b> = không đủ: <i>There aren’t <b>enough</b> seats.</i></li>
+        <li>Đã rõ đang nói về cái gì thì <b>bỏ danh từ</b>: <i>More rice? No, thanks. I’ve had <b>enough</b>.</i></li>
+        <li><b>enough + danh từ + for + người</b>: <i>Is there enough pizza <b>for</b> everyone?</i> · <b>enough + danh từ + to V</b>: <i>She hasn’t got enough money <b>to buy</b> it.</i></li>
+        <li>Ghép cả hai: <b>for + người + to V</b>: <i>There’s enough light <b>for</b> us <b>to</b> play outside.</i></li>
+      </ul>`,
+    ex: [
+      /* Bài 1 (sách Ex 1) – mỗi câu 1 khung từ riêng, dùng mỗi từ 1 lần */
+      { id: '1', type: 'list',
+        title: 'Complete the descriptions',
+        how: 'Complete the sentences with the quantifiers in the box above each one. Use each quantifier once.',
+        examples: [ '<div class="wordbox"><span>several</span><span>a couple of</span><span>a few</span></div>We’ve got [[several]] bottles, [[a few]] glasses and [[a couple of]] spoons.' ],
+        items: [
+          { t: '<div class="wordbox"><span>many</span><span>several</span><span>much</span></div>We had [[several]] pots of paint but didn’t have [[many]] {{paintbrush|paintbrushes}} and we didn’t have [[much]] paper.',
+            h: ['Câu khẳng định + danh từ đếm được số nhiều.', 'Câu phủ định + danh từ đếm được số nhiều.', '“paper” không đếm được, câu phủ định.'] },
+          { t: '<div class="wordbox"><span>a little</span><span>a lot of</span><span>several</span><span>a few</span></div>Only [[a few]] people came to the meeting, but we only had [[a little]] {{space}} because there was [[a lot of]] {{furniture}} and [[several]] large boxes in the room.',
+            h: ['“Only …” + danh từ đếm được: chỉ một vài người.', '“space” không đếm được, chỉ có một ít.', '“furniture” không đếm được, rất nhiều đồ.', 'Danh từ đếm được số nhiều (boxes), khoảng 3–4 cái.'] },
+          { t: '<div class="wordbox"><span>a lot of</span><span>much</span><span>a couple of</span><span>a bit of</span></div>We’ve got [[a bit of]] tomato sauce, [[a couple of|a lot of]] green peppers and [[a lot of|a couple of]] mushrooms but we haven’t got [[much]] cheese.',
+            h: ['“sauce” không đếm được, chỉ một ít.', 'Danh từ đếm được số nhiều.', 'Danh từ đếm được số nhiều.', 'Câu phủ định + danh từ không đếm được.'] },
+        ] },
+
+      /* Bài 2 (sách Ex 2) – chọn trong hội thoại, KHÔNG có audio để nghe check */
+      { id: '2', type: 'list', conv: true,
+        title: 'The concert',
+        how: 'Tap the correct options to complete the conversation.',
+        examples: [ '<b>Ben</b> How was your concert, Jason? Did ((*many/much)) people come?' ],
+        items: [
+          { t: '<b>Jason</b> No. ((Many/*Lots of)) people asked about tickets, but on the night very ((a few/*few)) people came. It was {{disappointing}}.',
+            h: ['Câu khẳng định, số lượng lớn → dùng cụm nào tự nhiên hơn?', '“very …” + ý tiêu cực (buổi diễn đáng thất vọng) → rất ít người.'] },
+          { t: '<b>Ben</b> {{what a shame|What a shame}}. You spent ((much/*a lot of)) time practising, didn’t you?',
+            h: 'Câu khẳng định + “time” (không đếm được). “much” thường chỉ dùng trong câu hỏi / phủ định.' },
+          { t: '<b>Jason</b> Yes, but we had ((*no/a little)) time to practise with Leo, our new {{violinist}}. {{on the positive side|On the positive side}}, Leo was fantastic. He hasn’t played {{in public}} ((a few/*many)) times, but he was brilliant! ((*A couple of/Few)) people from the local newspaper wanted to talk to him afterwards.',
+            h: ['“Yes, but …” → vấn đề: không có chút thời gian nào để tập chung.', 'Câu phủ định (hasn’t) + danh từ đếm được.', 'Đây là tin vui (on the positive side): có 2 người muốn phỏng vấn Leo.'] },
+          { t: '<b>Ben</b> Great! ((*A little/Little)) {{publicity}} would be a good thing, you know.',
+            h: 'Ben đang nói điều tốt: <b>một chút</b> quảng bá (ý tích cực).' },
+        ] },
+
+      /* Bài 3 (sách Ex 4, đổi thành nói 1 mình + ghi âm) */
+      { id: '4', type: 'speak',
+        title: 'What do you need?',
+        how: 'What do you need for each activity? Use quantifiers (<i>a lot of, a couple of, a bit of, a few, some, several…</i>), the words in the box and your own ideas. Record your answer.<br>e.g. <i>To play tennis, you need a couple of tennis rackets and lots of tennis balls.</i>',
+        howVi: 'Nói cần những gì cho mỗi hoạt động, dùng lượng từ + từ trong khung, rồi ghi âm.',
+        box: ['bread', 'butter', '{{cloth|a cloth}}', 'eggs', '{{flour}}', 'fruit', '{{gift wrap}}', '{{glue}}', '{{matches}}', 'paper', '{{ribbon}}', 'salt',
+          '{{scissors}}', 'soap', '{{sticky tape}}', '{{string}}', 'sugar', 'tennis balls', 'tennis rackets', 'water', 'wood'],
+        prompts: [
+          { lead: 'What do you need to make a cake?', ex: 'To make a cake, you need a few eggs, a lot of flour, …' },
+          { lead: 'What do you need to wash a very dirty car?', ex: 'To wash a very dirty car, you need lots of water, …' },
+          { lead: 'What do you need to wrap a present?', ex: 'To wrap a present, you need a bit of gift wrap, …' },
+          { lead: 'What do you need to make a picnic for 20 people?', ex: 'To make a picnic for 20 people, you need a lot of bread, …' },
+        ] },
+
+      /* Bài 4 (sách Ex 7 + Ex 8 gộp, cùng 1 bài nghe 2.2 = CD1 Track 07) */
+      { id: '7', type: 'list', track: 'u2-ex7',
+        title: 'What are they talking about?',
+        how: 'Listen. What is each speaker talking about? Is he / she happy 🙂 or unhappy 🙁? Tap two answers for each speaker.',
+        examples: [ 'Speaker 1: ((*a holiday/a bag/a restaurant/an ice-cream/a plane journey/a film)) ((🙂/*🙁))' ],
+        items: [
+          { t: 'Speaker 2: ((a holiday/a bag/a restaurant/*an ice-cream/a plane journey/a film)) ((🙂/*🙁))',
+            h: ['Nghe lại: người nói nhắc đến “chocolate sauce”.', '“There isn’t enough …” → có vui không?'] },
+          { t: 'Speaker 3: ((a holiday/*a bag/a restaurant/an ice-cream/a plane journey/a film)) ((*🙂/🙁))',
+            h: ['Nghe lại: có đủ chỗ để đựng thứ gì?', '“It’s got enough room …” → đủ chỗ thì vui hay buồn?'] },
+          { t: 'Speaker 4: ((a holiday/a bag/a restaurant/an ice-cream/*a plane journey/a film)) ((🙂/*🙁))',
+            h: ['Nghe lại: không thấy gì vì có quá nhiều mây (clouds).', '“There wasn’t much room … too many clouds” → vui hay buồn?'] },
+          { t: 'Speaker 5: ((a holiday/a bag/a restaurant/an ice-cream/a plane journey/*a film)) ((🙂/*🙁))',
+            h: ['Nghe lại: quá nhiều lời thoại, không đủ cảnh hành động (action).', '“too much … not enough …” → vui hay buồn?'] },
+          { t: 'Speaker 6: ((a holiday/a bag/*a restaurant/an ice-cream/a plane journey/a film)) ((*🙂/🙁))',
+            h: ['Nghe lại: một nơi đông vừa đủ, không khí (atmosphere) dễ chịu.', '“just enough to create a good atmosphere” → vui hay buồn?'] },
+        ] },
+
+      /* Bài 5 (sách Ex 9) – chọn, KHÔNG có audio để nghe check */
+      { id: '9', type: 'list',
+        title: 'Too much, too many or enough?',
+        how: 'Tap the correct option.',
+        examples: [ 'There are too ((*many/much)) programs on this computer.' ],
+        items: [
+          { t: 'Have you got ((*enough/too much)) rice, or would you like some more?', h: 'Người hỏi muốn biết em đã <b>đủ</b> chưa, hay muốn thêm.' },
+          { t: 'There isn’t ((sugar enough/*enough sugar)) to make a cake.', h: '“enough” đứng <b>trước</b> hay <b>sau</b> danh từ?' },
+          { t: 'He’s got too ((*much/many)) {{spare time}}!', h: '“time” đếm được hay không đếm được?' },
+          { t: 'Is there enough hot water ((*for/to)) me ((for/*to)) have a bath?', h: ['Trước <b>người</b> (me) dùng từ nào?', 'Trước <b>động từ</b> (have) dùng từ nào?'] },
+          { t: 'We don’t need any more paper. We’ve got ((*enough/enough paper)).', h: 'Câu trước đã nói “paper” rồi → không cần nhắc lại danh từ.' },
+          { t: 'Don’t eat any more biscuits. You’ve already had ((too many biscuits/*too many)).', h: 'Câu trước đã nói “biscuits” rồi → không cần nhắc lại danh từ.' },
+        ] },
+
+      /* Bài 6 (sách Ex 10) – gõ too much / too many / enough */
+      { id: '10', type: 'list',
+        title: 'Complete the sentences',
+        how: 'Complete the sentences with <i>too much</i>, <i>too many</i> or <i>enough</i>.',
+        examples: [ 'You’ve got [[too many]] clothes. You never wear them!' ],
+        items: [
+          { t: 'There were [[too many]] people in the room. It felt very {{crowded}}.', h: '“people” đếm được số nhiều. Phòng chật người → quá nhiều.' },
+          { t: 'Are we going to have [[enough]] time? It’s getting late.', h: 'Sắp muộn rồi → lo không <b>đủ</b> thời gian.' },
+          { t: 'There aren’t [[enough]] books, I’m afraid. You’ll have to share.', h: 'Phải dùng chung → <b>không đủ</b> sách.' },
+          { t: 'I’ve eaten [[too much]] chocolate! I feel ill!', h: '“chocolate” không đếm được. Ăn nhiều quá nên mệt.' },
+          { t: 'You’ve put [[too many]] things in this suitcase. I can’t close it.', h: '“things” đếm được số nhiều. Không đóng được va li → quá nhiều.' },
+          { t: 'You can make a skirt with this {{material}}, but there isn’t [[enough]] for a dress.', h: 'Đủ may chân váy, nhưng may đầm thì <b>không đủ</b>.' },
+        ] },
+
+      /* Bài 7 (sách Ex 11) – for hay to */
+      { id: '11', type: 'list',
+        title: 'For or to?',
+        how: 'Add <i>for</i> or <i>to</i> to these sentences.',
+        examples: [ 'I hope we’ve got enough paint [[for]] this wall.' ],
+        items: [
+          { t: 'Is there enough {{room}} [[for]] my bag?', h: 'Phía sau là <b>danh từ</b> (my bag).' },
+          { t: 'There are enough chairs [[for]] ten people.', h: 'Phía sau là <b>người</b> (ten people).' },
+          { t: 'There isn’t enough {{ink}} [[to]] print that.', h: 'Phía sau là <b>động từ</b> (print).' },
+          { t: 'We haven’t got enough time [[to]] go to the shops and the museum.', h: 'Phía sau là <b>động từ</b> (go).' },
+          { t: 'I’m sorry, but I haven’t got enough [[for]] you.', h: 'Phía sau là <b>người</b> (you).' },
+          { t: 'There wasn’t enough light [[for]] me [[to]] see the words on the page.', h: ['Phía sau là <b>người</b> (me).', 'Phía sau là <b>động từ</b> (see).'] },
+        ] },
+
+      /* Bài 8 (sách Ex 13) – bảng câu hỏi, 12 chỗ trống */
+      { id: '13', type: 'text',
+        title: 'What’s right for you?',
+        how: 'Read the questionnaire and complete it with the words below.',
+        box: ['~lots of', 'a bit', 'little', 'many', 'any', 'a few', 'couple', 'a lot', 'too much', 'too many', 'enough', 'how much', 'how many'],
+        paras: [
+          { t: 'We’re all different. Some people love being with people and they need <span class="exv">lots of</span> friends. For them, ten friends isn’t [[enough]]. Other people don’t need [[many]] good friends – just two or three. For them, ten friends is [[too many]]. Choose the best answers for you, then compare your answers with [[a few]] different friends. You’ll be surprised at how different your answers are!',
+            h: ['Người cần nhiều bạn: 10 người bạn là <b>chưa đủ</b>.', 'Câu phủ định (don’t need) + danh từ đếm được (friends).', 'Người chỉ cần 2–3 bạn: 10 người là <b>quá nhiều</b>.', 'Đếm được số nhiều, ý tích cực: <b>vài</b> người bạn.'] },
+          { t: '<b class="ph">1</b> Friends – [[how many]] do you need?<br>More than 50. · A few – three or four. · About fifteen. · A [[couple]] of really good friends.',
+            h: ['Hỏi số lượng, “friends” đếm được.', '“A … of” = 2 người bạn.'] },
+          { t: '<b class="ph">2</b> Sleep – [[how much]] do you need a night?<br>Nine hours. · Eight hours. · Seven hours. · Six hours.',
+            h: 'Hỏi số lượng, “sleep” không đếm được.' },
+          { t: '<b class="ph">3</b> Time alone, but not {{asleep}} – is it important to you?<br>Yes, I need [[a lot]] – about two hours a day.<br>I need [[a bit]] – about an hour a day.<br>No. I need very [[little]] – about half an hour a day, or less.',
+            h: ['2 tiếng mỗi ngày → <b>nhiều</b> (đứng một mình, không có “of”).', '1 tiếng → <b>một chút</b> (đứng một mình, không có “of”).', '“very …” + ý tiêu cực: rất ít, gần như không cần.'] },
+          { t: '<b class="ph">4</b> Chocolate – how much do you eat a day?<br>[[Too much]]! I must try to stop. · A bit, but not much. · I don’t eat [[any]].',
+            h: ['Phải cố bỏ → ăn <b>quá nhiều</b> (chocolate không đếm được).', 'Câu phủ định: không ăn <b>chút nào</b>.'] },
+        ] },
+
+      /* Bài 9 (sách Ex 14 + 3 câu thêm từ bài nghe 2.4 = CD1 Track 09) */
+      { id: '14', type: 'list', track: 'u2-ex14',
+        title: 'Frank or Alison?',
+        how: 'Listen to Frank and Alison talking about their answers to the questionnaire. Tap <b>Frank</b> or <b>Alison</b>.',
+        examples: [ 'Who needs a lot of friends? → ((*Frank/Alison))' ],
+        items: [
+          { t: 'Who doesn’t need much sleep? → ((Frank/*Alison))', h: 'Nghe lại: ai ngủ khoảng 6–7 tiếng một đêm?' },
+          { t: 'Who thinks fifteen friends is a good number? → ((*Frank/Alison))', h: 'Nghe lại câu trả lời cho Question 1.' },
+          { t: 'Who needs a lot of time on his / her own every day? → ((Frank/*Alison))', h: 'Nghe lại: ai cần khoảng 2 tiếng mỗi ngày ở một mình?' },
+          { t: 'Who sometimes sleeps for nine or ten hours at the weekend? → ((*Frank/Alison))', h: 'Nghe lại: ai nói “That isn’t enough for me!” về giấc ngủ?' },
+          { t: 'Who eats some chocolate every day? → ((Frank/*Alison))', h: 'Nghe lại: ai nói “I do eat a bit every day”?' },
+          { t: 'Who doesn’t eat any chocolate? → ((*Frank/Alison))', h: 'Nghe lại: ai nói không thích sô-cô-la?' },
+        ] },
+    ],
+  },
 };
 
 /* =====================================================================
@@ -713,6 +898,122 @@ const VOCAB_LESSONS = {
       { k: 'stay out late', w: 'stay out late', ipa: '/steɪ aʊt leɪt/', vi: 'đi chơi về muộn', en: 'not to come home until late at night',
         ex: 'My parents don’t like it when I stay out late on school nights.', f: '{stay out late}',
         c: 'It’s a school day tomorrow, so don’t [[stay out late]] tonight!' },
+    ],
+  },
+  4: {
+    code: 'Unit 11', title: 'Describing character', book: 'English Vocabulary in Use Pre-intermediate',
+    // 2 bộ flashcards theo 2 buổi kiểm tra trên lớp (set: 1 | 2 trên mỗi thẻ)
+    sets: ['Set 1 · Test 1', 'Set 2 · Test 2'],
+    story: {
+      title: 'Team Phoenix',
+      paras: [
+        'Hi, I’m Khoa. For the school science fair, our teacher put me in a team with three people I hardly knew. ‘This project will teach you a lot about {{character}},’ she said. She was right.',
+        'First, there’s Vy. She’s {{confident}} and {{positive}} about everything: ‘We’re going to win, guys!’ She’s also {{hard-working}} – she stays in the library until it closes. And she’s {{reliable}}: if Vy says she’ll do something, it’s done. She has a great {{sense of humour}}, too. Her jokes are terrible, but we laugh anyway.',
+        'Then there’s Nam. He’s very {{serious}} – he almost never smiles – and a bit {{shy}}. In our first meeting he didn’t say a word. But he’s incredibly {{patient}}: he explained the maths to me five times and didn’t get angry once. I’m the {{impatient}} one. When the computer is slow, I want to throw it out of the window.',
+        'And then there’s Duc. To be fair, he isn’t {{mean}} – he’s actually quite {{generous}} and bought everyone bubble tea. But he’s so {{lazy}}! He promised to bring the poster paper and forgot. Twice. He’s the most {{unreliable}} person I know. When things go wrong, he gets {{negative}} and says, ‘We’re going to fail anyway.’',
+        'The night before the fair, I was so {{nervous}} that I couldn’t sleep, and Nam was even more {{anxious}} than me. Then Duc did something {{stupid}}: he knocked a glass of water all over our model. But Vy stayed {{calm}}. ‘OK, no problem. We can fix it,’ she said. That’s why we all {{trust}} her.',
+        'And guess what? Duc fixed it! It turns out he’s really {{creative}} – he made a new model from old boxes in two hours. He’s a {{talented}} artist; he just never shows his {{talent}}. Nam is the most {{intelligent}} student in our class, but Duc is {{clever}} in a different way.',
+        'At the fair, one judge was really {{unpleasant}}. He didn’t smile once and said our idea was ‘nothing special’. The other judge was {{pleasant}} and {{kind}}: she asked lots of questions and listened to every answer. Another team said they built their robot alone, but everyone knew their parents did it. That was {{dishonest}}. We were {{honest}}: we told the judges about the water and the new model.',
+        'We came second. Not bad! My mum said, ‘You were {{sensible}}. You didn’t panic – you just fixed the problem.’ Next year I want the same team. Even Duc.',
+      ],
+    },
+    cards: [
+      /* ---- Set 1 · Test 1 (15 từ) ---- */
+      { set: 1, k: 'character', w: 'character', ipa: '/ˈkærəktə/', vi: 'tính cách', en: 'what you are like as a person',
+        ex: 'You can learn a lot about someone’s character when they lose a game.', f: '{character} (noun)',
+        c: 'Lan and her sister look the same, but they have very different [[characters|character]].' },
+      { set: 1, k: 'positive', w: 'positive', ipa: '/ˈpɒzətɪv/', vi: 'lạc quan, tích cực', en: 'believing that good things will happen',
+        ex: 'Try to stay positive – the test might be easier than you think.', f: '{positive}',
+        c: 'Even when it rains on our trip, Hoa is [[positive]]: ‘Great, no sunburn today!’' },
+      { set: 1, k: 'negative', w: 'negative', ipa: '/ˈneɡətɪv/', vi: 'tiêu cực, bi quan', en: 'thinking that bad things will happen',
+        ex: 'Don’t be so negative! We still have time to finish.', f: '{negative}',
+        c: 'My uncle is always [[negative]]: he thinks every new idea will fail.' },
+      { set: 1, k: 'reliable', w: 'reliable', ipa: '/rɪˈlaɪəbl/', vi: 'đáng tin cậy', en: 'can be trusted to do what people expect',
+        ex: 'Our bus driver is very reliable – he’s never late.', f: '{reliable}',
+        c: 'I always ask Minh to bring the ball because he’s [[reliable]] – he never forgets.' },
+      { set: 1, k: 'unreliable', w: 'unreliable', ipa: '/ˌʌnrɪˈlaɪəbl/', vi: 'không đáng tin cậy', en: 'often doesn’t do what he or she promised',
+        ex: 'My old phone is so unreliable – it turns off by itself.', f: '{unreliable}',
+        c: 'Don’t give Tuan the tickets. He’s really [[unreliable]] and he’ll lose them.' },
+      { set: 1, k: 'confident', w: 'confident', ipa: '/ˈkɒnfɪdənt/', vi: 'tự tin', en: 'feeling sure about yourself and your abilities',
+        ex: 'She felt confident before her speaking test.', f: '{confident}',
+        c: 'After lots of practice, Mai felt [[confident]] enough to sing on stage.' },
+      { set: 1, k: 'shy', w: 'shy', ipa: '/ʃaɪ/', vi: 'nhút nhát, ngại ngùng', en: 'nervous about meeting or talking to new people',
+        ex: 'The shy boy in the corner is actually really funny.', f: '{shy}',
+        c: 'When I was little, I was so [[shy]] that I hid behind my mum when visitors came.' },
+      { set: 1, k: 'hard-working', w: 'hard-working', ipa: '/ˌhɑːd ˈwɜːkɪŋ/', vi: 'chăm chỉ', en: 'putting a lot of effort and time into your work',
+        ex: 'The hard-working farmers start before sunrise.', f: '{hard-working}', fa: ['hardworking'],
+        c: 'Linh studies every evening and at weekends – she’s very [[hard-working|hardworking]].' },
+      { set: 1, k: 'lazy', w: 'lazy', ipa: '/ˈleɪzi/', vi: 'lười biếng', en: 'not wanting to work or make any effort',
+        ex: 'My cat is so lazy – she sleeps eighteen hours a day.', f: '{lazy}',
+        c: 'My brother is too [[lazy]] to walk to school, so he always asks Dad for a lift.' },
+      { set: 1, k: 'sense of humour', w: 'sense of humour', ipa: '/sens əv ˈhjuːmə/', vi: 'khiếu hài hước', en: 'the ability to laugh and see when something is funny',
+        ex: 'You need a sense of humour when your little brother draws on your homework.', f: 'sense of {humour}', fa: ['sense of humour', 'humor', 'sense of humor'],
+        c: 'Bao makes everyone laugh. His [[sense of humour|sense of humor]] is brilliant.' },
+      { set: 1, k: 'serious', w: 'serious', ipa: '/ˈsɪəriəs/', vi: 'nghiêm túc, ít nói ít cười', en: 'quiet and doesn’t laugh very much',
+        ex: 'He looks serious, but he’s friendly when you talk to him.', f: '{serious}',
+        c: 'Our new headteacher is very [[serious]] – I’ve never seen him smile.' },
+      { set: 1, k: 'patient', w: 'patient', ipa: '/ˈpeɪʃnt/', vi: 'kiên nhẫn', en: 'able to stay calm and not get angry when things take a long time',
+        ex: 'Be patient – the cake needs another ten minutes.', f: '{patient}',
+        c: 'Grandma taught me to knit. She was very [[patient]], even when I made the same mistake again and again.' },
+      { set: 1, k: 'impatient', w: 'impatient', ipa: '/ɪmˈpeɪʃnt/', vi: 'thiếu kiên nhẫn', en: 'easily annoyed when you have to wait',
+        ex: 'The children got impatient during the long car journey.', f: '{impatient}',
+        c: 'If a video doesn’t load in two seconds, my brother gets [[impatient]].' },
+      { set: 1, k: 'generous', w: 'generous', ipa: '/ˈdʒenərəs/', vi: 'hào phóng, rộng rãi', en: 'happy to give more money or help than usual',
+        ex: 'It was generous of you to share your lunch.', f: '{generous}',
+        c: 'My aunt is so [[generous]] – she gave every child in the family a new bike.' },
+      { set: 1, k: 'mean', w: 'mean', ipa: '/miːn/', vi: 'keo kiệt, bủn xỉn', en: 'not wanting to spend money or share things',
+        ex: 'Don’t be mean – give your sister some of your sweets.', f: '{mean}',
+        c: 'He’s too [[mean]] to buy his friends a birthday present.' },
+
+      /* ---- Set 2 · Test 2 (16 từ) ---- */
+      { set: 2, k: 'honest', w: 'honest', ipa: '/ˈɒnɪst/', vi: 'thật thà, trung thực', en: 'telling the truth',
+        ex: 'Thank you for being honest with me.', f: '{honest}',
+        c: 'The boy found a wallet and took it to the police. He was very [[honest]].' },
+      { set: 2, k: 'dishonest', w: 'dishonest', ipa: '/dɪsˈɒnɪst/', vi: 'không trung thực', en: 'not honest; telling lies',
+        ex: 'It’s dishonest to copy your friend’s homework.', f: '{dishonest}',
+        c: 'The shop sold fake shoes as real ones. That was [[dishonest]].' },
+      { set: 2, k: 'clever', w: 'clever', ipa: '/ˈklevə/', vi: 'thông minh, lanh lợi (nhanh trí)', en: 'able to learn and understand things quickly',
+        ex: 'What a clever idea!', f: '{clever}', nd: ['intelligent'],
+        c: 'My dog is very [[clever|intelligent]] – it can open the door by itself.' },
+      { set: 2, k: 'intelligent', w: 'intelligent', ipa: '/ɪnˈtelɪdʒənt/', vi: 'thông minh, sáng dạ (học nhanh, hiểu nhanh)', en: 'able to learn and understand things quickly',
+        ex: 'Dolphins are very intelligent animals.', f: '{intelligent}', nd: ['clever'],
+        c: 'Khanh got 10 in every maths test this year. She’s really [[intelligent|clever]].' },
+      { set: 2, k: 'stupid', w: 'stupid', ipa: '/ˈstjuːpɪd/', vi: 'ngốc nghếch, dại dột', en: 'not intelligent or sensible',
+        ex: 'I felt stupid when I forgot my own phone number.', f: '{stupid}',
+        c: 'It was [[stupid|silly]] of me to leave my bike outside without a lock.' },
+      { set: 2, k: 'calm', w: 'calm', ipa: '/kɑːm/', vi: 'điềm tĩnh, bình tĩnh', en: 'relaxed and not worried or frightened',
+        ex: 'Take a deep breath and try to stay calm.', f: '{calm}',
+        c: 'When the fire alarm rang, our teacher stayed [[calm]] and led us outside.' },
+      { set: 2, k: 'nervous', w: 'nervous', ipa: '/ˈnɜːvəs/', vi: 'hồi hộp, lo lắng (trước 1 việc sắp xảy ra)', en: 'worried and a bit afraid',
+        ex: 'Are you nervous about your first day at the new school?', f: '{nervous}', nd: ['anxious'],
+        c: 'Thao was [[nervous|anxious]] before her piano exam, but she played perfectly.' },
+      { set: 2, k: 'anxious', w: 'anxious', ipa: '/ˈæŋkʃəs/', vi: 'lo âu, bồn chồn', en: 'worried, often for a long time',
+        ex: 'Mum gets anxious when I come home late.', f: '{anxious}', nd: ['nervous'],
+        c: 'The doctor’s results took a week, and the whole family was [[anxious|nervous]].' },
+      { set: 2, k: 'kind', w: 'kind', ipa: '/kaɪnd/', vi: 'tốt bụng', en: 'wanting to help other people',
+        ex: 'It was kind of you to carry my bags.', f: '{kind}',
+        c: 'A [[kind]] old man helped me find my way when I was lost.' },
+      { set: 2, k: 'pleasant', w: 'pleasant', ipa: '/ˈpleznt/', vi: 'dễ chịu, dễ mến', en: 'friendly and nice to talk to',
+        ex: 'The new neighbours seem very pleasant.', f: '{pleasant}',
+        c: 'The receptionist was very [[pleasant|friendly|nice]] and smiled at everyone.' },
+      { set: 2, k: 'unpleasant', w: 'unpleasant', ipa: '/ʌnˈpleznt/', vi: 'khó ưa, khó chịu', en: 'not friendly or nice',
+        ex: 'The waiter was quite unpleasant to us.', f: '{unpleasant}',
+        c: 'The man shouted at the shop assistant for no reason. He was really [[unpleasant]].' },
+      { set: 2, k: 'sensible', w: 'sensible', ipa: '/ˈsensəbl/', vi: 'chín chắn, biết suy nghĩ', en: 'practical; doesn’t do stupid things',
+        ex: 'Taking an umbrella was a sensible idea.', f: '{sensible}',
+        c: 'Be [[sensible]] – don’t swim in the sea when there’s a storm.' },
+      { set: 2, k: 'trust', w: 'trust', ipa: '/trʌst/', vi: 'tin, tin tưởng (động từ)', en: 'to be sure that someone is honest and will do the right thing',
+        ex: 'I trust my best friend with all my secrets.', f: '{trust} (verb)',
+        c: 'Don’t lend him money. I don’t [[trust]] him.' },
+      { set: 2, k: 'creative', w: 'creative', ipa: '/kriˈeɪtɪv/', vi: 'sáng tạo', en: 'good at thinking of new ideas and using your imagination',
+        ex: 'Our art teacher gives us creative projects every week.', f: '{creative}',
+        c: 'Phuong turns old jeans into bags and hats. She’s so [[creative]]!' },
+      { set: 2, k: 'talent', w: 'talent', ipa: '/ˈtælənt/', vi: 'tài năng (danh từ)', en: 'a natural ability to do something well',
+        ex: 'Hai has a real talent for languages.', f: '{talent} (noun)',
+        c: 'Everyone has a [[talent]] – mine is cooking.' },
+      { set: 2, k: 'talented', w: 'talented', ipa: '/ˈtæləntɪd/', vi: 'có tài (tính từ)', en: 'having a natural ability to do something well',
+        ex: 'She’s a talented dancer.', f: '{talented} (adjective)',
+        c: 'Ten-year-old Tuan can draw like an adult. He’s really [[talented]].' },
     ],
   },
 };

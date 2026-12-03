@@ -16,7 +16,7 @@ const vt = s => String(s || '').replace(VRE, (_, k, shown) =>
 const unv = s => String(s || '').replace(VRE, (_, k, shown) => shown || k);
 // "câu tiếng Anh\ndòng dịch tiếng Việt" → câu chính + dòng dịch nhỏ, mờ
 const biLine = s => { const [en, vi] = String(s || '').split('\n'); return esc(en) + (vi ? `<small class="vsub">${esc(vi)}</small>` : ''); };
-const plain = s => unv(s).replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const plain = s => unv(s).replace(/<div class="wordbox">[\s\S]*?<\/div>/g, ' ').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 /* ============ TỪ MỚI: bong bóng nghĩa + phát âm ============ */
 let VOICE = null;

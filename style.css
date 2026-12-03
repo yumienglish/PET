@@ -568,3 +568,11 @@ details.ach .bdg small{font-size:11.5px}
 .gram .gbody .note{margin:4px 0 6px}
 .guide[hidden]{display:none}
 .btn.tw.done{font-size:18px}
+/* tuần 4: chip / flashcards tách 2 bộ theo buổi kiểm tra + khung từ riêng trong từng câu */
+.vx-setlb{font-weight:800;color:var(--brand);margin:12px 0 6px;font-size:14.5px}
+.vx-setlb:first-of-type{margin-top:0}
+.vx-sets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.vx-set{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:#0b1022;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;touch-action:manipulation}
+.vx-set.on{color:#061018;background:var(--brand);border-color:var(--brand)}
+.vx-set small{font-weight:600;opacity:.8}
+.itb .wordbox{margin:0 0 8px}

@@ -79,7 +79,7 @@ function vlearn(){
     </section>
     <section class="card vx-words">
       <h2 class="sech" style="margin:0 0 10px">📒 New words <span class="cnt" id="vxSeen">${n}/${VL.cards.length}</span></h2>
-      <div class="vx-chips">${VL.cards.map(c => `<button type="button" class="vx-chip${VS.seen[c.k] ? ' seen' : ''}" data-k="${esc(c.k)}">${VS.seen[c.k] ? '✓ ' : ''}${esc(c.w)}</button>`).join('')}</div>
+      ${vchipGroups().map(([lb, cs]) => `${lb ? `<div class="vx-setlb">${esc(lb)} <span class="muted small">(${cs.length} words)</span></div>` : ''}<div class="vx-chips">${cs.map(c => `<button type="button" class="vx-chip${VS.seen[c.k] ? ' seen' : ''}" data-k="${esc(c.k)}">${VS.seen[c.k] ? '✓ ' : ''}${esc(c.w)}</button>`).join('')}</div>`).join('')}
       <p class="muted small" style="margin:8px 0 0">Words you have checked turn green. Tap a word here to hear it again.</p>
       ${needName ? `<div class="field"><label for="vxName">Full name</label><input id="vxName" autocomplete="name" placeholder="e.g. Nguyễn Minh Anh"></div>
         <div class="field"><label for="vxCls">Class</label><input id="vxCls" placeholder="e.g. PET01"></div>` : ''}
@@ -151,7 +151,7 @@ function vq(){
   const tagAgain = again ? '<div class="vx-again">🔁 Try this one again</div>' : '';
   const id = VG.R.id;
   if (id === 'rec'){
-    const opts = shuffle([j].concat(shuffle(VL.cards.map((_, x) => x).filter(x => x !== j)).slice(0, 3)));
+    const opts = shuffle([j].concat(shuffle(VL.cards.map((_, x) => x).filter(x => x !== j && !(c.nd || []).includes(VL.cards[x].k))).slice(0, 3)));
     vwrap(`<section class="card vx-game">${vprog()}${tagAgain}
       <div class="vx-q"><button class="vx-say" type="button" aria-label="Listen">🔊</button> ${esc(c.w)}</div>
       <div class="vx-sub">What does it mean?</div>
@@ -276,12 +276,20 @@ function vstoryView(){
   $('#vxBack').onclick = () => vdone();
 }
 
-/* ---------- Flashcards (chỉ mở sau khi xong 4 vòng) ---------- */
-let VF = { order: null, i: 0 };
+/* ---------- Flashcards (chỉ mở sau khi xong 4 vòng) ----------
+   Bài có VL.sets (thẻ có set: 1 | 2): flashcards tách theo bộ = theo buổi kiểm tra trên lớp, mặc định bộ 1 (ôn trước). */
+let VF = { order: null, i: 0, set: 1 };
+// nhóm chip ở bước Learn: [[nhãn bộ, thẻ], …]; bài không chia bộ → 1 nhóm không nhãn
+const vchipGroups = () => VL.sets ? VL.sets.map((lb, i) => [lb, VL.cards.filter(c => c.set === i + 1)]) : [['', VL.cards]];
+const vfcPool = () => VL.cards.map((_, j) => j).filter(j => !VL.sets || !VF.set || VL.cards[j].set === VF.set);
 function vflashHtml(){
-  if (!VF.order) VF.order = VL.cards.map((_, j) => j);
+  if (!VF.order) VF.order = vfcPool();
+  const tabs = VL.sets ? `<div class="vx-sets" role="tablist">${VL.sets.map((lb, i) => `<button type="button" class="vx-set${VF.set === i + 1 ? ' on' : ''}" data-set="${i + 1}">${esc(lb)} <small>(${VL.cards.filter(c => c.set === i + 1).length})</small></button>`).join('')}
+      <button type="button" class="vx-set${VF.set === 0 ? ' on' : ''}" data-set="0">All <small>(${VL.cards.length})</small></button></div>
+    <p class="muted small" style="margin:0 0 8px">📝 Review <b>${esc(VL.sets[0])}</b> first – those words are on the first test in class. <b>${esc(VL.sets[1])}</b> is for the second test.</p>` : '';
   return `<section class="card vx-fc">
     <h2 class="sech" style="margin:0 0 10px">🃏 Flashcards <span class="cnt" id="vxFcN"></span></h2>
+    ${tabs}
     <div class="vx-flip big" id="vxFc"><div class="vx-face front" id="vxFcF"></div><div class="vx-face back" id="vxFcB"></div></div>
     <div class="vx-row"><button class="btn ghost" id="vxPrev" type="button" aria-label="Previous">◀</button>
       <button class="btn" id="vxTurn" type="button">🔄 FLIP</button>
@@ -290,16 +298,20 @@ function vflashHtml(){
     <p class="muted small" style="text-align:center;margin:6px 0 0">Tap the card to flip it. Use the flashcards to review before class.</p></section>`;
 }
 function vflashBind(){
+  $$('.vx-set').forEach(b => b.onclick = () => {
+    VF.set = Number(b.dataset.set); VF.order = vfcPool(); VF.i = 0; sfx('tick');
+    $$('.vx-set').forEach(x => x.classList.toggle('on', x === b)); paint();
+  });
   const paint = () => {
     const c = VL.cards[VF.order[VF.i]];
     $('#vxFc').classList.remove('on');
     $('#vxFcF').innerHTML = `<div class="vx-q"><button class="vx-say" type="button" aria-label="Listen">🔊</button> ${esc(c.w)}</div><div class="vx-ipa">${esc(c.ipa)}</div>`;
     $('#vxFcB').innerHTML = `<div class="vx-mean">${esc(c.vi)}</div><div class="vx-en">${esc(c.en)}</div><div class="vx-ex">“${esc(c.ex)}”</div>`;
-    $('#vxFcN').textContent = (VF.i + 1) + '/' + VL.cards.length;
+    $('#vxFcN').textContent = (VF.i + 1) + '/' + VF.order.length;
     $('#vxFcF .vx-say').onclick = ev => { ev.stopPropagation(); say(c.say || c.w); };
   };
   const turn = () => { $('#vxFc').classList.toggle('on'); sfx('tick'); };
-  const go = d => { VF.i = (VF.i + d + VL.cards.length) % VL.cards.length; paint(); };
+  const go = d => { VF.i = (VF.i + d + VF.order.length) % VF.order.length; paint(); };
   $('#vxFc').onclick = turn; $('#vxTurn').onclick = turn;
   $('#vxPrev').onclick = () => go(-1); $('#vxNextC').onclick = () => go(1);
   $('#vxMix').onclick = () => { VF.order = shuffle(VF.order); VF.i = 0; paint(); sfx('pop'); };
