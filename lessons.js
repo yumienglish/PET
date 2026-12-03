@@ -17,7 +17,7 @@
 /* ---- MỞ TUẦN ----
    OPEN_WEEK_SET = tuần mở tay (như trước đây). OPEN_DATES = ngày TỰ MỞ từng tuần (0h giờ Việt Nam), VD { 3: '2026-12-01', 4: '2026-12-08' }:
    đến ngày đó tuần tự mở, không cần sửa số. Chỉ tự mở khi tuần đó đã có bài. Tuần chưa mở vẫn xem trước được bằng ?preview. */
-const OPEN_WEEK_SET = 4;
+const OPEN_WEEK_SET = 3;
 const OPEN_DATES = {};
 
 // Máy chủ nhận bài (Code.gs dùng chung với các trang BTVN khác)
@@ -879,7 +879,7 @@ const VOCAB_LESSONS = {
         c: 'It’s a school day tomorrow, so don’t [[stay out late]] tonight!' },
     ],
   },
-  4: {
+  3: {
     code: 'Unit 11', title: 'Describing character', book: 'English Vocabulary in Use Pre-intermediate',
     // 2 bộ flashcards theo 2 buổi kiểm tra trên lớp (set: 1 | 2 trên mỗi thẻ)
     sets: ['Set 1 · Test 1', 'Set 2 · Test 2'],
