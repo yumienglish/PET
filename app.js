@@ -292,11 +292,26 @@ function pickMime(){
 function stopAllAudio(){ $$('audio').forEach(a => { try { a.pause(); } catch (e) {} }); try { speechSynthesis.cancel(); } catch (e) {} }
 document.addEventListener('play', ev => $$('audio').forEach(a => { if (a !== ev.target) a.pause(); }), true);
 let REC = null, recMsg = {};
+// 07/12: máy tính không có micro / micro bị chặn → không ghi được → vẫn cho nộp (mail báo cô phần thiếu)
+let recFail = '';
+const REC_FAIL_VI = { unsupported: 'trình duyệt không hỗ trợ ghi âm', blocked: 'micro bị chặn', nomic: 'máy không có micro' };
+async function probeRec(){ // đoán trước máy có ghi được không (không bật micro)
+  if (recFail) return recFail;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return (recFail = 'unsupported');
+  try { const p = await navigator.permissions.query({ name: 'microphone' }); if (p.state === 'denied') return (recFail = 'blocked'); } catch (e) {}
+  try { const ds = await navigator.mediaDevices.enumerateDevices(); if (!ds.some(d => d.kind === 'audioinput')) return (recFail = 'nomic'); } catch (e) {}
+  muteAway = true; // thử mở micro thật 1 lần (hộp xin quyền không tính là rời trang)
+  try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(t => t.stop()); }
+  catch (e){ recFail = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'blocked' : 'nomic'; }
+  finally { releaseAway(); }
+  return recFail;
+}
 async function recStart(qk){
   if (REC || S.phase !== 'work') return;
   const sl = RECS.find(x => x.qk === qk); if (!sl) return;
   stopAllAudio(); recMsg[qk] = '';
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+    recFail = 'unsupported';
     recMsg[qk] = 'This browser can’t record. Open the page in Chrome or Safari.\nTrình duyệt này không ghi âm được. Hãy mở trang bằng Chrome (Android, máy tính) hoặc Safari (iPhone, iPad).'; paintRec(); return;
   }
   let stream;
@@ -305,6 +320,7 @@ async function recStart(qk){
   catch (e){
     releaseAway();
     const denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+    recFail = denied ? 'blocked' : 'nomic';
     recMsg[qk] = denied ? 'The microphone is blocked. Tap 🔒 next to the address, allow Microphone, then try again.\nMicro đang bị chặn. Bấm biểu tượng 🔒 cạnh địa chỉ trang, cho phép Micro rồi thử lại.'
       : 'No microphone found. Check your mic or headphones and try again.\nKhông tìm thấy micro. Kiểm tra micro hoặc tai nghe rồi thử lại.';
     paintRec(); return;
@@ -490,7 +506,7 @@ document.addEventListener('pointermove', ev => {
     if (Math.hypot(ev.clientX - DRAG.x, ev.clientY - DRAG.y) < 8) return;
     DRAG.on = true; hidePop();
     const g = DRAG.ghost = document.createElement('div');
-    g.className = 'ghost'; g.textContent = DRAG.chip.dataset.w;
+    g.className = 'dghost'; g.textContent = DRAG.chip.dataset.w;
     document.body.appendChild(g); document.body.classList.add('dragging');
     requestAnimationFrame(dragTick);
   }
@@ -934,16 +950,26 @@ async function onSubmit(){
   if (REC){ alert('You are recording. Tap ⏹ Stop first.\n(Em đang ghi âm. Bấm ⏹ Stop trước nhé.)'); return; }
   if (S.phase === 'work'){
     const noRec = RECS.filter(sl => !S.rec[sl.qk]);
+    let skipRec = null;
     if (noRec.length){
-      alert('Not recorded yet: ' + noRec.map(sl => sl.label).join('; ') + '.\nRecord all of them, then submit.\n(Phải ghi âm đủ mới nộp được nhé.)');
-      const box = $('#sq-' + noRec[0].qk); if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
+      if (modalOpen()) return;
+      const why = await probeRec();
+      if (!why){
+        alert('Not recorded yet: ' + noRec.map(sl => sl.label).join('; ') + '.\nRecord all of them, then submit.\n(Phải ghi âm đủ mới nộp được nhé.)');
+        const box = $('#sq-' + noRec[0].qk); if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const ok = await modal(`🎙 This device can’t record (${why === 'blocked' ? 'microphone blocked' : why === 'nomic' ? 'no microphone' : 'browser can’t record'}).<br>Submit without the ${noRec.length} recording${noRec.length > 1 ? 's' : ''}?`
+        + `<small>Máy này không ghi âm được (${REC_FAIL_VI[why]}). Em vẫn nộp được, cô sẽ được báo là em chưa ghi âm.</small>`, 'Submit anyway', 'Cancel');
+      if (!ok || S.phase !== 'work') return;
+      skipRec = { why, list: noRec.map(sl => sl.label) };
     }
     const left = QS.filter(q => !answered(q)).length;
     stopAllAudio();
     if (!(await guard1(left, QS.length))) return;
     const g = gradeNow(), at = new Date().toISOString();
     S.r1 = { at, leaves: S.leaves || 0, score: g.score, total: g.total, items: g.items };
+    if (skipRec) S.recSkip = skipRec;
     S.sid = makeSid();
     S.phase = g.score === g.total ? 'done' : 'review';
     save(); paintAll(); window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1018,6 +1044,8 @@ async function payload1(){
     return { label: `Exercise ${exNo(e)} – ✓/✗ ${plain(e.title)}`,
       text: rows.map(([k, t]) => (S.tick[k] === 'y' ? '✓ ' : S.tick[k] === 'n' ? '✗ ' : '– ') + filled(t)).join('\n') };
   });
+  if (S.recSkip) extras.unshift({ label: '⚠️ Chưa ghi âm – máy không ghi âm được',
+    text: `Máy của em: ${REC_FAIL_VI[S.recSkip.why] || S.recSkip.why}. Em nộp thiếu ${S.recSkip.list.length} phần ghi âm:\n` + S.recSkip.list.map(x => '– ' + x).join('\n') });
   return Object.assign(base(), {
     attempt: 1, canRetry: S.r1.score < S.r1.total,
     startedAt: S.startedAt, submittedAt: S.r1.at, timeTakenSec: secsBetween(S.startedAt, S.r1.at), leaves: S.r1.leaves,
