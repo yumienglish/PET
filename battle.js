@@ -311,6 +311,15 @@ function battleAnswers(q, pool){
   }
   const right = t.kind === 'noun' ? tokText(t) : plain(t.alts[0]);
   const banned = new Set((t.kind === 'noun' ? [right, t.sg, t.cnt === 1 ? 'a ' + t.sg : '', t.cnt === 1 ? 'an ' + t.sg : '', t.cnt > 1 ? t.cnt + ' ' + t.pl : ''] : t.alts).filter(Boolean).map(x => nrm(plain(x))));
+  // câu Vocab: từ gần nghĩa ghi ở nd (2 chiều, mọi tuần) không làm nhiễu cho nhau – cô 20/12: upset ≠ disappointed
+  if (q.vocab && typeof VOCAB_LESSONS !== 'undefined'){
+    const me = VOCAB_LESSONS[q.w] && VOCAB_LESSONS[q.w].cards[q.j];
+    if (me) Object.values(VOCAB_LESSONS).forEach(V => V.cards.forEach(c => {
+      if (!((me.nd || []).includes(c.k) || (c.nd || []).includes(me.k))) return;
+      banned.add(nrm(plain(c.k))); const tk = toks(c.c)[0];
+      if (tk && tk.alts) tk.alts.forEach(a => banned.add(nrm(plain(a))));
+    }));
+  }
   const cands = [], seen = new Set([nrm(right)]);
   const push = v => {
     const s = plain(String(v || '')).trim();
