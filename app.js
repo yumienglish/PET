@@ -397,7 +397,7 @@ function renderT(t, keys, example){
     if (q && q.e.drag) return `${num}<span class="gw"><button type="button" class="slot" data-k="${k}" aria-label="Gap ${esc(q.label)}"></button></span>`;
     // ô trống giãn theo đáp án dài nhất (không để chữ bị che)
     const w = tok.kind === 'gap' ? Math.max(...tok.alts.map(a => a.length)) : 0;
-    const st = w > 7 ? ` style="width:${Math.min(w > 24 ? 26 : 13, w * .62 + 2).toFixed(1)}em"` : '';
+    const st = w > 7 ? ` style="width:min(${Math.min(w > 24 ? 26 : 13, w * .62 + 2).toFixed(1)}em,calc(100vw - 100px))"` : '';
     return `${num}<span class="gw"><input class="txt ${tok.kind === 'noun' ? 'noun' : 'gap'}" data-k="${k}" ${ia}${st} aria-label="Answer ${esc(k)}"></span>`;
   });
 }

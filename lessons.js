@@ -927,13 +927,13 @@ const LESSONS = {
       { id: '13', type: 'list',
         title: 'Same meaning',
         how: 'Complete the passive sentences so that they mean the same as the active sentences. Use <i>by</i>.',
-        examples: [ 'A fashion designer designs a new line of clothes.<br>→ A new line of clothes [[is designed by a fashion designer]].' ],
+        examples: [ 'A fashion designer designs a new line of clothes.<br>→ A new line of clothes [[is designed by a fashion designer]]' ],
         items: [
-          { t: 'Factory workers make the new line of clothes.<br>→ The new line of clothes [[is made by factory workers|is made by the factory workers]].', h: 'Chủ ngữ là “the new line” (số ít): is + V3 + <b>by</b> + người làm.' },
-          { t: '{{lorry|Lorry}} drivers {{transport}} the finished clothes to the shops.<br>→ The finished clothes [[are transported to the shops by lorry drivers|are transported by lorry drivers to the shops|are transported to the shops by the lorry drivers|are transported by the lorry drivers to the shops]].', h: '“clothes” số nhiều: are + V3 + <b>to the shops</b> + by + người làm.' },
-          { t: 'Shop workers {{unpack}} the delivery.<br>→ The delivery [[is unpacked by shop workers|is unpacked by the shop workers]].', h: '“the delivery” số ít: is + V3 + by + người làm.' },
-          { t: 'Customers buy the clothes.<br>→ The clothes [[are bought by customers|are bought by the customers]].', h: 'V3 của buy là gì?' },
-          { t: 'The customers wear the clothes.<br>→ The clothes [[are worn by the customers|are worn by customers]].', h: 'V3 của wear là gì?' },
+          { t: 'Factory workers make the new line of clothes.<br>→ The new line of clothes [[is made by factory workers|is made by the factory workers]]', h: 'Chủ ngữ là “the new line” (số ít): is + V3 + <b>by</b> + người làm.' },
+          { t: '{{lorry|Lorry}} drivers {{transport}} the finished clothes to the shops.<br>→ The finished clothes [[are transported to the shops by lorry drivers|are transported by lorry drivers to the shops|are transported to the shops by the lorry drivers|are transported by the lorry drivers to the shops]]', h: '“clothes” số nhiều: are + V3 + <b>to the shops</b> + by + người làm.' },
+          { t: 'Shop workers {{unpack}} the delivery.<br>→ The delivery [[is unpacked by shop workers|is unpacked by the shop workers]]', h: '“the delivery” số ít: is + V3 + by + người làm.' },
+          { t: 'Customers buy the clothes.<br>→ The clothes [[are bought by customers|are bought by the customers]]', h: 'V3 của buy là gì?' },
+          { t: 'The customers wear the clothes.<br>→ The clothes [[are worn by the customers|are worn by customers]]', h: 'V3 của wear là gì?' },
         ] },
 
       /* Bài 8 (sách Ex 17, bài nghe 27.3 = CD3 Track 23; đáp án theo bài nghe) */
