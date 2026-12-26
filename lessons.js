@@ -18,7 +18,7 @@
    OPEN_WEEK_SET = tuần mở tay (như trước đây). OPEN_DATES = ngày TỰ MỞ từng tuần (0h giờ Việt Nam), VD { 3: '2026-12-01', 4: '2026-12-08' }:
    đến ngày đó tuần tự mở, không cần sửa số. Chỉ tự mở khi tuần đó đã có bài. Tuần chưa mở vẫn xem trước được bằng ?preview. */
 const OPEN_WEEK_SET = 3;
-const OPEN_DATES = { 4: '2026-12-18' };
+const OPEN_DATES = { 4: '2026-12-18', 5: '2027-01-01' };
 
 // Máy chủ nhận bài (Code.gs dùng chung với các trang BTVN khác)
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyAom9bBpL0ms0VD7_bz5w691011llkFzttYSjKDyRyMCjLLeUZ4EZGGJLtLMFWuiV4sA/exec';
@@ -128,6 +128,27 @@ const VOCAB = {
   'room':          { w: 'room', ipa: '/ruːm/', vi: 'chỗ, khoảng trống (không đếm được)' },
   'ink':           { w: 'ink', ipa: '/ɪŋk/', vi: 'mực' },
   'asleep':        { w: 'asleep', ipa: '/əˈsliːp/', vi: 'đang ngủ' },
+  // tuần 5 – Unit 27 Present and past simple passive
+  'attach':        { w: 'attach', ipa: '/əˈtætʃ/', vi: 'gắn, đính (vào)' },
+  'deliver':       { w: 'deliver', ipa: '/dɪˈlɪvə/', vi: 'giao (hàng, thư)' },
+  'customer':      { w: 'customer', ipa: '/ˈkʌstəmə/', vi: 'khách hàng' },
+  'exist':         { w: 'exist', ipa: '/ɪɡˈzɪst/', vi: 'tồn tại, có mặt trên đời' },
+  'invent':        { w: 'invent', ipa: '/ɪnˈvent/', vi: 'phát minh' },
+  'century':       { w: 'century', ipa: '/ˈsentʃəri/', vi: 'thế kỷ' },
+  'luggage':       { w: 'luggage', ipa: '/ˈlʌɡɪdʒ/', vi: 'hành lý (không đếm được)' },
+  'tag':           { w: 'tag', ipa: '/tæɡ/', vi: 'thẻ, nhãn (gắn vào đồ vật)' },
+  'load':          { w: 'load', ipa: '/ləʊd/', vi: 'chất, xếp (hàng lên xe, máy bay)' },
+  'cart':          { w: 'cart', ipa: '/kɑːt/', vi: 'xe đẩy, xe kéo hàng' },
+  'carousel':      { w: 'carousel', ipa: '/ˌkærəˈsel/', vi: 'băng chuyền hành lý (ở sân bay)' },
+  'stuff':         { w: 'stuff', ipa: '/stʌf/', vi: 'đồ đạc, mấy thứ linh tinh' },
+  'great-grandfather': { w: 'great-grandfather', ipa: '/ˌɡreɪt ˈɡrænfɑːðə/', vi: 'ông cố' },
+  'journalist':    { w: 'journalist', ipa: '/ˈdʒɜːnəlɪst/', vi: 'nhà báo' },
+  'professional':  { w: 'professional', ipa: '/prəˈfeʃənl/', vi: 'chuyên nghiệp, thuộc về nghề nghiệp' },
+  'decade':        { w: 'decade', ipa: '/ˈdekeɪd/', vi: 'thập kỷ (10 năm)' },
+  'transport':     { w: 'transport', ipa: '/trænˈspɔːt/', vi: 'vận chuyển' },
+  'unpack':        { w: 'unpack', ipa: '/ʌnˈpæk/', vi: 'dỡ, mở ra và lấy đồ ra' },
+  'shooting stars': { w: 'shooting stars', ipa: '/ˌʃuːtɪŋ ˈstɑːz/', vi: 'sao băng' },
+  'skyscraper':    { w: 'skyscraper', ipa: '/ˈskaɪskreɪpə/', vi: 'tòa nhà chọc trời' },
 };
 
 /* ---------- BÀI HỌC THEO TUẦN ---------- */
@@ -779,6 +800,161 @@ const LESSONS = {
         ] },
     ],
   },
+
+  /* ===================== TUẦN 5 – Unit 27 (bị động hiện tại đơn + quá khứ đơn) ===================== */
+  5: {
+    code: 'Unit 27', title: 'Present and past simple passive',
+    newWords: ['attach', 'deliver', 'customer', 'exist', 'invent', 'century'],
+    // Ô Grammar: tóm tắt thật ngắn, ví dụ KHÔNG trùng với câu / cụm trong bài tập
+    grammar: `
+      <h4>1. Chủ động hay bị động?</h4>
+      <ul>
+        <li><b>Chủ động</b>: chủ ngữ <b>tự làm</b> việc đó: <i>My mum <b>cooks</b> dinner.</i></li>
+        <li><b>Bị động</b>: chủ ngữ <b>được / bị</b> làm: <i>Dinner <b>is cooked</b> by my mum.</i></li>
+        <li>Dùng bị động khi <b>không biết</b> hoặc <b>không cần nói</b> ai làm: <i>My phone <b>was repaired</b> last week.</i></li>
+        <li>Muốn nói ai làm thì thêm <b>by + người / vật làm</b>: <i>This song was written <b>by a student</b>.</i></li>
+      </ul>
+      <h4>2. Công thức: be + V3 / V-ed</h4>
+      <table>
+        <tr><th></th><th>Hiện tại đơn</th><th>Quá khứ đơn</th></tr>
+        <tr><td>(+)</td><td>am / is / are + V3<br><i>English <b>is spoken</b> here.</i></td><td>was / were + V3<br><i>The lights <b>were switched</b> off.</i></td></tr>
+        <tr><td>(–)</td><td>am / is / are + not + V3<br><i>Phones <b>aren’t allowed</b>.</i></td><td>was / were + not + V3<br><i>The match <b>wasn’t shown</b> on TV.</i></td></tr>
+        <tr><td>(?)</td><td>Am / Is / Are + S + V3?<br><i><b>Is</b> the room <b>locked</b> at night?</i></td><td>Was / Were + S + V3?<br><i>When <b>were</b> the rooms <b>painted</b>?</i></td></tr>
+      </table>
+      <ul>
+        <li><b>first, often, usually, definitely…</b> đứng <b>giữa be và V3</b>: <i>This film was <b>first</b> shown in 2010.</i></li>
+        <li>Động từ <b>không có tân ngữ</b> (happen, go, die…) <b>không</b> dùng bị động: <i>It <b>happened</b> last night.</i></li>
+      </ul>`,
+    ex: [
+      /* Bài 1 (sách Ex 1) */
+      { id: '1', type: 'list',
+        title: 'Active or passive?',
+        how: 'Is each sentence active or passive? Tap your answer.',
+        examples: [ 'The tower was built in 1703. ((active/*passive))', 'They built the tower in 1703. ((*active/passive))' ],
+        items: [
+          { t: 'Where do people grow lemons? ((*active/passive))', h: 'Chủ ngữ là “people”: họ <b>tự làm</b> việc trồng.' },
+          { t: 'Where are lemons grown? ((active/*passive))', h: 'Chủ ngữ là “lemons”: chanh có tự trồng được không? Để ý <b>be + V3</b>.' },
+          { t: 'Two men stole the painting. ((*active/passive))', h: 'Ai lấy trộm? Người đó có đứng làm chủ ngữ không?' },
+          { t: 'The painting was stolen. ((active/*passive))', h: 'Bức tranh tự làm, hay <b>bị</b> làm?' },
+          { t: 'Class 4 is taught by Miss Brown. ((active/*passive))', h: 'Có <b>by + người làm</b> ở cuối câu.' },
+          { t: 'Miss Brown teaches Class 4. ((*active/passive))', h: 'Chủ ngữ là người làm việc đó.' },
+          { t: 'Who was it made by? ((active/*passive))', h: 'Tìm <b>be + V3</b> và <b>by</b>.' },
+          { t: 'Who made it? ((*active/passive))', h: 'Trong câu có <b>be + V3</b> không?' },
+        ] },
+
+      /* Bài 2 (sách Ex 2) – kéo thả, KHÔNG có audio để nghe check */
+      { id: '2', type: 'text', drag: true, img: 'u27-luggage.jpg',
+        title: 'What happens to your luggage?',
+        how: 'Look at the pictures and drag the verbs into the text (use each one once).',
+        box: ['~is attached', 'are checked', 'is unloaded', 'is sorted', 'is collected', 'are loaded'],
+        paras: [
+          { t: 'What happens to your {{luggage}} when you travel by plane? Here’s how the system works.' },
+          { t: 'A special {{tag}} <span class="exv">is attached</span> to every piece of luggage at Departures. All the bags and suitcases [[are checked]] by a machine. The luggage [[is sorted]] and {{load|loaded}} onto a {{cart}} for the flight. All the bags and suitcases for the flight [[are loaded]] onto the aeroplane.',
+            h: ['Hình 1: nhân viên đang làm gì với túi? “bags and suitcases” là số nhiều.', 'Hình 2: vali được <b>phân loại</b> rồi mới chất lên xe. “luggage” không đếm được.', 'Hình 3: hành lý được đưa <b>lên</b> máy bay. Chủ ngữ số nhiều.'] },
+          { t: 'The luggage [[is unloaded]] at Arrivals. It [[is collected]] from the {{carousel}} by the passengers.',
+            h: ['Hình 4: máy bay đã tới, hành lý được đưa <b>xuống</b>.', 'Hình 5: hành khách <b>lấy</b> vali của mình.'] },
+        ] },
+
+      /* Bài 3 (sách Ex 4) */
+      { id: '4', type: 'list',
+        title: 'Present simple passive',
+        how: 'Complete the sentences with the verb in brackets in the present simple passive.',
+        examples: [ 'Yogurt [[is made]] from milk. (make)' ],
+        items: [
+          { t: 'The ice [[is broken]] into small pieces.', v: 'break', h: '“ice” không đếm được → is hay are? V3 của break là gì?' },
+          { t: 'The apples [[are picked]] in the autumn.', v: 'pick', h: '“apples” số nhiều + V3.' },
+          { t: 'The floors [[aren’t cleaned|are not cleaned]] every day.', v: 'not / clean', h: 'Phủ định: be + <b>not</b> + V3. “floors” số nhiều.' },
+          { t: 'I [[’m not expected|am not expected]] to go to every meeting.', v: 'not / expect', h: 'Chủ ngữ “I” đi với be nào? Thêm <b>not</b> trước V3.' },
+          { t: 'Martin [[is given|’s given]] a lot of homework.', v: 'give', h: 'Martin <b>được giao</b> bài. V3 của give là gì?' },
+          { t: 'You [[are needed|’re needed]] downstairs.', v: 'need', h: '“You” đi với be nào? + V3.' },
+          { t: 'The information [[isn’t kept|is not kept|’s not kept]] for ever.', v: 'not / keep', h: '“information” không đếm được. V3 của keep là gì?' },
+          { t: 'All the exam results [[are seen]] by the head teacher.', v: 'see', h: '“results” số nhiều. V3 của see là gì?' },
+        ] },
+
+      /* Bài 4 (sách Ex 8) – chọn trong hội thoại, KHÔNG có audio để nghe check */
+      { id: '8', type: 'list', conv: true,
+        title: 'The old box',
+        how: 'Tap the correct options to complete the conversation.',
+        examples: [ '<b>Sam</b> What’s all that {{stuff}}?<br><b>Ted</b> I ((gave/*was given)) this old box …' ],
+        items: [
+          { t: '<b>Ted</b> … that ((*belonged/was belonged)) to my {{great-grandfather}}. He ((*was/was been)) a photographer.',
+            h: ['“belong to” (thuộc về) không có tân ngữ → có dùng bị động được không?', 'Ông <b>là</b> một thợ chụp ảnh: chỉ cần động từ be ở quá khứ.'] },
+          { t: '<b>Sam</b> Wow. What kind of photos ((*did he take/was he taken))?',
+            h: 'Ông <b>tự chụp</b> ảnh hay bị chụp?' },
+          { t: '<b>Ted</b> He was a {{journalist}}, so he ((often sent/*was often sent)) to different countries and he ((*took/was taken)) all kinds of photos.',
+            h: ['Nhà báo <b>được cử</b> đi các nước.', 'Ông <b>tự chụp</b> ảnh.'] },
+          { t: 'A lot of his {{professional}} photos ((sold/*were sold)) by one of my aunts last year, but this box ((kept/*was kept)) in the family because the pictures are more personal.',
+            h: ['Có “by one of my aunts” → ảnh tự bán hay <b>được bán</b>?', 'Chiếc hộp <b>được giữ</b> lại.'] },
+          { t: '<b>Sam</b> Oh, right.<br><b>Ted</b> Look at these photos. I’m pretty sure they ((took/*were taken)) in Japan.',
+            h: '“they” = những tấm ảnh. Ảnh <b>được chụp</b>.' },
+          { t: 'He ((*loved/was loved)) Japan, and he ((offered/*was offered)) a good job there, but he didn’t take it. I don’t know why.',
+            h: ['Ông <b>yêu</b> nước Nhật (ông tự làm).', 'Người khác mời ông làm việc → ông <b>được mời</b>.'] },
+        ] },
+
+      /* Bài 5 (sách Ex 9) */
+      { id: '9', type: 'list',
+        title: 'Past simple: active or passive?',
+        how: 'Complete the sentences with the verb in brackets in the past simple active or passive.',
+        examples: [ 'Everyone [[was given]] a present. (give)', 'Charlie [[fell]] off his bike. (fall)' ],
+        items: [
+          { t: 'Linda and Amy [[were asked]] to leave by the teacher.', v: 'ask', h: '“by the teacher” → hai bạn <b>bị yêu cầu</b>. Chủ ngữ là 2 người.' },
+          { t: 'That tower [[was first built]] 300 years ago.', v: 'first / build', h: 'Tòa tháp <b>được xây</b>. “first” đứng giữa be và V3.' },
+          { t: 'We [[weren’t stopped|were not stopped]] by the police.', v: 'not / stop', h: '“by the police” → bị động, phủ định. “We” đi với was hay were?' },
+          { t: 'I [[wasn’t told|was not told]] anything about it.', v: 'not / tell', h: 'Tôi <b>không được kể</b>. V3 của tell là gì?' },
+          { t: 'Ted [[arrived]] 20 minutes ago.', v: 'arrive', h: 'Ted <b>tự đến</b>. “arrive” có tân ngữ không?' },
+          { t: 'The bag [[was hidden]] behind the tree.', v: 'hide', h: 'Cái túi <b>bị giấu</b>. V3 của hide là gì?' },
+          { t: 'These tables [[weren’t made|were not made]] here.', v: 'not / make', h: 'Bàn <b>không được làm</b> ở đây. Chủ ngữ số nhiều.' },
+          { t: 'All the letters [[were definitely posted|definitely were posted]] a week ago.', v: 'definitely / post', h: 'Thư <b>được gửi</b>. “definitely” đứng giữa be và V3.' },
+          { t: 'It [[wasn’t delivered|was not delivered]] yesterday.', v: 'not / deliver', h: 'Món hàng <b>không được giao</b>.' },
+          { t: 'Computers [[didn’t exist|did not exist]] 200 years ago.', v: 'not / exist', h: '“exist” (tồn tại) không có tân ngữ → chủ động. Phủ định quá khứ đơn dùng trợ động từ nào?' },
+        ] },
+
+      /* Bài 6 (sách Ex 10) */
+      { id: '10', type: 'list',
+        title: 'Past simple passive questions',
+        how: 'Use the words in brackets to write past simple passive questions.',
+        examples: [ 'When and where [[were bicycles first ridden]]? (bicycles / first / ride)' ],
+        items: [
+          { t: 'In which {{decade}} [[were DVDs invented]]?', v: 'DVDs / invent', h: 'was / were + chủ ngữ + V3. “DVDs” số nhiều.' },
+          { t: 'Where [[were violins first made]]?', v: 'violins / first / make', h: '“violins” số nhiều. “first” đứng ngay trước V3.' },
+          { t: 'In which century [[was the first newspaper printed]]?', v: 'the first newspaper / print', h: 'Chủ ngữ số ít. print → V3?' },
+          { t: 'Where [[was football first played]]?', v: 'football / first / play', h: '“football” số ít. “first” đứng ngay trước V3.' },
+          { t: 'In which century [[was ice-cream first eaten|was ice cream first eaten]]?', v: 'ice-cream / first / eat', h: '“ice-cream” không đếm được. V3 của eat là gì?' },
+          { t: 'Where [[was coffee first drunk]]?', v: 'coffee / first / drink', h: '“coffee” không đếm được. V3 của drink là gì (không phải drank)?' },
+        ] },
+
+      /* Bài 7 (sách Ex 13) */
+      { id: '13', type: 'list',
+        title: 'Same meaning',
+        how: 'Complete the passive sentences so that they mean the same as the active sentences. Use <i>by</i>.',
+        examples: [ 'A fashion designer designs a new line of clothes.<br>→ A new line of clothes [[is designed by a fashion designer]].' ],
+        items: [
+          { t: 'Factory workers make the new line of clothes.<br>→ The new line of clothes [[is made by factory workers|is made by the factory workers]].', h: 'Chủ ngữ là “the new line” (số ít): is + V3 + <b>by</b> + người làm.' },
+          { t: '{{lorry|Lorry}} drivers {{transport}} the finished clothes to the shops.<br>→ The finished clothes [[are transported to the shops by lorry drivers|are transported by lorry drivers to the shops|are transported to the shops by the lorry drivers|are transported by the lorry drivers to the shops]].', h: '“clothes” số nhiều: are + V3 + <b>to the shops</b> + by + người làm.' },
+          { t: 'Shop workers {{unpack}} the delivery.<br>→ The delivery [[is unpacked by shop workers|is unpacked by the shop workers]].', h: '“the delivery” số ít: is + V3 + by + người làm.' },
+          { t: 'Customers buy the clothes.<br>→ The clothes [[are bought by customers|are bought by the customers]].', h: 'V3 của buy là gì?' },
+          { t: 'The customers wear the clothes.<br>→ The clothes [[are worn by the customers|are worn by customers]].', h: 'V3 của wear là gì?' },
+        ] },
+
+      /* Bài 8 (sách Ex 17, bài nghe 27.3 = CD3 Track 23; đáp án theo bài nghe) */
+      { id: '17', type: 'list', track: 'u27-ex17',
+        title: 'World Knowledge Quiz',
+        how: 'Listen to the answers to the quiz. Tap the correct answers.',
+        examples: [ 'Where were the first Olympic Games held? ((Mexico/*Greece/France))' ],
+        items: [
+          { t: 'Where was chess first played? ((*India/Scotland/China))', h: 'Nghe lại câu về <b>chess</b>: tên nước đứng ngay sau “played in …”.' },
+          { t: 'What is glass mostly made of? ((*silica/latex/oil))', h: 'Nghe lại câu về <b>glass</b>: từ đứng sau “made of …”.' },
+          { t: 'When were denim jeans first worn? In … ((the 18th century/*the 19th century/the 20th century))', h: 'Nghe lại số thứ tự đứng trước “century”.' },
+          { t: 'Where is Akan spoken? ((Kenya/*Ghana/Nigeria))', h: 'Nghe lại câu về ngôn ngữ châu Phi: “spoken in …”.' },
+          { t: 'Where are most of the world’s oranges grown? ((*Brazil/the USA/Spain))', h: 'Nghe lại câu về <b>oranges</b>: “grown in …”.' },
+          { t: 'Where is most of the world’s coffee produced? ((Colombia/Kenya/*Brazil))', h: 'Nghe lại: nước này <b>cũng</b> (also) đứng đầu về cà phê.' },
+          { t: 'About how far above the Earth are {{shooting stars}} usually seen? ((10 km/*100 km/1,000 km))', h: 'Nghe lại con số đứng trước “kilometres above the Earth”.' },
+          { t: 'In which century was the Rialto Bridge in Venice built? ((*the 16th/the 10th/the 19th))', h: 'Nghe lại: cầu được xây năm 15__.' },
+          { t: 'Who were fireworks invented by? ((the British/the Australians/*the Chinese))', h: 'Nghe lại câu về <b>fireworks</b>: “invented by …”.' },
+          { t: 'Where was the first {{skyscraper}} built? ((Japan/*the USA/Canada))', h: 'Nghe lại: thành phố được nhắc tới là Chicago.' },
+        ] },
+    ],
+  },
 };
 
 /* =====================================================================
@@ -1079,6 +1255,107 @@ const VOCAB_LESSONS = {
       { set: 2, k: 'imagination', w: 'imagination', ipa: '/ɪˌmædʒɪˈneɪʃn/', vi: 'trí tưởng tượng', en: 'the ability to make pictures and ideas in your mind',
         ex: 'Reading stories is good for your imagination.', f: '{imagination}',
         c: 'There’s no monster under your bed – it’s just your [[imagination]]!' },
+    ],
+  },
+  5: {
+    code: 'Unit 89', title: 'Adjectives', book: 'English Vocabulary in Use Pre-intermediate',
+    // 2 bộ flashcards theo 2 buổi kiểm tra trên lớp (set: 1 | 2 trên mỗi thẻ)
+    sets: ['Set 1 · Test 1', 'Set 2 · Test 2'],
+    rounds: ['mean', 'pic', 'form', 'ctx'], img: 'u89',
+    story: {
+      title: 'Our Trip to Da Lat',
+      paras: [
+        'Our class trip to Da Lat started with an {{awful}} bus ride. The road was full of bends, the film on the bus was {{boring}}, and after three hours everyone was {{bored}} and hungry. The weather was {{depressing}} too: rain, rain and more rain. Our driver’s map was so {{confusing}} that he got lost twice. Even our teacher looked {{annoyed}}!',
+        'When we finally arrived, we were {{shocked}}. On the website, the hotel looked {{huge}}. In fact, it was {{tiny}}, and there was a {{dreadful}} smell in the bathroom. It was really {{disappointing}}. Then Khoa tried to carry four suitcases upstairs, fell over and broke a flowerpot. He was so {{embarrassed}} that he hid behind the door. And an {{annoying}} dog barked outside all night!',
+        'The next morning, everything changed. The sky was blue, and we set off up a mountain. It was a {{tiring}} walk, and warm coats were {{essential}} because of the cold wind. But the view from the top was {{marvellous}}! Then we crossed a glass bridge over an {{enormous}} valley – the most {{terrifying}} ten minutes of my life. Nhi hates high places, but she walked across without stopping. We were {{amazed}}!',
+        'That evening, a local farmer cooked us a {{delicious}} dinner and told us {{fascinating}} stories about the old days. Khoa sang a love song to our teacher in front of everyone. It was a bit {{embarrassing}}, but she was {{delighted}}! At bedtime we were {{exhausted}}, but nobody wanted to go home. The hotel was bad, but the farmer’s family were {{wonderful}} and the mountain was {{amazing}}. In the end, it was a {{terrific}} trip!',
+      ],
+    },
+    cards: [
+      /* ---- Set 1 · Test 1 (15 từ – phần A: tính từ mức độ mạnh, đi với absolutely / really, KHÔNG đi với very) ---- */
+      { set: 1, k: 'marvellous', w: 'marvellous', ipa: '/ˈmɑːvələs/', vi: 'tuyệt vời (= very good)', en: 'very good',
+        ex: 'We had marvellous weather all week.', f: '{marvellous} (= very good)', fa: ['marvelous'], nd: ['terrific', 'wonderful', 'amazing', 'fascinating'],
+        c: 'You can see the whole city from the 60th floor. It’s absolutely [[marvellous|marvelous]]! (starts with “m”)' },
+      { set: 1, k: 'terrific', w: 'terrific', ipa: '/təˈrɪfɪk/', vi: 'tuyệt vời, rất hay (= very good)', en: 'very good',
+        ex: 'That’s a terrific idea!', f: '{terrific} (= very good)', nd: ['marvellous', 'wonderful', 'amazing', 'terrifying', 'fascinating'],
+        c: 'The band played all my favourite songs. They were [[terrific]]! (starts with “t”)' },
+      { set: 1, k: 'wonderful', w: 'wonderful', ipa: '/ˈwʌndəfl/', vi: 'tuyệt vời, tuyệt diệu (= very good)', en: 'very good',
+        ex: 'My grandparents have a wonderful garden.', f: '{wonderful} (= very good)', nd: ['marvellous', 'terrific', 'amazing', 'fascinating'],
+        c: 'Thank you for the [[wonderful]] present! It’s just what I wanted. (starts with “w”)' },
+      { set: 1, k: 'amazing', w: 'amazing', ipa: '/əˈmeɪzɪŋ/', vi: 'tuyệt vời, đáng kinh ngạc', en: 'very good, or very surprising',
+        ex: 'He’s only six, but he’s an amazing swimmer.', f: '{amazing} (= very good / very surprising)', nd: ['marvellous', 'terrific', 'wonderful', 'amazed', 'fascinating'],
+        c: 'My uncle can remember 200 phone numbers. He has an [[amazing]] memory! (starts with “a”)' },
+      { set: 1, k: 'awful', w: 'awful', ipa: '/ˈɔːfl/', vi: 'tồi tệ, kinh khủng (= very bad)', en: 'very bad',
+        ex: 'This medicine tastes awful.', f: '{awful} (= very bad)', nd: ['dreadful', 'disappointing', 'depressing'],
+        c: 'Don’t drink that milk – it’s two weeks old and it tastes [[awful]]! (starts with “a”)' },
+      { set: 1, k: 'dreadful', w: 'dreadful', ipa: '/ˈdredfl/', vi: 'tồi tệ, kinh khủng (= very bad)', en: 'very bad',
+        ex: 'I had a dreadful headache yesterday.', f: '{dreadful} (= very bad)', nd: ['awful', 'disappointing', 'depressing'],
+        c: 'Our team lost 9–0. It was a [[dreadful]] match! (starts with “d”)' },
+      { set: 1, k: 'delighted', w: 'delighted', ipa: '/dɪˈlaɪtɪd/', vi: 'rất vui, rất hài lòng (= very pleased)', en: 'very pleased',
+        ex: 'We’re delighted that you can come to the party.', f: '{delighted} (= very pleased)',
+        c: 'My parents were [[delighted]] when I won the English competition. (starts with “d”)' },
+      { set: 1, k: 'tiny', w: 'tiny', ipa: '/ˈtaɪni/', vi: 'rất nhỏ, bé xíu (= very small)', en: 'very small',
+        ex: 'The baby has tiny hands.', f: '{tiny} (= very small)',
+        c: 'Ants are [[tiny]], but they can carry things much bigger than themselves.' },
+      { set: 1, k: 'huge', w: 'huge', ipa: '/hjuːdʒ/', vi: 'rất to, khổng lồ (= very big)', en: 'very big',
+        ex: 'They live in a huge house near the sea.', f: '{huge} (= very big)', nd: ['enormous'],
+        c: 'The stadium is [[huge]] – 80,000 people can sit in it. (starts with “h”)' },
+      { set: 1, k: 'enormous', w: 'enormous', ipa: '/ɪˈnɔːməs/', vi: 'rất to, khổng lồ (= very big)', en: 'very big',
+        ex: 'An enormous dog ran towards us.', f: '{enormous} (= very big)', nd: ['huge'],
+        c: 'Blue whales are [[enormous]] – some are 30 metres long. (starts with “e”)' },
+      { set: 1, k: 'fascinating', w: 'fascinating', ipa: '/ˈfæsɪneɪtɪŋ/', vi: 'cực kỳ thú vị, lôi cuốn (= very interesting)', en: 'very interesting',
+        ex: 'I read a fascinating book about space.', f: '{fascinating} (= very interesting)', nd: ['amazing', 'marvellous', 'terrific', 'wonderful'],
+        c: 'The programme about life under the sea was [[fascinating]] – I learned so much! (starts with “f”)' },
+      { set: 1, k: 'exhausted', w: 'exhausted', ipa: '/ɪɡˈzɔːstɪd/', vi: 'kiệt sức, mệt lử (= very tired)', en: 'very tired',
+        ex: 'After the marathon, the runners were exhausted.', f: '{exhausted} (= very tired)', nd: ['tiring', 'bored', 'boring'],
+        c: 'Mum worked from 6 am to 10 pm today. She’s [[exhausted]].' },
+      { set: 1, k: 'terrifying', w: 'terrifying', ipa: '/ˈterɪfaɪɪŋ/', vi: 'đáng sợ, kinh hoàng (= very frightening)', en: 'very frightening',
+        ex: 'The storm at sea was terrifying.', f: '{terrifying} (= very frightening)', nd: ['terrific', 'shocked'],
+        c: 'We met a big snake in the forest. It was [[terrifying]]! (starts with “t”)' },
+      { set: 1, k: 'essential', w: 'essential', ipa: '/ɪˈsenʃl/', vi: 'cần thiết, thiết yếu (= very important)', en: 'very important and necessary',
+        ex: 'Water is essential for life.', f: '{essential} (= very important and necessary)',
+        c: 'If you ride a motorbike, a helmet is [[essential]]. (starts with “e”)' },
+      { set: 1, k: 'delicious', w: 'delicious', ipa: '/dɪˈlɪʃəs/', vi: 'rất ngon (đồ ăn, thức uống)', en: 'very good (for food and drink)',
+        ex: 'These mangoes are delicious.', f: '{delicious} (food)',
+        c: 'Grandma’s spring rolls are [[delicious]]! Can I have some more?' },
+
+      /* ---- Set 2 · Test 2 (12 từ – phần B: -ing tả người / vật / sự việc, -ed tả cảm giác) ---- */
+      { set: 2, k: 'bored', w: 'bored', ipa: '/bɔːd/', vi: '(người) thấy chán', en: 'feeling unhappy because something is not interesting or you have nothing to do',
+        ex: 'I was bored, so I went for a walk.', f: '{bored} (how a person feels)', nd: ['boring', 'exhausted'],
+        c: 'There’s nothing to do here. I’m [[bored]]! (bore)' },
+      { set: 2, k: 'boring', w: 'boring', ipa: '/ˈbɔːrɪŋ/', vi: '(việc, vật) nhàm chán', en: 'not interesting',
+        ex: 'Waiting at the airport is so boring.', f: '{boring} (a thing or situation)', nd: ['bored'],
+        c: 'The match was so [[boring]] that I fell asleep. (bore)' },
+      { set: 2, k: 'depressing', w: 'depressing', ipa: '/dɪˈpresɪŋ/', vi: 'làm người ta buồn chán, ảm đạm', en: 'making you feel sad and without hope',
+        ex: 'The news was so depressing that I turned off the TV.', f: '{depressing} (a thing or situation)', nd: ['dreadful', 'awful', 'disappointing'],
+        c: 'The end of the film is very [[depressing]] – everybody dies. (depress)' },
+      { set: 2, k: 'tiring', w: 'tiring', ipa: '/ˈtaɪərɪŋ/', vi: '(việc) làm mệt mỏi', en: 'making you feel tired',
+        ex: 'Looking after small children is tiring.', f: '{tiring} (a thing or situation)', nd: ['exhausted'],
+        c: 'Standing up all day at work is very [[tiring]]. (tire)' },
+      { set: 2, k: 'amazed', w: 'amazed', ipa: '/əˈmeɪzd/', vi: '(người) rất ngạc nhiên, kinh ngạc', en: 'very surprised',
+        ex: 'I was amazed at how much he had grown.', f: '{amazed} (how a person feels)', nd: ['amazing', 'shocked'],
+        c: 'I was [[amazed]] when my lazy brother cleaned the whole house. (amaze)' },
+      { set: 2, k: 'disappointing', w: 'disappointing', ipa: '/ˌdɪsəˈpɔɪntɪŋ/', vi: 'đáng thất vọng, không như mong đợi', en: 'not as good as you expected',
+        ex: 'The second film was disappointing.', f: '{disappointing} (a thing or situation)', nd: ['awful', 'dreadful', 'depressing'],
+        c: 'He worked hard, but his test results were [[disappointing]]. (disappoint)' },
+      { set: 2, k: 'annoyed', w: 'annoyed', ipa: '/əˈnɔɪd/', vi: '(người) bực mình', en: 'a little angry',
+        ex: 'Mum gets annoyed when I leave my shoes on the stairs.', f: '{annoyed} (how a person feels)', nd: ['annoying'],
+        c: 'Dad was [[annoyed]] because I forgot to call him. (annoy)' },
+      { set: 2, k: 'annoying', w: 'annoying', ipa: '/əˈnɔɪɪŋ/', vi: '(việc, người) gây bực mình, phiền phức', en: 'making you feel a little angry',
+        ex: 'My phone keeps making an annoying noise.', f: '{annoying} (a person, thing or situation)', nd: ['annoyed'],
+        c: 'My sister always takes my clothes without asking. It’s so [[annoying]]! (annoy)' },
+      { set: 2, k: 'embarrassed', w: 'embarrassed', ipa: '/ɪmˈbærəst/', vi: '(người) xấu hổ, ngượng', en: 'feeling a bit stupid because of something you said or did',
+        ex: 'I was embarrassed when I called my teacher “Mum”.', f: '{embarrassed} (how a person feels)', nd: ['embarrassing'],
+        c: 'I forgot her name, and I felt really [[embarrassed]]. (embarrass)' },
+      { set: 2, k: 'embarrassing', w: 'embarrassing', ipa: '/ɪmˈbærəsɪŋ/', vi: '(việc) gây xấu hổ, làm ngượng', en: 'making you feel shy or a bit stupid',
+        ex: 'Dad’s dancing at my party was embarrassing.', f: '{embarrassing} (a thing or situation)', nd: ['embarrassed'],
+        c: 'My phone rang during the exam. It was so [[embarrassing]]! (embarrass)' },
+      { set: 2, k: 'confusing', w: 'confusing', ipa: '/kənˈfjuːzɪŋ/', vi: 'khó hiểu, gây rối', en: 'difficult to understand',
+        ex: 'The rules of this game are confusing.', f: '{confusing} (a thing or situation)',
+        c: 'All these buttons look the same. This machine is very [[confusing]]. (confuse)' },
+      { set: 2, k: 'shocked', w: 'shocked', ipa: '/ʃɒkt/', vi: '(người) bị sốc, sửng sốt (vì chuyện không hay)', en: 'very surprised in an unpleasant way',
+        ex: 'Everyone was shocked by the accident.', f: '{shocked} (how a person feels)', nd: ['amazed', 'terrifying'],
+        c: 'We were [[shocked]] when we heard that our school was on fire. (shock)' },
     ],
   },
 };
