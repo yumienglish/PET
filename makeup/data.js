@@ -12,7 +12,7 @@ const SKILL = {
   Q2: ['Past continuous', 'Việc DÀI → QKTD: was / were + V‑ing', 'Việc dài bị việc ngắn cắt ngang'],
   Q3: ['while', 'while + việc DÀI (was / were + V‑ing)', 'while dài hơn when → đi với việc DÀI'],
   R1: ['Past simple', 'Nói rõ KHI NÀO → QKĐ: V2', 'yesterday · last … · … ago · in 2022 → V2'],
-  R2: ['Present perfect', 'Không rõ khi nào / chưa hết → HTHT: have / has + V3', 'so far · ever · never · since · for'],
+  R2: ['Present perfect', 'Tính từ quá khứ đến giờ, đếm số lần → HTHT: have / has + V3', 'so far · ever · never · since · for'],
   R3: ['since / for', 'since + mốc · for + khoảng → HTHT: have / has + V3', 'Since = Start · fOr = khOảng'],
   F1: ['Past perfect', 'Việc TRƯỚC → QKHT: had + V3', 'By the time …, → had + V3'],
   F2: ['after / before', 'Việc SAU → QKĐ: V2', 'After = A = việc ❶ · Before = B = việc ❷'],
@@ -21,7 +21,7 @@ const SKILL = {
 const CMP = {
   1: { t: 'HTĐ hay HTTD?', a: ['HTĐ', 'V(s/es)', '🔁 Lặp lại', 'every day · always · usually · never', 'Linh <b>wears</b> a uniform every day.'], b: ['HTTD', 'am / is / are + V‑ing', '⏳ Tạm thời, đang xảy ra', 'now · at the moment · Look! · Listen!', 'Linh <b>is trying on</b> a coat right now.'], tip: 'Việc này <b>lặp lại</b> hay <b>chỉ lúc này</b>?' },
   2: { t: 'QKĐ hay QKTD?', a: ['QKĐ', 'V2', '✅ Đã kết thúc · việc NGẮN', 'yesterday · last … · … ago · in 2019', 'He <b>hit</b> a lamp.'], b: ['QKTD', 'was / were + V‑ing', '〰️ Việc DÀI, đang dở', 'while …', 'Nam <b>was looking</b> at his phone.'], tip: 'Việc <b>DÀI</b> bị việc <b>NGẮN</b> cắt ngang' },
-  3: { t: 'QKĐ hay HTHT?', a: ['QKĐ', 'V2', '✅ Đã kết thúc, RÕ khi nào', 'yesterday · last night · in 2022 · … ago', 'Linh <b>went</b> to a concert last night.'], b: ['HTHT', 'have / has + V3', '➡️ Còn nối tới BÂY GIỜ', 'so far · ever · never · since · for', 'Linh <b>has been</b> to three concerts.'], tip: 'Hỏi <b>WHEN?</b> Trả lời được → V2. Không → have / has + V3' },
+  3: { t: 'QKĐ hay HTHT?', a: ['QKĐ', 'V2', '✅ Đã kết thúc, RÕ khi nào', 'yesterday · last night · in 2022 · … ago', 'Linh <b>went</b> to a concert last night.'], b: ['HTHT', 'have / has + V3', '➡️ Từ quá khứ ĐẾN GIỜ', 'so far · ever · never · since · for', 'Linh <b>has been</b> to three concerts.'], tip: 'Hỏi <b>WHEN?</b> Trả lời được → V2. Không → have / has + V3' },
   4: { t: 'QKHT hay QKĐ?', a: ['QKHT', 'had + V3', '❶ Việc xảy ra TRƯỚC', 'after …', 'The exam <b>had started</b>.'], b: ['QKĐ', 'V2', '❷ Việc xảy ra SAU', 'when · before · by the time …', 'Nam <b>arrived</b>.'], tip: 'Hỏi: <b>Việc nào trước?</b> → had + V3' },
   w: { t: 'while hay when?', a: ['while', '+ việc DÀI', 'was / were + V‑ing', '', '<b>While</b> they <b>were having</b> a picnic, it started to rain.'], b: ['when', '+ việc NGẮN', 'V2', '', 'They were having a picnic <b>when</b> it <b>started</b> to rain.'], tip: '<b>while</b> dài hơn <b>when</b> → đi với việc DÀI' },
   s: { t: 'since hay for?', a: ['since', '+ MỐC bắt đầu', '', '2022 · May · Monday', 'since 2022'], b: ['for', '+ KHOẢNG thời gian', '', 'two weeks · ten years', 'for four years'], tip: '<b>S</b>ince = <b>S</b>tart · f<b>O</b>r = kh<b>O</b>ảng' },
@@ -50,17 +50,17 @@ const SCENES = {
     { cmp: 'w' }],
   '3a': [
     { n: 'QKĐ: V2', full: 'Quá khứ đơn', vid: 'road0', now: .86, s: 'Linh went to a concert last night.', h: 'Linh <b>went</b> to a concert <u>last night</u>.', e: [at(1.5, PT(.42, 'r', 'last night')), at(4.6, { k: 'done', a: .28, b: .56, c: 'r', l2: '', to: .86 })], use: '✅ ĐÃ KẾT THÚC, biết RÕ khi nào', adv: 'last night · yesterday · in 2022 · two days ago' },
-    { n: 'HTHT: have / has + V3', full: 'Hiện tại hoàn thành ①', vid: 'road1', now: .86, s: 'Linh has been to three concerts.', h: 'Linh <b>has been</b> to three concerts.', e: [at(1.6, { k: 'pt', a: .14, c: 'g', n: "?" }), at(3, { k: 'pt', a: .32, c: 'g', n: "?" }), at(4.4, { k: 'pt', a: .5, c: 'g', n: "?" }), at(5.2, { k: 'arc', a: .32, b: .84, c: 'g' })], use: '❓ ĐÃ TỪNG, <b>không nói khi nào</b>', adv: 'ever · never · twice · three times' },
-    { n: 'HTHT: have / has + V3', full: 'Hiện tại hoàn thành ②', vid: 'road2', now: .86, s: 'Linh has posted two videos this week.', h: 'Linh <b>has posted</b> two videos <u>this week</u>.', e: [at(.6, { k: 'open', a: .36, b: .86, c: 'g', l: 'this week' }), at(1.8, { k: 'pt', a: .5, c: 'g', n: '1' }), at(3, { k: 'pt', a: .66, c: 'g', n: '2' })], use: '🔓 Tuần này <b>CHƯA HẾT</b>, còn đăng thêm được', adv: 'so far · this week · today · up to now' },
+    { n: 'HTHT: have / has + V3', full: 'Hiện tại hoàn thành ①', vid: 'road1b', now: .86, s: 'Linh has been to three concerts.', h: 'Linh <b>has been</b> to three concerts.', e: [at(.6, { k: 'open', a: .05, b: .86, c: 'g', l: 'từ trước đến nay' }), at(1.6, { k: 'pt', a: .2, c: 'g', n: '1' }), at(3, { k: 'pt', a: .42, c: 'g', n: '2' }), at(4.4, { k: 'pt', a: .64, c: 'g', n: '3' })], use: '🔢 TỪ TRƯỚC ĐẾN NAY, <b>đếm số lần đã làm</b>', adv: 'ever · never · twice · three times' },
+    { n: 'HTHT: have / has + V3', full: 'Hiện tại hoàn thành ②', vid: 'road2', now: .86, s: 'Linh has posted two videos this week.', h: 'Linh <b>has posted</b> two videos <u>this week</u>.', e: [at(.6, { k: 'open', a: .36, b: .86, c: 'g', l: 'this week' }), at(1.8, { k: 'pt', a: .5, c: 'g', n: '1' }), at(3, { k: 'pt', a: .66, c: 'g', n: '2' })], use: '➡️ TÍNH TỪ <b>QUÁ KHỨ ĐẾN GIỜ</b>', adv: 'so far · this week · today · up to now' },
     { cmp: 3 }],
   '3b': [
     { n: 'HTHT: have / has + V3', full: 'Hiện tại hoàn thành ③', vid: 'road3', now: .86, s: 'Linh has had this account since 2022.', h: 'Linh <b>has had</b> this account <u>since 2022</u>.', e: [at(.8, PT(.2, 'g', '2022')), at(2.4, { k: 'bar', a: .2, b: .86, c: 'g', d: 3.4 })], use: '➡️ Bắt đầu trong quá khứ, <b>KÉO DÀI tới bây giờ</b>', adv: 'since 2022 · for four years' },
     { cmp: 's' }],
   '4a': [
-    { n: 'QKHT: had + V3', full: 'Quá khứ hoàn thành', vid: 'exam', now: .9, s: 'When Nam arrived, the exam had started.', h: 'When Nam <i>arrived</i>, the exam <b>had started</b>.', e: [at(1, PT(.26, 'g', 'start', '1')), at(6, PT(.58, 'r', 'arrive', '2'))], use: '❶ Việc xảy ra <b>TRƯỚC</b> một việc quá khứ khác' },
+    { n: 'QKHT: had + V3', full: 'Quá khứ hoàn thành', vid: 'exam2', now: .9, s: 'When Nam arrived, the exam had started.', h: 'When Nam <i>arrived</i>, the exam <b>had started</b>.', e: [at(1, PT(.26, 'g', 'start', '1')), at(6, PT(.58, 'r', 'arrive', '2'))], use: '❶ Việc xảy ra <b>TRƯỚC</b> một việc quá khứ khác' },
     { cmp: 4 }],
   '4b': [
-    { n: 'after + QKHT: had + V3', full: 'after = sau khi', vid: 'vy', now: .9, s: 'After Vy had finished her homework, she went out.', h: '<b>After</b> Vy <b>had finished</b> her homework, she <i>went</i> out.', e: [at(2.8, PT(.26, 'g', 'finish', '1')), at(5.2, PT(.58, 'r', 'go out', '2'))], use: '❶ <b>had + V3</b> xong rồi mới tới ❷ <i>V2</i>' },
+    { n: 'after + QKHT: had + V3', full: 'after = sau khi', vid: 'vy2', now: .9, s: 'After Vy had finished her homework, she went out.', h: '<b>After</b> Vy <b>had finished</b> her homework, she <i>went</i> out.', e: [at(2.8, PT(.26, 'g', 'finish', '1')), at(5.2, PT(.58, 'r', 'go out', '2'))], use: '❶ <b>had + V3</b> xong rồi mới tới ❷ <i>V2</i>' },
     { cmp: 'f' },
     { n: 'QKHT: had, không phải has', full: 'had hay has?', i: 'b-12', now: .9, s: 'Hoa was happy because she had passed the exam.', h: 'Hoa <i>was</i> happy because she <b>had passed</b> the exam.', e: [PT(.26, 'g', 'pass', '1'), at(1.4, PT(.58, 'r', 'be happy', '2'))], use: 'Câu kia là <i>quá khứ (V2)</i> → <b>had + V3</b>', bad: 'has passed' }] };
 /* xem lại bài giảng của từng kỹ năng: [cảnh, màn] */
