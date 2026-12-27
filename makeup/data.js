@@ -1,72 +1,73 @@
-/* Bài học bù PET01 – 4 cặp thì (27/12/2026). Dữ liệu: cảnh giảng, câu luyện, 3 đề kiểm tra.
-   Lời giảng: chữ thường = giọng Việt, [[...]] = giọng Anh. Câu luyện: mỗi điểm 3 câu (câu chính + 2 câu tương tự khi sai).
+/* Bài học bù PET01 – các thì quan trọng (27/12/2026, bản 3). Dữ liệu: màn giảng, bảng so sánh, câu luyện, nghĩa Việt, 3 đề kiểm tra.
+   Câu luyện: mỗi điểm 3 câu (câu chính + 2 câu tương tự khi sai).
    k: mc chọn · ty gõ · or xếp từ · cl chạm adv of time · so phân loại · pk chọn thẻ · fx tìm lỗi rồi sửa. o[0] luôn là đáp án đúng (máy tự xáo);
    ~ đầu lựa chọn = đúng thì, sai chia theo chủ ngữ. c = adv of time / dấu hiệu. g = nghĩa từ. v = 3 dạng động từ. */
 const TITLE = 'PET Make-up · 4 tense pairs';
 /* kỹ năng: [tên, công thức, mẹo] – hiện khi sai */
 const SKILL = {
-  P1: ['Present simple', 'Thói quen → V(s/es)', 'He · She · It → thêm s'],
-  P2: ['Present continuous', 'Đang xảy ra → am / is / are + V-ing', 'now · Look! · Listen! → V-ing'],
-  P3: ['No -ing verbs', 'need · know · want · like → không -ing', 'Cần, biết, muốn, thích: miễn -ing'],
-  Q1: ['Past simple', 'Ngắn, đã xong → V2', 'yesterday · last … · … ago → V2'],
-  Q2: ['Past continuous', 'Dài → was / were + V-ing', 'when + việc NGẮN'],
-  Q3: ['while', 'while + việc DÀI (was / were + V-ing)', 'while dài hơn when → đi với việc DÀI'],
-  R1: ['Past simple', 'Nói rõ WHEN → V2', 'yesterday · last … · … ago · in 2022 → V2'],
-  R2: ['Present perfect', 'Không rõ WHEN / chưa xong → have / has + V3', 'so far · ever · never · since · for'],
-  R3: ['since / for', 'since + mốc · for + khoảng → have / has + V3', 'Since = Start · fOr = khOảng'],
-  F1: ['Past perfect', 'Việc trước → had + V3', 'By the time …, → had + V3'],
-  F2: ['after / before', 'Việc sau → V2', 'After = A = việc ❶ · Before = B = việc ❷'],
-  F3: ['had or has', 'Câu kia V2 → had + V3', 'Quá khứ đi với had, hiện tại đi với has'] };
-/* bảng chốt của từng phần: [khi nào, công thức, ví dụ], tip = mẹo. Dùng khi xem lại, trước bài kiểm tra và khi phải chép vào vở */
-const BOARD = {
-  1: { t: 'Present simple – Present continuous', r: [['Thói quen', 'V (s / es)', 'every day · usually · never'], ['Đang xảy ra', 'am / is / are + V-ing', 'now · at the moment · Look!']], tip: ['He · She · It → thêm s', 'need · know · want · like → ✗ -ing'] },
-  2: { t: 'Past simple – Past continuous', r: [['Ngắn, đã xong', 'V2', 'yesterday · last week · two days ago'], ['Dài', 'was / were + V-ing', 'while …']], tip: ['while (dài) + việc DÀI', 'when (ngắn) + việc NGẮN'] },
-  3: { t: 'Past simple – Present perfect', r: [['Rõ WHEN', 'V2', 'yesterday · in 2022 · … ago'], ['Không rõ WHEN, chưa xong', 'have / has + V3', 'so far · ever · never · since · for']], tip: ['Since = Start (mốc): since 2022', 'fOr = khOảng: for two years'] },
-  4: { t: 'Past perfect – Past simple', r: [['Việc trước ❶', 'had + V3', 'after …'], ['Việc sau ❷', 'V2', 'before …']], tip: ['After = A = ❶ → had + V3', 'Before = B = ❷ → V2'] } };
-/* mở bài: 4 câu, chỉ 1 câu đúng */
-const HOOK = { i: 'a-6', o: ['I am needing a new phone.', 'While Nam walked, he was hitting a lamp.', 'I have seen Linh yesterday.', 'When I arrived, the bus had left.'], a: 3 };
-/* ---- cảnh giảng: b = từng nhịp {s lời đọc, h chữ hiện (<b> động từ, <u> adv of time), i ảnh, f công thức, tip mẹo, e nét trên đường thời gian, x hiệu ứng, now vị trí NOW, clr xóa nét cũ} ---- */
-const DT = (a, b, n, l) => ({ k: 'dots', a, b, n, l }), PT = (a, c, l, n) => ({ k: 'pt', a, c, l, n }), SP = (a, b, l) => ({ k: 'span', a, b, c: 'g', l });
+  P1: ['Present simple', 'Lặp lại → HTĐ: V(s/es)', 'He · She · It → thêm s'],
+  P2: ['Present continuous', 'Tạm thời, đang xảy ra → HTTD: am / is / are + V‑ing', 'now · Look! · Listen! → V‑ing'],
+  P3: ['No -ing verbs', 'need · know · want · like → HTĐ, không ‑ing', 'Cần, biết, muốn, thích: miễn ‑ing'],
+  Q1: ['Past simple', 'Việc ngắn, đã kết thúc → QKĐ: V2', 'yesterday · last … · … ago → V2'],
+  Q2: ['Past continuous', 'Việc DÀI → QKTD: was / were + V‑ing', 'Việc dài bị việc ngắn cắt ngang'],
+  Q3: ['while', 'while + việc DÀI (was / were + V‑ing)', 'while dài hơn when → đi với việc DÀI'],
+  R1: ['Past simple', 'Nói rõ KHI NÀO → QKĐ: V2', 'yesterday · last … · … ago · in 2022 → V2'],
+  R2: ['Present perfect', 'Không rõ khi nào / chưa hết → HTHT: have / has + V3', 'so far · ever · never · since · for'],
+  R3: ['since / for', 'since + mốc · for + khoảng → HTHT: have / has + V3', 'Since = Start · fOr = khOảng'],
+  F1: ['Past perfect', 'Việc TRƯỚC → QKHT: had + V3', 'By the time …, → had + V3'],
+  F2: ['after / before', 'Việc SAU → QKĐ: V2', 'After = A = việc ❶ · Before = B = việc ❷'],
+  F3: ['had or has', 'Câu kia V2 → QKHT: had + V3', 'Quá khứ đi với had, hiện tại đi với has'] };
+/* bảng so sánh 2 thì: [tên, công thức, cách dùng, dấu hiệu, ví dụ]. Hiện SAU khi đã xem ví dụ của cả hai thì; dùng lại ở cuối phần và trước bài kiểm tra */
+const CMP = {
+  1: { t: 'HTĐ hay HTTD?', a: ['HTĐ', 'V(s/es)', '🔁 Lặp lại', 'every day · always · usually · never', 'Linh <b>wears</b> a uniform every day.'], b: ['HTTD', 'am / is / are + V‑ing', '⏳ Tạm thời, đang xảy ra', 'now · at the moment · Look! · Listen!', 'Linh <b>is trying on</b> a coat right now.'], tip: 'Việc này <b>lặp lại</b> hay <b>chỉ lúc này</b>?' },
+  2: { t: 'QKĐ hay QKTD?', a: ['QKĐ', 'V2', '✅ Đã kết thúc · việc NGẮN', 'yesterday · last … · … ago · in 2019', 'He <b>hit</b> a lamp.'], b: ['QKTD', 'was / were + V‑ing', '〰️ Việc DÀI, đang dở', 'while …', 'Nam <b>was looking</b> at his phone.'], tip: 'Việc <b>DÀI</b> bị việc <b>NGẮN</b> cắt ngang' },
+  3: { t: 'QKĐ hay HTHT?', a: ['QKĐ', 'V2', '✅ Đã kết thúc, RÕ khi nào', 'yesterday · last night · in 2022 · … ago', 'Linh <b>went</b> to a concert last night.'], b: ['HTHT', 'have / has + V3', '➡️ Còn nối tới BÂY GIỜ', 'so far · ever · never · since · for', 'Linh <b>has been</b> to three concerts.'], tip: 'Hỏi <b>WHEN?</b> Trả lời được → V2. Không → have / has + V3' },
+  4: { t: 'QKHT hay QKĐ?', a: ['QKHT', 'had + V3', '❶ Việc xảy ra TRƯỚC', 'after …', 'The exam <b>had started</b>.'], b: ['QKĐ', 'V2', '❷ Việc xảy ra SAU', 'when · before · by the time …', 'Nam <b>arrived</b>.'], tip: 'Hỏi: <b>Việc nào trước?</b> → had + V3' },
+  w: { t: 'while hay when?', a: ['while', '+ việc DÀI', 'was / were + V‑ing', '', '<b>While</b> they <b>were having</b> a picnic, it started to rain.'], b: ['when', '+ việc NGẮN', 'V2', '', 'They were having a picnic <b>when</b> it <b>started</b> to rain.'], tip: '<b>while</b> dài hơn <b>when</b> → đi với việc DÀI' },
+  s: { t: 'since hay for?', a: ['since', '+ MỐC bắt đầu', '', '2022 · May · Monday', 'since 2022'], b: ['for', '+ KHOẢNG thời gian', '', 'two weeks · ten years', 'for four years'], tip: '<b>S</b>ince = <b>S</b>tart · f<b>O</b>r = kh<b>O</b>ảng' },
+  f: { t: 'after hay before?', a: ['after', '+ việc ❶', 'had + V3', '', '<b>After</b> Vy <b>had finished</b> her homework, she went out.'], b: ['before', '+ việc ❷', 'V2', '', 'Vy had finished her homework <b>before</b> she <b>went</b> out.'], tip: 'A trước B: <b>After ❶ · Before ❷</b>' } };
+/* bảng adv of time: chỉ nhắc chép vào vở khi em phân loại adv of time sai nhiều */
+const ADVT = {
+  1: { t: 'Adv of time: HTĐ – HTTD', r: [['HTĐ', 'V(s/es)', 'every day · always · usually · often · never · hardly ever · on Mondays · twice a day'], ['HTTD', 'am / is / are + V‑ing', 'now · right now · at the moment · Look! · Listen!']] },
+  3: { t: 'Adv of time: QKĐ – HTHT', r: [['QKĐ', 'V2', 'yesterday · last night · last year · two days ago · in 2022'], ['HTHT', 'have / has + V3', 'so far · up to now · all my life'], ['HTHT', 'since + mốc', '2022 · June · Monday'], ['HTHT', 'for + khoảng', 'two weeks · ten years · a long time']] } };
+const INTRO = { t: 'Ôn tập các thì quan trọng', l: [['Hiện tại đơn', 'HTĐ'], ['Hiện tại tiếp diễn', 'HTTD'], ['Quá khứ đơn', 'QKĐ'], ['Quá khứ tiếp diễn', 'QKTD'], ['Hiện tại hoàn thành', 'HTHT'], ['Quá khứ hoàn thành', 'QKHT']] };
+/* ---- màn giảng: mỗi màn 1 thì, em tự bấm mới qua. n tên thì (công thức), full tên đầy đủ, use cách dùng dễ nhớ, adv, tip, h câu mẫu (<b> động từ, <u> adv of time), s câu máy đọc (chỉ tiếng Anh),
+   i tranh hoặc vid video, e nét trên đường thời gian (t = giây xuất hiện), now vị trí NOW, end = đóng dấu "đã kết thúc". { cmp } = màn so sánh ---- */
+const at = (t, o) => Object.assign(o, { t }), DT = (a, b, n, l) => ({ k: 'dots', a, b, n, l }), PT = (a, c, l, n) => ({ k: 'pt', a, c, l, n }), SP = (a, b, l) => ({ k: 'span', a, b, c: 'g', l });
 const SCENES = {
-  '1a': { b: [
-    { i: 'a-1', now: .5, s: '[[Linh wears a uniform every day.]]', h: 'Linh <b>wears</b> a uniform <u>every day</u>.', e: [DT(.04, .96, 9, 'every day')] },
-    { s: 'Thói quen. [[He, she, it]]: thêm [[S]].', f: ['Thói quen', 'V (s / es)'], tip: 'He · She · It → thêm <b>s</b>' },
-    { i: 'a-2', clr: 1, s: '[[Linh is trying on a coat right now.]]', h: 'Linh <b>is trying on</b> a coat <u>right now</u>.', e: [SP(.36, .64, 'right now')] },
-    { s: 'Đang xảy ra. [[Now! Look! Listen!]]', f: ['Đang xảy ra', 'am / is / are + V-ing'], tip: 'now · Look! · Listen! → <b>V-ing</b>' }] },
-  '1b': { b: [
-    { i: 'b-3', now: .5, s: '[[I need my gloves now.]]', h: 'I <b>need</b> my gloves <u>now</u>.', e: [SP(.36, .64, 'now')] },
-    { s: 'Cần, biết, muốn, thích: miễn [[I N G]]!', f: ['need · know · want · like', '✗ -ing'], tip: 'Cần, biết, muốn, thích: <b>miễn -ing</b>' }] },
-  '2a': { b: [
-    { i: 'a-5', now: .86, s: '[[Nam was looking at his phone]]', h: 'Nam <b>was looking</b> at his phone …', e: [SP(.1, .62, 'look at his phone')] },
-    { i: 'a-6', x: 'hit', s: '[[when he hit a lamp!]]', h: '… when he <b>hit</b> a lamp!', e: [Object.assign(PT(.44, 'r', 'hit a lamp'), { up: 1 })] },
-    { s: 'Dài: [[was, were]]. Ngắn: vê hai.', f: ['Dài', 'was / were + V-ing', 'Ngắn', 'V2'], tip: 'DÀI bị NGẮN cắt ngang' }] },
-  '2b': { b: [
-    { i: 'b-8', now: .86, s: '[[While they were having a picnic, it started to rain.]]', h: '<b>While</b> they <b>were having</b> a picnic, it <b>started</b> to rain.', e: [SP(.1, .62, 'have a picnic'), Object.assign(PT(.44, 'r', 'start to rain'), { up: 1 })] },
-    { s: '[[While]] dài hơn [[when]]. [[While]], việc dài. [[When]], việc ngắn.', f: ['while', 'việc DÀI', 'when', 'việc NGẮN'], tip: '<b>while</b> 5 chữ → DÀI · <b>when</b> 4 chữ → NGẮN' },
-    { i: 'c-11', clr: 1, s: '[[Linh won a competition in 2019.]]', h: 'Linh <b>won</b> a competition <u>in 2019</u>.', e: [PT(.3, 'r', 'in 2019')] },
-    { s: '[[Yesterday, last, ago]]: vê hai.', f: ['yesterday · last … · … ago', 'V2'] }] },
-  '3a': { b: [
-    { i: 'e-7', now: .84, s: '[[Hoa went to a musical last night.]]', h: 'Hoa <b>went</b> to a musical <u>last night</u>.', e: [{ k: 'box', a: .3, b: .56, c: 'r', l: 'last night' }, { k: 'pt', a: .43, c: 'r' }] },
-    { s: '[[When? Last night!]] Rõ [[when]]: vê hai.', f: ['Rõ WHEN', 'V2'] },
-    { i: 'e-9', clr: 1, s: '[[Duy has been to a circus three times.]]', h: 'Duy <b>has been</b> to a circus three times.', e: [{ k: 'pt', a: .12, c: 'g' }, { k: 'pt', a: .32, c: 'g' }, { k: 'pt', a: .52, c: 'g' }, { k: 'arc', a: .3, b: .84, c: 'g', l2: 'when?' }] },
-    { s: '[[When?]] Không rõ! [[Have, has]], cộng vê ba.', f: ['Không rõ WHEN', 'have / has + V3'], tip: 'Hỏi <b>WHEN?</b> Có → V2 · Không → have / has + V3' },
-    { i: 'e-2', clr: 1, s: '[[Nam has posted two videos so far this week.]]', h: 'Nam <b>has posted</b> two videos <u>so far this week</u>.', e: [{ k: 'open', a: .42, b: .84, c: 'g', l: 'so far' }, { k: 'pt', a: .53, c: 'g' }, { k: 'pt', a: .68, c: 'g' }] },
-    { s: 'Chưa xong: [[have, has]], cộng vê ba.', f: ['Chưa xong: so far', 'have / has + V3'] }] },
-  '3b': { b: [
-    { i: 'e-8', now: .84, s: '[[They have been famous since 2022.]]', h: 'They <b>have been</b> famous <u>since 2022</u>.', e: [PT(.24, 'g', '2022'), { k: 'bar', a: .24, b: .84, c: 'g' }] },
-    { s: '[[Since, start]]: mốc. [[For]] có chữ o: khoảng.', f: ['since', 'mốc: 2022 · May', 'for', 'khoảng: two years'], tip: '<b>S</b>ince = <b>S</b>tart · f<b>O</b>r = kh<b>O</b>ảng' }] },
-  '4a': { b: [
-    { i: 'a-8', now: .88, s: '[[When Nam arrived,]]', h: 'When Nam <b>arrived</b>, …', e: [PT(.56, 'r', 'arrive', '2')] },
-    { i: 'a-9', s: '[[the exam had started!]]', h: '… the exam <b>had started</b>!', e: [PT(.26, 'g', 'start', '1')] },
-    { s: 'Trước: [[had]], cộng vê ba. Sau: vê hai.', f: ['❶ Trước', 'had + V3', '❷ Sau', 'V2'], tip: 'Trước <b>had</b>, sau <b>V2</b>' }] },
-  '4b': { b: [
-    { i: 'c-8', now: .88, s: '[[After Vy had finished her homework, she went out.]]', h: '<b>After</b> Vy <b>had finished</b> her homework, she <b>went</b> out.', e: [PT(.26, 'g', 'finish', '1'), PT(.56, 'r', 'go out', '2')] },
-    { s: '[[After]], A, việc một. [[Before]], B, việc hai.', f: ['After = A', '❶ had + V3', 'Before = B', '❷ V2'], tip: 'A trước B: <b>After ❶ · Before ❷</b>' },
-    { i: 'b-12', clr: 1, s: '[[Hoa was happy because she had passed the exam.]]', h: 'Hoa <b>was</b> happy because she <b>had passed</b> the exam.', e: [PT(.26, 'g', 'pass', '1'), PT(.56, 'r', 'be happy', '2')] },
-    { s: 'Câu kia vê hai: [[had]], không phải [[has]].', f: ['Câu kia V2', 'had, ✗ has'] }] } };
+  '1a': [
+    { n: 'HTĐ: V(s/es)', full: 'Hiện tại đơn', i: 'a-1', now: .5, s: 'Linh wears a uniform every day.', h: 'Linh <b>wears</b> a uniform <u>every day</u>.', e: [DT(.04, .96, 9, 'every day')], use: '🔁 LẶP LẠI', adv: 'every day · always · usually · often · never', tip: 'He · She · It → thêm <b>s</b>' },
+    { n: 'HTTD: am / is / are + V‑ing', full: 'Hiện tại tiếp diễn', i: 'a-2', now: .5, s: 'Linh is trying on a coat right now.', h: 'Linh <b>is trying on</b> a coat <u>right now</u>.', e: [SP(.36, .64, 'right now')], use: '⏳ TẠM THỜI, đang xảy ra (ngắn)', adv: 'now · right now · at the moment · Look! · Listen!' },
+    { cmp: 1 }],
+  '1b': [
+    { n: 'HTĐ: need · know · want · like', full: '4 động từ đặc biệt', i: 'b-3', now: .5, s: 'I need my gloves now.', h: 'I <b>need</b> my gloves <u>now</u>.', e: [SP(.36, .64, 'now')], use: 'Có <b>now</b> vẫn dùng HTĐ, <b>không ‑ing</b>', bad: 'am needing', tip: 'Cần, biết, muốn, thích: <b>miễn ‑ing</b>' }],
+  '2a': [
+    { n: 'QKĐ: V2', full: 'Quá khứ đơn', i: 'c-11', pos: '50% 0', now: .86, end: 1, s: 'Linh won a competition in 2019.', h: 'Linh <b>won</b> a competition <u>in 2019</u>.', e: [PT(.26, 'r', 'in 2019'), at(1.6, { k: 'done', a: .13, b: .39, c: 'r', l2: 'đã kết thúc', to: .86 })], use: '✅ ĐÃ XẢY RA và ĐÃ KẾT THÚC trong quá khứ', adv: 'yesterday · last week · two days ago · in 2019' },
+    { n: 'QKTD: was / were + V‑ing', full: 'Quá khứ tiếp diễn', vid: 'nam', now: .86, s: 'Nam was looking at his phone when he hit a lamp.', h: 'Nam <b>was looking</b> at his phone when he <i>hit</i> a lamp.', e: [at(.4, Object.assign(SP(.1, .62, 'look at his phone'), { d: 4.4 })), at(5, Object.assign(PT(.5, 'r', 'hit a lamp'), { up: 1 }))], use: '〰️ VIỆC DÀI, đang dở thì bị <i>VIỆC NGẮN</i> cắt ngang' },
+    { cmp: 2 }],
+  '2b': [
+    { n: 'while + QKTD: was / were + V‑ing', full: 'while = trong lúc', vid: 'picnic', now: .86, s: 'While they were having a picnic, it started to rain.', h: '<b>While</b> they <b>were having</b> a picnic, it <i>started</i> to rain.', e: [at(.4, Object.assign(SP(.1, .62, 'have a picnic'), { d: 4 })), at(4.4, Object.assign(PT(.46, 'r', 'start to rain'), { up: 1 }))], use: '<b>while</b> + VIỆC DÀI · <i>V2</i> = việc ngắn' },
+    { cmp: 'w' }],
+  '3a': [
+    { n: 'QKĐ: V2', full: 'Quá khứ đơn', vid: 'road0', now: .86, s: 'Linh went to a concert last night.', h: 'Linh <b>went</b> to a concert <u>last night</u>.', e: [at(1.5, PT(.42, 'r', 'last night')), at(4.6, { k: 'done', a: .28, b: .56, c: 'r', l2: '', to: .86 })], use: '✅ ĐÃ KẾT THÚC, biết RÕ khi nào', adv: 'last night · yesterday · in 2022 · two days ago' },
+    { n: 'HTHT: have / has + V3', full: 'Hiện tại hoàn thành ①', vid: 'road1', now: .86, s: 'Linh has been to three concerts.', h: 'Linh <b>has been</b> to three concerts.', e: [at(1.6, { k: 'pt', a: .14, c: 'g', n: "?" }), at(3, { k: 'pt', a: .32, c: 'g', n: "?" }), at(4.4, { k: 'pt', a: .5, c: 'g', n: "?" }), at(5.2, { k: 'arc', a: .32, b: .84, c: 'g' })], use: '❓ ĐÃ TỪNG, <b>không nói khi nào</b>', adv: 'ever · never · twice · three times' },
+    { n: 'HTHT: have / has + V3', full: 'Hiện tại hoàn thành ②', vid: 'road2', now: .86, s: 'Linh has posted two videos this week.', h: 'Linh <b>has posted</b> two videos <u>this week</u>.', e: [at(.6, { k: 'open', a: .36, b: .86, c: 'g', l: 'this week' }), at(1.8, { k: 'pt', a: .5, c: 'g', n: '1' }), at(3, { k: 'pt', a: .66, c: 'g', n: '2' })], use: '🔓 Tuần này <b>CHƯA HẾT</b>, còn đăng thêm được', adv: 'so far · this week · today · up to now' },
+    { cmp: 3 }],
+  '3b': [
+    { n: 'HTHT: have / has + V3', full: 'Hiện tại hoàn thành ③', vid: 'road3', now: .86, s: 'Linh has had this account since 2022.', h: 'Linh <b>has had</b> this account <u>since 2022</u>.', e: [at(.8, PT(.2, 'g', '2022')), at(2.4, { k: 'bar', a: .2, b: .86, c: 'g', d: 3.4 })], use: '➡️ Bắt đầu trong quá khứ, <b>KÉO DÀI tới bây giờ</b>', adv: 'since 2022 · for four years' },
+    { cmp: 's' }],
+  '4a': [
+    { n: 'QKHT: had + V3', full: 'Quá khứ hoàn thành', vid: 'exam', now: .9, s: 'When Nam arrived, the exam had started.', h: 'When Nam <i>arrived</i>, the exam <b>had started</b>.', e: [at(1, PT(.26, 'g', 'start', '1')), at(6, PT(.58, 'r', 'arrive', '2'))], use: '❶ Việc xảy ra <b>TRƯỚC</b> một việc quá khứ khác' },
+    { cmp: 4 }],
+  '4b': [
+    { n: 'after + QKHT: had + V3', full: 'after = sau khi', vid: 'vy', now: .9, s: 'After Vy had finished her homework, she went out.', h: '<b>After</b> Vy <b>had finished</b> her homework, she <i>went</i> out.', e: [at(2.8, PT(.26, 'g', 'finish', '1')), at(5.2, PT(.58, 'r', 'go out', '2'))], use: '❶ <b>had + V3</b> xong rồi mới tới ❷ <i>V2</i>' },
+    { cmp: 'f' },
+    { n: 'QKHT: had, không phải has', full: 'had hay has?', i: 'b-12', now: .9, s: 'Hoa was happy because she had passed the exam.', h: 'Hoa <i>was</i> happy because she <b>had passed</b> the exam.', e: [PT(.26, 'g', 'pass', '1'), at(1.4, PT(.58, 'r', 'be happy', '2'))], use: 'Câu kia là <i>quá khứ (V2)</i> → <b>had + V3</b>', bad: 'has passed' }] };
+/* xem lại bài giảng của từng kỹ năng: [cảnh, màn] */
+const LESSON = { P1: ['1a', 0], P2: ['1a', 1], P3: ['1b', 0], Q1: ['2a', 0], Q2: ['2a', 1], Q3: ['2b', 0], R1: ['3a', 0], R2: ['3a', 1], R3: ['3b', 0], F1: ['4a', 0], F2: ['4b', 0], F3: ['4b', 2] };
 const m = (s, o, c, x) => Object.assign({ k: 'mc', s, o, c }, x), y = (s, a, c, x) => Object.assign({ k: 'ty', s, a: [].concat(a), c }, x);
 const cl = (w, a, x) => Object.assign({ k: 'cl', w, a }, x), so = (b, c, x) => Object.assign({ k: 'so', b, c }, x), or = (t, x) => Object.assign({ k: 'or', t }, x), pk = (q, s, o, x) => Object.assign({ k: 'pk', q, s, o }, x), fx = (w, a, o, x) => Object.assign({ k: 'fx', w, a, o }, x);
-const BP = ['V (s / es)', 'am / is / are + V\u2011ing'], BR = ['V2', 'have / has + V3'], BS = ['since', 'for'];
+const BP = ['HTĐ: V(s/es)', 'HTTD: am / is / are + V\u2011ing'], BR = ['QKĐ: V2', 'HTHT: have / has + V3'], BS = ['since', 'for'];
 /* ---- 4 phần ---- */
 const CASES = [
   { n: 1, name: 'Present simple or continuous?', vi: 'Thói quen hay đang xảy ra?', img: 'a-2', st: ['1a',
@@ -170,6 +171,144 @@ const TESTS = [[
   ['F1', y('By the time I woke up, Mum ___ to work. (go)', ['had gone', 'had already gone'], 'By the time I woke up', { v: 'go – went – gone' })],
   ['F1', pk('Which happened FIRST?', 'When the police arrived, the man had run away.', ['The man ran away.', 'The police arrived.'], { g: 'run away = bỏ chạy' })]
 ]];
-/* câu hoàn chỉnh (đọc bằng giọng Anh sau khi trả lời) */
+/* nghĩa tiếng Việt dưới mỗi câu hỏi (không ghi "đã / đang" ở chỗ trống để khỏi lộ đáp án) */
+const VI = {
+  "Linh plays the guitar every evening.": "Linh chơi ghi-ta mỗi tối.",
+  "My dad gets up at five every morning.": "Bố mình dậy lúc 5 giờ mỗi sáng.",
+  "We have English on Mondays.": "Tụi mình học tiếng Anh vào thứ Hai.",
+  "Duy ___ a suit to work every day.": "Duy mặc com-lê đi làm mỗi ngày.",
+  "Anna is a designer. She ___ clothes every day.": "Anna là nhà thiết kế. Mỗi ngày cô ấy thiết kế quần áo.",
+  "My school always ___ at seven.": "Trường mình luôn vào học lúc 7 giờ.",
+  "Put on your gloves! It ___.": "Đeo găng tay vào! Tuyết rơi kìa.",
+  "Be quiet! The baby ___.": "Im lặng nào! Em bé ngủ.",
+  "Duy isn't at work today. He ___ TV at the moment.": "Hôm nay Duy không đi làm. Lúc này anh ấy xem TV.",
+  "I am needing a new phone now.": "Bây giờ mình cần một cái điện thoại mới.",
+  "She is knowing the answer now.": "Bây giờ cô ấy biết đáp án.",
+  "We are wanting some water now.": "Bây giờ tụi mình muốn uống nước.",
+  "Listen! They ___ your song. (play)": "Nghe kìa! Họ chơi bài hát của bạn.",
+  "Look! Nam ___ in the rain. (dance)": "Nhìn kìa! Nam nhảy dưới mưa.",
+  "I ___ a film at the moment. (watch)": "Lúc này mình xem phim.",
+  "Linh ___ to school by bike every day. (go)": "Linh đi học bằng xe đạp mỗi ngày.",
+  "My brother ___ football on Sundays. (play)": "Anh mình đá bóng vào Chủ nhật.",
+  "Mai often ___ videos online. (watch)": "Mai thường xem video trên mạng.",
+  "Mai was cooking when the lights went out.": "Mai nấu ăn · đèn tắt",
+  "I was watching a film when the phone rang.": "Mình xem phim · điện thoại reo",
+  "They were walking home when they saw a dog.": "Họ đi bộ về nhà · họ thấy một con chó",
+  "Mai ___ dinner when the lights suddenly went out.": "Mai nấu bữa tối thì đèn bỗng tắt.",
+  "We ___ a picnic when it suddenly started to rain.": "Tụi mình đi dã ngoại thì trời bỗng đổ mưa.",
+  "I ___ home when I suddenly saw a snake.": "Mình đi bộ về nhà thì bỗng thấy một con rắn.",
+  "She was singing when she ___ off the stage.": "Cô ấy hát thì té khỏi sân khấu.",
+  "We were watching TV when the phone ___.": "Tụi mình xem TV thì điện thoại reo.",
+  "He was running when he ___ his leg.": "Anh ấy chạy thì bị gãy chân.",
+  "While we were camping, a monkey took our food.": "Trong lúc tụi mình cắm trại, một con khỉ lấy đồ ăn của tụi mình.",
+  "While I was cooking, the phone rang.": "Trong lúc mình nấu ăn, điện thoại reo.",
+  "While they were playing, it started to rain.": "Trong lúc họ chơi, trời đổ mưa.",
+  "Duy ___ a new laptop last week.": "Tuần trước Duy mua laptop mới.",
+  "I ___ to Da Lat two years ago.": "Hai năm trước mình đi Đà Lạt.",
+  "They ___ the match 3–1 yesterday.": "Hôm qua họ thắng trận đấu 3–1.",
+  "I ___ a film when the phone suddenly rang. (watch)": "Mình xem phim thì điện thoại bỗng reo.",
+  "They ___ football when it suddenly started to rain. (play)": "Họ đá bóng thì trời bỗng đổ mưa.",
+  "Mai ___ when the dog suddenly jumped on her bed. (sleep)": "Mai ngủ thì con chó bỗng nhảy lên giường.",
+  "While she was running, she was falling over.": "Trong lúc chạy, cô ấy té ngã.",
+  "While we were eating, the lights were going out.": "Trong lúc tụi mình ăn, đèn tắt.",
+  "While he was cooking, he was cutting his finger.": "Trong lúc nấu ăn, anh ấy cắt trúng tay.",
+  "The show ___ ten minutes ago.": "Buổi diễn bắt đầu 10 phút trước.",
+  "We ___ the tickets last Saturday.": "Thứ Bảy tuần trước tụi mình mua vé.",
+  "I ___ my best friend in 2023.": "Mình gặp bạn thân vào năm 2023.",
+  "Nam ___ three videos so far this week.": "Tuần này tính tới giờ Nam đăng 3 video.",
+  "I ___ a fashion show. I want to see one someday!": "Mình chưa xem show thời trang bao giờ. Mình muốn xem một lần!",
+  "Have you ever ___ sushi?": "Bạn ăn sushi bao giờ chưa?",
+  "Danny started this channel in 2023. He ___ it for three years.": "Danny mở kênh này năm 2023. Anh ấy có kênh này được 3 năm rồi.",
+  "Vy ___ here since 2020.": "Vy sống ở đây từ năm 2020.",
+  "I ___ her since primary school.": "Mình quen bạn ấy từ hồi tiểu học.",
+  "Hoa ___ her profile last month. (update)": "Tháng trước Hoa cập nhật trang cá nhân.",
+  "We ___ that film last week. (see)": "Tuần trước tụi mình xem phim đó.",
+  "I ___ my phone yesterday. (lose)": "Hôm qua mình làm mất điện thoại.",
+  "I ___ this film twice so far. (see)": "Tính tới giờ mình xem phim này 2 lần.",
+  "She ___ three books so far this month. (read)": "Tháng này tính tới giờ cô ấy đọc 3 quyển sách.",
+  "We ___ here since 2021. (live)": "Tụi mình sống ở đây từ năm 2021.",
+  "The train had left before Vy got to the station.": "Tàu rời ga · Vy tới ga",
+  "When Duy arrived, everyone had gone home.": "Duy tới · mọi người về nhà",
+  "Mai was full because she had eaten a pizza.": "Mai no bụng · Mai ăn pizza",
+  "He had no essay because the dog ___ it.": "Bạn ấy không có bài luận vì con chó ăn mất.",
+  "The classroom was empty. Everyone ___ home.": "Lớp học trống trơn. Mọi người về nhà hết rồi.",
+  "Nam was sad because he ___ his phone.": "Nam buồn vì làm mất điện thoại.",
+  "After we had eaten, we ___ for a walk.": "Sau khi ăn xong, tụi mình đi dạo.",
+  "After she had locked the door, she ___ to bed.": "Sau khi khóa cửa, cô ấy đi ngủ.",
+  "He had saved a lot of money before he ___ a bike.": "Anh ấy để dành nhiều tiền trước khi mua xe đạp.",
+  "When we arrived, the lesson had begun.": "Khi tụi mình tới, tiết học bắt đầu rồi.",
+  "When I called, she had left.": "Khi mình gọi, cô ấy đi rồi.",
+  "When they got there, the film had started.": "Khi họ tới, phim bắt đầu rồi.",
+  "Hoa was happy because she ___ the exam.": "Hoa vui vì thi đậu.",
+  "Look! Someone ___ the window. We must tell the teacher.": "Nhìn kìa! Ai đó làm vỡ cửa sổ. Phải báo cô thôi.",
+  "Linh was tired because she ___ all day.": "Linh mệt vì làm việc cả ngày.",
+  "By the time Nam arrived, the exam ___. (start)": "Lúc Nam tới thì bài thi bắt đầu rồi.",
+  "By the time we got home, Dad ___ dinner. (cook)": "Lúc tụi mình về nhà thì bố nấu xong bữa tối.",
+  "By the time we got there, the shop ___. (close)": "Lúc tụi mình tới thì cửa hàng đóng cửa rồi.",
+  "When we arrived, the bus has left.": "Khi tụi mình tới, xe buýt đi mất rồi.",
+  "She was tired because she has slept badly.": "Cô ấy mệt vì ngủ không ngon.",
+  "The garden was white because it has snowed all night.": "Khu vườn trắng xóa vì tuyết rơi cả đêm.",
+  "My mum hardly ever ___ coffee.": "Mẹ mình hiếm khi uống cà phê.",
+  "Sorry, I can't talk now. I ___ lunch.": "Xin lỗi, giờ mình không nói chuyện được. Mình ăn trưa.",
+  "Duy ___ a pen now. Can you help him?": "Bây giờ Duy cần một cây bút. Bạn giúp được không?",
+  "Look! It ___. (rain)": "Nhìn kìa! Trời mưa.",
+  "Duy ___ his teeth twice a day. (brush)": "Duy đánh răng 2 lần một ngày.",
+  "We ___ dinner when someone suddenly knocked on the door.": "Tụi mình ăn tối thì bỗng có người gõ cửa.",
+  "I was riding home when I ___ an accident.": "Mình đạp xe về nhà thì thấy một vụ tai nạn.",
+  "While Mai ___, her brother took her phone.": "Trong lúc Mai ngủ, em trai lấy điện thoại của bạn ấy.",
+  "They ___ to Hue last summer. (go)": "Mùa hè trước họ đi Huế.",
+  "Nam ___ his essay when his pen suddenly stopped working. (write)": "Nam viết bài luận thì cây bút bỗng hết mực.",
+  "The match ___ five minutes ago.": "Trận đấu kết thúc 5 phút trước.",
+  "I ___ four emails so far today.": "Hôm nay tính tới giờ mình gửi 4 email.",
+  "She ___ a famous person in her life.": "Cả đời cô ấy chưa gặp người nổi tiếng nào.",
+  "We have lived here ___ ten years.": "Tụi mình sống ở đây được 10 năm.",
+  "Linh ___ this phone since 2022. (have)": "Linh có điện thoại này từ năm 2022.",
+  "When we got to the station, we were sad. The bus ___.": "Khi tới bến, tụi mình rất buồn. Xe buýt đi mất rồi.",
+  "The street was wet because it ___.": "Đường ướt vì trời mưa.",
+  "After I had finished my homework, I ___ to bed.": "Sau khi làm xong bài tập, mình đi ngủ.",
+  "By the time the teacher came, we ___ the room. (clean)": "Lúc cô giáo tới thì tụi mình dọn phòng xong.",
+  "When Duy came, Mai had cooked dinner.": "Duy tới · Mai nấu bữa tối",
+  "Our English lesson always ___ at seven.": "Tiết tiếng Anh của tụi mình luôn bắt đầu lúc 7 giờ.",
+  "Where's Linh? – She ___ on the phone right now.": "Linh đâu? – Ngay lúc này bạn ấy nói chuyện điện thoại.",
+  "I ___ the answer now. It's B!": "Giờ mình biết đáp án rồi. Là B!",
+  "Listen! Someone ___ the piano. (play)": "Nghe kìa! Ai đó chơi piano.",
+  "My sister ___ English on Mondays. (study)": "Chị mình học tiếng Anh vào thứ Hai.",
+  "The students ___ a test when the bell suddenly rang.": "Học sinh làm bài kiểm tra thì chuông bỗng reo.",
+  "He was climbing a tree when he ___ a snake.": "Anh ấy trèo cây thì thấy một con rắn.",
+  "While we ___ for the bus, we met our teacher.": "Trong lúc chờ xe buýt, tụi mình gặp cô giáo.",
+  "I ___ a new bag yesterday. (buy)": "Hôm qua mình mua cặp mới.",
+  "Mai ___ home when it suddenly started to rain. (walk)": "Mai đi bộ về nhà thì trời bỗng đổ mưa.",
+  "My aunt ___ a baby in 2024.": "Dì mình sinh em bé năm 2024.",
+  "Duy ___ two goals so far in this match.": "Trận này tính tới giờ Duy ghi 2 bàn.",
+  "Have you ever ___ a horse?": "Bạn cưỡi ngựa bao giờ chưa?",
+  "They have been friends ___ 2019.": "Họ là bạn từ năm 2019.",
+  "I ___ this book three times so far. (read)": "Tính tới giờ mình đọc quyển này 3 lần.",
+  "I was hungry because I ___ my lunch at home.": "Mình đói vì để quên bữa trưa ở nhà.",
+  "The kitchen was dirty. Nobody ___ it.": "Nhà bếp dơ. Không ai lau dọn.",
+  "After they had eaten, they ___ football.": "Sau khi ăn xong, họ chơi bóng đá.",
+  "By the time we got to the cinema, the film ___. (start)": "Lúc tụi mình tới rạp thì phim bắt đầu rồi.",
+  "Before Vy went to school, she had fed the dog.": "Vy đi học · Vy cho chó ăn",
+  "My grandfather ___ up at five every morning.": "Ông mình dậy lúc 5 giờ mỗi sáng.",
+  "Don't turn off the TV. I ___ it!": "Đừng tắt TV. Mình xem mà!",
+  "Mai ___ to go home now.": "Bây giờ Mai muốn về nhà.",
+  "Be quiet! The students ___ a test. (do)": "Im lặng nào! Học sinh làm bài kiểm tra.",
+  "He often ___ his homework late at night. (do)": "Bạn ấy thường làm bài tập lúc khuya.",
+  "My parents ___ TV when I came home last night.": "Tối qua khi mình về nhà, ba mẹ xem TV.",
+  "She was cooking when she ___ her hand.": "Cô ấy nấu ăn thì bị bỏng tay.",
+  "While Duy ___ a video, the cat jumped on his head.": "Trong lúc Duy quay video, con mèo nhảy lên đầu bạn ấy.",
+  "We ___ a great film two days ago. (see)": "Hai ngày trước tụi mình xem một phim rất hay.",
+  "I ___ to music when Mum suddenly came in. (listen)": "Mình nghe nhạc thì mẹ bỗng đi vào.",
+  "She ___ her leg last month.": "Tháng trước cô ấy bị gãy chân.",
+  "We ___ ten units so far this year.": "Năm nay tính tới giờ tụi mình học xong 10 bài.",
+  "Nam ___ a whale, but he wants to see one someday.": "Nam chưa thấy cá voi bao giờ, nhưng muốn thấy một lần.",
+  "I have known Vy ___ a long time.": "Mình quen Vy lâu rồi.",
+  "My dad ___ this car since 2018. (have)": "Bố mình có chiếc xe này từ năm 2018.",
+  "I opened the fridge and saw that someone ___ my cake.": "Mình mở tủ lạnh thì thấy ai đó ăn mất bánh của mình.",
+  "Linh was tired because she ___ badly.": "Linh mệt vì ngủ không ngon.",
+  "After he had read the message, he ___ his mum.": "Sau khi đọc tin nhắn, bạn ấy gọi cho mẹ.",
+  "By the time I woke up, Mum ___ to work. (go)": "Lúc mình thức dậy thì mẹ đi làm rồi.",
+  "When the police arrived, the man had run away.": "Cảnh sát tới · người đàn ông bỏ chạy" };
+const viOf = q => VI[q.s || (q.w || q.t || []).join(' ')] || '';
+/* câu hoàn chỉnh */
 const fullOf = q => q.k === 'mc' ? q.s.replace('___', q.o[0]) : q.k === 'ty' ? q.s.replace('___', q.a[0]).replace(/ \([a-z ]+\)$/, '') : q.k === 'or' ? q.t.join(' ') : q.k === 'cl' ? q.w.join(' ') : q.k === 'fx' ? q.w.map((w, i) => i === q.a ? q.o[0] + (/[.,]$/.exec(w) || [''])[0] : w).join(' ') : q.k === 'pk' ? q.s : '';
-if (typeof module !== 'undefined') module.exports = { SCENES, CASES, TESTS, SKILL, BOARD, HOOK, fullOf };
+if (typeof module !== 'undefined') module.exports = { SCENES, LESSON, CASES, TESTS, SKILL, CMP, ADVT, INTRO, VI, viOf, fullOf };
