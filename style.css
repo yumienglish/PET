@@ -658,3 +658,40 @@ details.ach .bdg b,details.ach .bdg small{font-size:14px}
   #guide{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#guide[hidden]{display:none}
   #guide>details{flex:1 1 auto;margin:0}#guide>details[open]{flex:1 1 100%}
 }
+
+/* ===== CHẾ ĐỘ CHƠI TỪNG CÂU (LESSON.quest, chuyển từ B2 First – thử ở tuần 5) ===== */
+body.quest #bar{display:none!important}
+body.quest #work section.card.ex:not(.q-cur){display:none}
+body.quest #guide:not(.q-show){display:none}
+body.quest .q-hide{display:none!important}
+body.quest #work{padding-bottom:120px}
+body.quest section.card.ex.q-cur{min-height:42vh;scroll-margin-top:96px}
+body.quest .it{border-bottom:none}
+body.quest .it{scroll-margin-top:110px;scroll-margin-bottom:120px}
+#qtop{position:sticky;top:8px;z-index:30;background:linear-gradient(180deg,#1b2246,#141a33);color:var(--nx-text,#e9edff);border-radius:14px;padding:10px 14px;margin:0 0 14px;box-shadow:0 0 0 1px rgba(43,52,102,.9),0 8px 22px rgba(0,0,0,.35)}
+.qt-row{display:flex;align-items:center;gap:10px}
+.qt-ex{font-family:Rajdhani,"Chakra Petch",Nunito,sans-serif;font-weight:700;font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:#22e3ff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt-fire{font-weight:800;color:#8a93b8;background:#232b55;border-radius:999px;padding:2px 11px}
+.qt-fire.hot{color:#ffb020;background:#3a2a10;box-shadow:0 0 12px rgba(255,140,40,.45)}
+.qt-btn{font:inherit;font-weight:800;font-size:15px;border:2px solid #4f7cff;background:#0f1530;color:#cfe0ff;border-radius:999px;padding:2px 11px;cursor:pointer}
+.qt-track{height:12px;background:#232b55;border-radius:999px;margin-top:8px;overflow:hidden}
+.qt-fill{height:100%;background:linear-gradient(90deg,#22e3ff,#b6ff3b);border-radius:999px;transition:width .5s;box-shadow:0 0 10px rgba(182,255,59,.5)}
+.qbar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(11,15,30,.97);color:#e9edff;border-top:2px solid #2b3466;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.qbar.right{background:#0e3322;border-top-color:#b6ff3b}.qbar.wrong{background:#3a0f22;border-top-color:#ff2e88}
+.qb-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.qb-msg{flex:1;display:flex;align-items:center;gap:10px;font-size:18px;min-width:0}
+.qbar.right .qb-msg{color:#c8ff7a}.qbar.wrong .qb-msg{color:#ffb3cf}
+.qb-hint{color:#aab3d6;font-size:16px}
+.qb-sub{font-size:14px;font-weight:700;opacity:.9}
+.qb-btn{flex:none;min-width:140px;font-size:18px;padding:13px 20px}
+.qb-btn:disabled{background:#2b3466;color:#6d77a3;box-shadow:0 4px 0 #1b2246;cursor:default}
+.qbar.right .qb-btn{background:linear-gradient(90deg,#b6ff3b,#22e39a);color:#06101f;box-shadow:0 4px 0 #3c7a12}
+.qbar.wrong .qb-btn{background:linear-gradient(90deg,#ff2e88,#ff7a2e);color:#fff;box-shadow:0 4px 0 #8f1648}
+.qav{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;font-size:30px;line-height:44px;text-align:center;overflow:hidden;display:inline-block}
+.qav.big{width:96px;height:96px;font-size:64px;line-height:96px}
+.q-ok{outline:3px solid #58cc02;outline-offset:4px;border-radius:12px}.q-bad{outline:3px solid #ff4b4b;outline-offset:4px;border-radius:12px}
+#qend{text-align:center;padding:26px 18px}#qend h2{margin:10px 0 4px;font-size:28px}
+.qe-stars{font-size:42px;letter-spacing:6px}.qe-stars .dim{filter:grayscale(1);opacity:.3}
+.qe-st{display:flex;justify-content:center;gap:14px;margin:12px 0}
+.qe-st div{background:var(--card2);border-radius:14px;padding:10px 16px;min-width:110px}.qe-st b{display:block;font-size:22px}.qe-st span{font-size:13px;color:var(--muted)}
+@media (max-width:520px){.qb-btn{min-width:112px;font-size:17px;padding:12px 14px}.qb-msg{font-size:16px}.qav{width:36px;height:36px;font-size:26px;line-height:36px}}

@@ -804,6 +804,7 @@ const LESSONS = {
   /* ===================== TUẦN 5 – Unit 27 (bị động hiện tại đơn + quá khứ đơn) ===================== */
   5: {
     code: 'Unit 27', title: 'Present and past simple passive',
+    quest: true, // thử kiểu từng câu 1 màn (cô chọn 29/12)
     newWords: ['attach', 'deliver', 'customer', 'exist', 'invent', 'century'],
     // Ô Grammar: tóm tắt thật ngắn, ví dụ KHÔNG trùng với câu / cụm trong bài tập
     grammar: `
