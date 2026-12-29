@@ -225,36 +225,29 @@ const two = n => String(n).padStart(2, '0');
 function lobbyHtml(){
   const d = gameData(), me = lsGet(ME_KEY) || {}, rk = d.rank;
   const first = (typeof YA !== 'undefined' && YA && YA.me()) ? YA.me().name : String(me.name || '').trim().split(/\s+/).pop(); // đăng nhập → nguyên nickname
-  const tw = thisWeek(d);
-  // thẻ chào gọn 1 dòng + 1 nút TO "This week" (bài tập lên đầu); nút Ranking / Wardrobe do yaHome() gắn thêm bên dưới
-  return `<section class="card player">
+  // thẻ chào 1 dòng; bài tập nằm ngay bản đồ bên dưới (tuần này có nhãn THIS WEEK) – cô 29/12; Ranking / Wardrobe do yaHome() gắn thêm
+  return `<section class="card player hc">
       <div class="pl-line">
         <div class="pl-av">${avHtml(me.av, 'av')}</div>
-        <div class="pl-id"><h2>Hi ${first ? esc(first) : 'there'}! 👋</h2>
-          <div class="pl-sub"><b style="color:${rk.c}">${rk.label}</b> · ${d.xp} XP${d.streak ? ` · 🔥 ${d.streak}` : ''}</div></div>
+        <div class="pl-id"><h2>Hi ${first ? esc(first) : 'there'}!</h2>
+          <div class="pl-sub"><b style="color:${rk.c}">${rk.label}</b> · ${d.xp} XP${d.streak ? ` · ${d.streak}-week streak` : ''}</div></div>
         <div class="pl-rank">${emblem(rk)}</div>
       </div>
-      ${tw ? `<a class="btn tw${tw.done ? ' done' : ''}" id="twBtn" href="${tw.href}">${tw.label}<small>${esc(tw.sub)}</small></a>` : ''}
     </section>
     ${mapHtml(d)}
     ${rushCard(d)}
     ${badgesHtml(d)}`;
 }
-// Mission của TUẦN ĐANG MỞ (tuần mới nhất đã mở theo ngày), không phải tuần cũ nhất chưa xong.
-// Trong tuần: Grammar trước rồi Vocab. Xong hết → "This week done – Review".
-function thisWeek(d){
-  const ws = d.states.filter(x => x.w === OPEN_WEEK); if (!ws.length) return null;
-  const href = x => `?w=${x.w}${x.vocab ? '&m=vocab' : ''}`;
-  const name = x => `Mission ${two(x.w)} · ${x.vocab ? 'Vocab' : x.L.code} · ${x.L.title}`;
-  const x = ws.find(y => y.s.phase !== 'done');
-  if (!x) return { href: href(ws[0]), label: '✅ This week done – Review', sub: name(ws[0]), done: true };
-  const label = x.s.phase === 'retry' || x.s.phase === 'review' ? '✏️ This week: fix your mistakes' : x.s.startedAt ? '▶ This week: continue' : '▶ This week';
-  return { href: href(x), label, sub: name(x) };
+// Bỏ nút "This week" to (cô 29/12) → mở trang mà tuần này nằm dưới màn hình thì cuộn tới đó 1 lần
+let WK_SEEN = false;
+function showThisWeek(){
+  if (WK_SEEN) return; WK_SEEN = true;
+  const st = document.querySelector('#map .st.now:not(.done)') || document.querySelector('#map .st.now'); if (!st || scrollY > 0) return;
+  if (st.getBoundingClientRect().bottom > innerHeight - 12) scrollTo(0, st.getBoundingClientRect().top + scrollY - innerHeight / 3);
 }
 function afterHome(){
-  drawMap(); setTimeout(drawMap, 300); // vẽ lại khi chữ / hình đã hiện
+  drawMap(); setTimeout(() => { drawMap(); showThisWeek(); }, 300); // vẽ lại khi chữ / hình đã hiện
   const b = $('#rushBtn'); if (b) b.onclick = () => { sfx('tick'); startRush(); };
-  const o = $('#mapOld'); if (o) o.onclick = () => { const m = $('#map'), on = m.classList.toggle('showold'); o.textContent = on ? 'Hide ▴' : o.dataset.t; drawMap(); };
   if (typeof afterHomeBattle === 'function') afterHomeBattle();
   setTimeout(checkRewards, 500);
 }
@@ -266,11 +259,10 @@ const MAP_XS = [50, 72, 50, 28];
 function mapHtml(d){
   const me = lsGet(ME_KEY) || {};
   const list = d.states.slice().sort((x, y) => x.w - y.w || (x.vocab ? 1 : 0) - (y.vocab ? 1 : 0));
-  // chặng sáng + avatar = mission chưa xong của TUẦN ĐANG MỞ (tuần cũ chưa làm chỉ có nhãn "Missed", vẫn bấm vào làm được)
+  // chặng sáng = mission chưa xong của TUẦN ĐANG MỞ; mọi chặng của tuần này có nhãn THIS WEEK
   const curWeek = list.filter(x => x.w === OPEN_WEEK);
-  const cur = curWeek.find(x => x.s.phase !== 'done') || null, here = cur || curWeek[curWeek.length - 1] || list[list.length - 1];
-  const rows = list.map(x => ({ x, old: x.w < OPEN_WEEK && x.s.phase === 'done' })); // chặng cũ đã xong: gập lại
-  const nOld = rows.filter(r => r.old).length;
+  const cur = curWeek.find(x => x.s.phase !== 'done') || null;
+  const rows = list.map(x => ({ x })); // chặng đã xong: xám nhỏ (home-clean.css), không gập nữa
   if (LESSONS[OPEN_WEEK + 1]) rows.push({ lock: OPEN_WEEK + 1 });
   if (typeof BOSSES !== 'undefined'){
     const bst = batState().boss || {}; let nextShown = false;
@@ -282,30 +274,29 @@ function mapHtml(d){
   }
   rows.push({ exam: true });
   const node = (img, alt, go = '') => `<span class="node"><img src="img/ui/${img}.webp" alt="${alt}" onerror="this.replaceWith(document.createTextNode(this.alt))">${go}</span>`;
-  const oldT = `✓ ${nOld} earlier stage${nOld === 1 ? '' : 's'} ▾`;
-  return `<h2 class="sech">🗺️ Season map${nOld ? `<button class="linkbtn mold" type="button" id="mapOld" data-t="${oldT}">${oldT}</button>` : ''}</h2><section class="map" id="map"><svg class="mpath" id="mpath" aria-hidden="true"></svg>
+  return `<h2 class="sech hc-t">My homework</h2><section class="map" id="map"><svg class="mpath" id="mpath" aria-hidden="true"></svg>
     ${rows.map((r, i) => {
       const X = MAP_XS[i % MAP_XS.length];
-      if (r.exam) return `<div class="mrow"><div class="st lock exam" style="left:${X}%">${node('node-4', '🎓')}<span class="slab"><b>FINAL BOSS</b><span>B1 Preliminary exam 🎓</span></span></div></div>`;
+      if (r.exam) return `<div class="mrow"><div class="st lock exam" style="left:${X}%">${node('node-4', '🎓')}<span class="slab"><b>Final stop</b><span>B1 Preliminary exam</span></span></div></div>`;
       if (r.boss){
         const B = r.boss, n = BOSSES.indexOf(B) + 1, win = r.rec && r.rec.win, bad = bossPool(B).wrong.length, s = bad === 1 ? '' : 's';
         const sub = !r.open ? `Opens after week ${B.after}${bad ? ` · ${bad} mistake${s} collected 👀` : ''}`
-          : win ? '✔ Defeated' : r.rec ? 'Try again! ⚔️' : bad ? `${bad} mistake${s} want revenge ⚔️` : 'Ready to fight ⚔️';
+          : win ? '✔ Defeated' : r.rec ? 'Try again!' : bad ? `${bad} mistake${s} want revenge` : 'Ready to fight';
         const sst = r.rec ? `<span class="sst">Best ${r.rec.best}/${r.rec.total || BOSS_N}</span>` : r.open ? `<span class="sst new">First win +${BOSS_XP} XP</span>` : '';
-        const inner = `${node(B.img, '👹', r.open && !win ? '<em class="go">⚔️ FIGHT</em>' : '')}<span class="slab"><b>BOSS ${n} · ${esc(B.name)}</b><span>${sub}</span>${sst}</span>`;
+        const inner = `${node(B.img, '👹', r.open && !win ? '<em class="go">Fight</em>' : '')}<span class="slab"><b>BOSS ${n} · ${esc(B.name)}</b><span>${sub}</span>${sst}</span>`;
         return r.open ? `<div class="mrow"><a class="st boss${win ? ' done' : ' cur'}" style="left:${X}%" href="#" data-boss="${B.id}">${inner}</a></div>`
           : `<div class="mrow"><div class="st boss lock" style="left:${X}%">${inner}</div></div>`;
       }
-      if (r.lock) return `<div class="mrow"><div class="st lock" style="left:${X}%">${node('node-3', '🔒')}<span class="slab"><b>STAGE ${two(r.lock)}</b><span>Unlocks next week</span></span></div></div>`;
+      if (r.lock) return `<div class="mrow"><div class="st lock" style="left:${X}%">${node('node-3', '🔒')}<span class="slab"><b>Week ${r.lock}</b><span>Unlocks next week</span></span></div></div>`;
       const { w, L, s, vocab } = r.x, res = s.r2 || s.r1, isCur = cur === r.x;
-      const tag = s.phase === 'done' ? `<span class="sst">${starRow(starsOf(s))}${res ? ' ' + res.score + '/' + res.total : ''} · +${missionXP(s).total} XP</span>`
-        : s.phase === 'retry' || s.phase === 'review' ? '<span class="sst warn">✏️ Fix your mistakes</span>'
-        : s.startedAt ? '<span class="sst">⏳ In progress</span>' : w < OPEN_WEEK ? '<span class="sst miss">Missed</span>' : '<span class="sst new">🆕 New</span>';
-      const go = !isCur ? '' : s.phase === 'retry' || s.phase === 'review' ? 'FIX ✏️' : s.startedAt ? 'CONTINUE ▶' : 'PLAY ▶';
-      return `<div class="mrow${r.old ? ' old' : ''}"><a class="st${vocab ? ' vocab' : ''}${s.phase === 'done' ? ' done' : ''}${isCur ? ' cur' : ''}" style="left:${X}%" href="?w=${w}${vocab ? '&m=vocab' : ''}">
-        ${here === r.x ? `<span class="me">${avHtml(me.av, 'av')}</span>` : ''}
-        ${node(vocab ? 'node-2' : 'node-1', vocab ? '📒' : '⚡', go ? `<em class="go">${go}</em>` : '')}
-        <span class="slab"><b>STAGE ${two(w)} · ${vocab ? 'VOCAB' : 'GRAMMAR'}</b><span>${esc(L.title)}</span><small class="scode">${esc(L.code)}${w === OPEN_WEEK ? ' · <i>THIS WEEK</i>' : ''}</small>${tag}</span></a></div>`;
+      const tag = s.phase === 'done' ? `<span class="sst">${res ? res.score + '/' + res.total : 'Done'}</span>`
+        : s.phase === 'retry' || s.phase === 'review' ? '<span class="sst warn">Fix your mistakes</span>'
+        : s.startedAt ? '<span class="sst warn">In progress</span>' : '';
+      const now = w === OPEN_WEEK;
+      return `<div class="mrow"><a class="st${vocab ? ' vocab' : ''}${s.phase === 'done' ? ' done' : ''}${isCur ? ' cur' : ''}${now ? ' now' : ''}" style="left:${X}%" href="?w=${w}${vocab ? '&m=vocab' : ''}">
+        ${now ? `<span class="wkb${X > 50 ? ' l' : ''}">This week</span>` : ''}
+        ${node(vocab ? 'node-2' : 'node-1', vocab ? '📒' : '⚡')}
+        <span class="slab"><b>Week ${w} · ${vocab ? 'Vocabulary' : 'Grammar'}</b><span>${esc(L.title)}</span><small class="scode">${esc(L.code)}</small>${tag}</span></a></div>`;
     }).join('')}</section>`;
 }
 // vẽ đường nối các chặng (sau khi Lobby đã hiện); đoạn đã đi qua sáng màu
