@@ -1132,7 +1132,7 @@ const VOCAB_LESSONS = {
     code: 'Unit 12', title: 'Feelings', book: 'English Vocabulary in Use Pre-intermediate',
     // 2 bộ flashcards theo 2 buổi kiểm tra trên lớp (set: 1 | 2 trên mỗi thẻ)
     sets: ['Set 1 · Test 1', 'Set 2 · Test 2'],
-    rounds: ['old', 'pic', 'form', 'ctx'], img: 'u12',
+    rounds: ['old', 'pic', 'form', 'ctx'], img: 'u12', learn: 'cards', // cô 30/12: học từng từ một, truyện để cuối bài
     // Cô 30/12: không quá 20 từ mới → bỏ 7 từ: depressed, anxiety, anger, jealousy, curiosity, confusion, have an effect on; bỏ vòng tự lật thẻ, thay bằng 8 từ tuần 1, 3 trong câu MỚI (khác 8 từ của tuần 5)
     old: [
       { wk: 3, k: 'confident', c: 'Nam isn’t shy. He feels [[confident]] when he speaks in front of the class.' },

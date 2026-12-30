@@ -100,13 +100,14 @@ function vtAll(){
   VT = 'all'; VG = null;
   const sent = c => { const p = cParts(c); return `${esc(p.pre)}<b class="vt-a">${esc(p.alts[0])}</b>${esc(p.post)}${p.alts.length > 1 ? ` <small>(= ${p.alts.slice(1).map(esc).join(' / ')})</small>` : ''}`; };
   const has = id => VROUNDS.some(r => r.id === id), rn = id => 'R' + (VROUNDS.findIndex(r => r.id === id) + 1);
-  vwrap(`<section class="card vx-learn"><h2 class="vx-h">📖 ${esc(VL.story.title)}</h2><div class="vx-story">${VL.story.paras.map(p => `<p>${vt(p)}</p>`).join('')}</div></section>
+  const story = `<section class="card vx-learn"><h2 class="vx-h">📖 ${esc(VL.story.title)}</h2><div class="vx-story">${VL.story.paras.map(p => `<p>${vt(p)}</p>`).join('')}</div></section>`, end = VL.learn === 'cards';
+  vwrap(`${end ? '' : story}
     ${VL.old && has('old') ? `<section class="card vt-list"><h2 class="sech">🔁 ${rn('old')} · Earlier words <span class="cnt">${VL.old.length}</span></h2>${voldCards().map((c, i) => `<div class="vt-row"><b class="vt-n">${i + 1}</b><div><b class="vt-w">${esc(c.w)}</b> ${esc(c.vi)}<div>${sent(c)}</div></div></div>`).join('')}</section>` : ''}
     <section class="card vt-list"><h2 class="sech">📒 Words and answers <span class="cnt">${VL.cards.length}</span></h2>
     ${VL.cards.map((c, i) => `<div class="vt-row"><b class="vt-n">${i + 1}</b>${has('pic') && vimg(c) ? `<img src="${vimg(c)}" alt="" loading="lazy">` : ''}<div><b class="vt-w">${esc(c.w)}</b> <button class="vx-say" type="button" data-vsay="${i}" aria-label="Listen">🔊</button> <small>${esc(c.ipa)}</small>
       <div>${esc(c.vi)} · ${esc(c.en)}</div><div class="vt-ex">“${esc(c.ex)}”</div>
       ${has('form') ? `<div><i class="vt-r">${rn('form')}</i>${fHint(c)} → <b class="vt-a">${esc(fTarget(c))}</b>${(c.fa || []).length ? ` <small>(= ${c.fa.map(esc).join(' / ')})</small>` : ''}</div>` : ''}
-      ${has('ctx') ? `<div><i class="vt-r">${rn('ctx')}</i>${sent(c)}</div>` : ''}</div></div>`).join('')}</section>`);
+      ${has('ctx') ? `<div><i class="vt-r">${rn('ctx')}</i>${sent(c)}</div>` : ''}</div></div>`).join('')}</section>${end ? story : ''}`);
   $$('[data-vsay]').forEach(b => { b.onclick = () => { const c = VL.cards[+b.dataset.vsay]; say(c.say || c.w); }; });
 }
 const vwrap = html => { $('#app').innerHTML = vsteps() + html; window.scrollTo({ top: 0 }); };
@@ -114,6 +115,7 @@ const vwrap = html => { $('#app').innerHTML = vsteps() + html; window.scrollTo({
 /* ---------- Bước 1: đọc truyện, bấm từ, chép vở ---------- */
 let vlearnBound = false, vupd = null;
 function vlearn(){
+  if (VL.learn === 'cards') return vlcard();
   const n = VL.cards.filter(c => VS.seen[c.k]).length, all = IS_TESTER || n === VL.cards.length;
   const needName = !VS.name && !(typeof YA !== 'undefined' && YA && YA.me());
   vwrap(`<section class="card vx-learn">
@@ -160,6 +162,54 @@ function vlearn(){
     }
     VS.phase = VROUNDS[0].id; vsave(); sfx('pop'); vintro();
   };
+}
+
+/* ---------- Bước 1 kiểu mới (VL.learn = 'cards', cô 30/12): mỗi màn 1 từ (hình · đọc · nghĩa · 1 câu), hết mỗi bộ có màn chép vở; truyện chỉ còn ở cuối bài ---------- */
+const vlSteps = () => vchipGroups().flatMap(([lb, cs], g) => cs.map((c, i) => ({ g, c, i, n: cs.length })).concat({ g, copy: cs, lb }));
+// tô đậm từ đang học trong câu ví dụ (affect → affects)
+const vlEx = c => esc(c.ex).replace(new RegExp('\\b' + c.w.replace(/[^A-Za-z ]/g, '.') + '\\w*', 'i'), m => `<b>${m}</b>`);
+function vlcard(){
+  const st = vlSteps(), G = vchipGroups().length; VS.lp = Math.max(0, Math.min(VS.lp || 0, st.length - 1));
+  const p = VS.lp, s = st[p], last = p === st.length - 1, set = G > 1 ? `SET ${s.g + 1} OF ${G}` : 'NEW WORDS';
+  const go = d => { VS.lp = p + d; vsave(); sfx('tick'); vlcard(); };
+  const html = body => { $('#app').innerHTML = (IS_TESTER ? vtSteps() : '') + body; window.scrollTo({ top: 0 }); };
+  if (s.c){
+    const c = s.c, nx = st[p + 1] && st[p + 1].c;
+    html(`<section class="card vl-card">
+      <div class="vx-top"><b>📖 ${set}</b><span>${s.i + 1}/${s.n}</span></div><div class="vx-bar"><i style="width:${Math.round((s.i + 1) / s.n * 100)}%"></i></div>
+      ${vimg(c) ? `<img class="vl-img" src="${vimg(c)}" alt="">` : ''}
+      <div class="vx-q"><button class="vx-say" type="button" aria-label="Listen">🔊</button> ${esc(c.w)}</div>
+      <div class="vx-ipa">${esc(c.ipa)}</div><div class="vx-mean">${esc(c.vi)}</div><div class="vx-ex">${vlEx(c)}</div>
+      <div class="vx-row vl-nav"><button class="btn ghost" id="vlBack" type="button" aria-label="Previous word"${p ? '' : ' disabled'}>◀</button><button class="btn" id="vlNext" type="button">NEXT ▶</button></div></section>`);
+    if (nx && vimg(nx)) new Image().src = vimg(nx);
+    say(c.say || c.w); $('.vl-card .vx-say').onclick = () => say(c.say || c.w);
+    // khoá nút 0,7 giây: không bấm lướt qua từ
+    const b = $('#vlNext'); if (!IS_TESTER){ b.disabled = true; setTimeout(() => { b.disabled = false; }, 700); }
+    b.onclick = () => { VS.seen[c.k] = 1; go(1); };
+  } else {
+    const ck = VS.copied || (VS.copied = {}), needName = last && !VS.name && !(typeof YA !== 'undefined' && YA && YA.me());
+    html(`<section class="card vl-copy"><div class="vx-top"><b>✍️ ${set}</b><span>${s.copy.length} words</span></div>
+      <h2 class="vx-h">Copy these words into your notebook</h2>
+      <div class="vl-list">${s.copy.map((c, i) => `<button type="button" data-i="${i}"><b>${esc(c.w)}</b><span>${esc(c.vi)}</span></button>`).join('')}</div>
+      ${needName ? `<div class="field"><label for="vxName">Full name</label><input id="vxName" autocomplete="name" placeholder="e.g. Nguyễn Minh Anh"></div>
+        <div class="field"><label for="vxCls">Class</label><input id="vxCls" placeholder="e.g. PET01"></div>` : ''}
+      <label class="vx-check"><input type="checkbox" id="vxNoted"${ck[s.g] ? ' checked' : ''}> I have copied all ${s.copy.length} words.</label><div class="err" id="vxErr"></div>
+      <div class="vx-row vl-nav"><button class="btn ghost" id="vlBack" type="button" aria-label="Back to the words">◀</button><button class="btn" id="vxGo" type="button">${last ? 'START ROUND 1 ▶' : `NEXT: SET ${s.g + 2} ▶`}</button></div></section>`);
+    $$('.vl-list button').forEach(b => { b.onclick = () => { const c = s.copy[+b.dataset.i]; say(c.say || c.w); }; });
+    const go2 = $('#vxGo'), upd = () => { go2.disabled = !IS_TESTER && !ck[s.g]; }; upd();
+    $('#vxNoted').onchange = ev => { ck[s.g] = ev.target.checked; vsave(); upd(); };
+    go2.onclick = () => {
+      if (!last) return go(1);
+      if (IS_TESTER) return vtGo(VROUNDS[0].id);
+      if (needName){
+        const nm = $('#vxName').value.trim(), cl = $('#vxCls').value.trim();
+        if (nm.length < 2 || !cl){ $('#vxErr').textContent = 'Type your full name and class.'; return; }
+        VS.name = nm.slice(0, 80); VS.cls = cl.slice(0, 30); lsSet(ME_KEY, Object.assign(lsGet(ME_KEY) || {}, { name: VS.name, cls: VS.cls }));
+      }
+      VS.noted = true; VS.phase = VROUNDS[0].id; vsave(); sfx('pop'); vintro();
+    };
+  }
+  $('#vlBack').onclick = () => go(-1);
 }
 
 /* ---------- Giới thiệu vòng ---------- */
