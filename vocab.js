@@ -55,6 +55,8 @@ function vocabBoot(){
   VS = Object.assign(vblank(), vocabState(WEEK_NO));
   // bài đổi bộ vòng khi em đang làm dở → về vòng đầu của bộ mới (giữ từ đã xem + đã chép vở)
   if (!['learn', 'done'].concat(VROUNDS.map(r => r.id)).includes(VS.phase)){ VS.phase = VS.noted ? VROUNDS[0].id : 'learn'; VS.res = {}; }
+  // bài đổi số từ khi em đang làm dở → vòng đã xong của bản cũ làm lại (số thứ tự từ không còn khớp)
+  if (VS.phase !== 'done') VROUNDS.forEach(r => { if (VS.res[r.id] && VS.res[r.id].total !== vcards(r).length) delete VS.res[r.id]; });
   const pi = VROUNDS.findIndex(r => r.id === VS.phase), miss = pi > 0 && VROUNDS.slice(0, pi).find(r => !VS.res[r.id]);
   if (miss) VS.phase = miss.id;
   const me = lsGet(ME_KEY) || {};
@@ -399,7 +401,7 @@ function vpayload(){
   const q = { rec: c => `${c.w} → chọn nghĩa`, mean: c => `${c.w} → tự nhớ nghĩa`, pic: c => `${c.w} → chọn hình`, form: c => `${c.vi} → ${c.f.replace(/[{}]/g, '')}`, ctx: c => cPlain(c), old: c => cPlain(c) };
   const right = { rec: c => c.vi, mean: c => c.vi, pic: c => "hình “" + c.w + "”", form: c => fTarget(c), ctx: c => cParts(c).alts[0], old: c => `${cParts(c).alts[0]} – ${c.vi}` };
   const items = [];
-  VROUNDS.forEach((R, i) => vres(R.id).wrong.forEach(x => { const c = vcards(R)[x.j];
+  VROUNDS.forEach((R, i) => vres(R.id).wrong.forEach(x => { const c = vcards(R)[x.j]; if (!c) return;
     items.push({ sec: String(i + 1), n: c.w, q: q[R.id](c), ans: x.ans, correct: right[R.id](c), ok: false }); }));
   const hard = VL.cards.filter((c, j) => VROUNDS.filter(R => R.id !== 'old' && vres(R.id).wrong.some(x => x.j === j)).length >= 2).map(c => c.w);
   return { app: 'btvn', unit: 'PET', title: `PET Vocab ${VL.code} ${VL.title} – Week ${WEEK_NO}`, name: VS.name || me.name || '', cls: VS.cls || me.cls || '',
