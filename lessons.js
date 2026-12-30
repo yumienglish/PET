@@ -653,7 +653,7 @@ const LESSONS = {
   /* ===================== TUẦN 4 – Unit 2 ===================== */
   4: {
     code: 'Unit 2', title: 'Quantifiers',
-    newWords: ['disappointing', 'what a shame', 'spare time', 'crowded', 'material', 'room'],
+    newWords: ['disappointing', 'what a shame', 'spare time', 'crowded', 'room'],
     // Ô Grammar: tóm tắt thật ngắn, ví dụ KHÔNG trùng với câu / cụm trong bài tập
     grammar: `
       <h4>1. Lượng từ đi với loại danh từ nào?</h4>
@@ -675,8 +675,25 @@ const LESSONS = {
         <li><b>enough + danh từ + for + người</b>: <i>Is there enough pizza <b>for</b> everyone?</i> · <b>enough + danh từ + to V</b>: <i>She hasn’t got enough money <b>to buy</b> it.</i></li>
         <li>Ghép cả hai: <b>for + người + to V</b>: <i>There’s enough light <b>for</b> us <b>to</b> play outside.</i></li>
       </ul>`,
+    // Bài ≤ 30' (cô 30/12): bỏ sách Ex 14 (nghe Frank / Alison, không luyện lượng từ), bớt 1 câu ở Ex 1, 9, 10, 11 và mục 4 của Ex 13;
+    // thêm 8 câu lặp lại tuần 1–3 (R) + 4 câu a few / few, a little / little (F). Bài nghe (Ex 7) chỉ còn nghe lượng từ, chuyển xuống sau Ex 10.
     ex: [
-      /* Bài 1 (sách Ex 1) – mỗi câu 1 khung từ riêng, dùng mỗi từ 1 lần */
+      /* Lặp lại: câu MỚI cho điểm đã học (tuần 1: hiện tại đơn / tiếp diễn · tuần 2: mạo từ, đếm được · tuần 3: to V / V-ing / V) */
+      { id: 'R', type: 'list', warm: true,
+        title: 'Warm-up: do you remember?',
+        how: 'Eight quick questions from Weeks 1, 2 and 3.',
+        items: [
+          { t: 'My dad ((*drinks/is drinking)) coffee every morning.', h: '“every morning” → thói quen.' },
+          { t: 'Phuong wants ((*to learn/learning)) Korean.', h: 'Sau <b>want</b> dùng V-ing hay to V?' },
+          { t: 'We’ve got a new dog. ((A/*The)) dog is called Milo.', h: 'Con chó đã được nhắc tới ở câu trước.' },
+          { t: 'Shh! The baby [[is sleeping|’s sleeping]].', v: 'sleep', h: '“Shh!” → em bé <b>đang</b> ngủ.' },
+          { t: 'My parents let me ((*stay/to stay)) up late on Saturdays.', h: '<b>let + someone</b> + dạng nào?' },
+          { t: 'I need some ((*information/informations)) about the school trip.', h: '“information” đếm được hay không đếm được?' },
+          { t: 'I don’t mind [[waiting]] for you.', v: 'wait', h: 'Sau <b>don’t mind</b> dùng V-ing hay to V?' },
+          { t: 'I ((*don’t understand/’m not understanding)) this question. Can you help me?', h: '“understand” là động từ trạng thái.' },
+        ] },
+
+      /* Bài 2 (sách Ex 1) – mỗi câu 1 khung từ riêng, dùng mỗi từ 1 lần */
       { id: '1', type: 'list', drag: true,
         title: 'Complete the descriptions',
         how: 'Drag the quantifiers into the gaps. Each sentence has its own words – use each word once.',
@@ -687,11 +704,9 @@ const LESSONS = {
             h: ['Câu khẳng định + danh từ đếm được số nhiều.', 'Câu phủ định + danh từ đếm được số nhiều.', '“paper” không đếm được, câu phủ định.'] },
           { box: ['a little', 'a lot of', 'several', 'a few'], t: 'Only [[a few]] people came to the meeting, but we only had [[a little]] {{space}} because there was [[a lot of]] {{furniture}} and [[several]] large boxes in the room.',
             h: ['“Only …” + danh từ đếm được: chỉ một vài người.', '“space” không đếm được, chỉ có một ít.', '“furniture” không đếm được, rất nhiều đồ.', 'Danh từ đếm được số nhiều (boxes), khoảng 3–4 cái.'] },
-          { box: ['a lot of', 'much', 'a couple of', 'a bit of'], t: 'We’ve got [[a bit of]] tomato sauce, [[a couple of|a lot of]] green peppers and [[a lot of|a couple of]] mushrooms but we haven’t got [[much]] cheese.',
-            h: ['“sauce” không đếm được, chỉ một ít.', 'Danh từ đếm được số nhiều.', 'Danh từ đếm được số nhiều.', 'Câu phủ định + danh từ không đếm được.'] },
         ] },
 
-      /* Bài 2 (sách Ex 2) – chọn trong hội thoại, KHÔNG có audio để nghe check */
+      /* Bài 3 (sách Ex 2) – chọn trong hội thoại, KHÔNG có audio để nghe check */
       { id: '2', type: 'list', conv: true,
         title: 'The concert',
         how: 'Tap the correct options to complete the conversation.',
@@ -707,25 +722,19 @@ const LESSONS = {
             h: 'Ben đang nói điều tốt: <b>một chút</b> quảng bá (ý tích cực).' },
         ] },
 
-      /* Bài 3 (sách Ex 7 + Ex 8 gộp, cùng 1 bài nghe 2.2 = CD1 Track 07) */
-      { id: '7', type: 'list', track: 'u2-ex7',
-        title: 'What are they talking about?',
-        how: 'Listen. What is each speaker talking about? Is he / she happy 🙂 or unhappy 🙁? Tap two answers for each speaker.',
-        examples: [ 'Speaker 1: ((*a holiday/a bag/a restaurant/an ice-cream/a plane journey/a film)) ((🙂/*🙁))' ],
+      /* Bài thêm (không có trong sách): điểm khó nhất, trong sách chỉ 1–2 câu */
+      { id: 'F', type: 'list',
+        title: 'A few or few? A little or little?',
+        how: 'Tap the correct option.',
+        examples: [ 'We’ve got ((*a little/little)) milk. Let’s make some pancakes!' ],
         items: [
-          { t: 'Speaker 2: ((a holiday/a bag/a restaurant/*an ice-cream/a plane journey/a film)) ((🙂/*🙁))',
-            h: ['Nghe lại: người nói nhắc đến “chocolate sauce”.', '“There isn’t enough …” → có vui không?'] },
-          { t: 'Speaker 3: ((a holiday/*a bag/a restaurant/an ice-cream/a plane journey/a film)) ((*🙂/🙁))',
-            h: ['Nghe lại: có đủ chỗ để đựng thứ gì?', '“It’s got enough room …” → đủ chỗ thì vui hay buồn?'] },
-          { t: 'Speaker 4: ((a holiday/a bag/a restaurant/an ice-cream/*a plane journey/a film)) ((🙂/*🙁))',
-            h: ['Nghe lại: không thấy gì vì có quá nhiều mây (clouds).', '“There wasn’t much room … too many clouds” → vui hay buồn?'] },
-          { t: 'Speaker 5: ((a holiday/a bag/a restaurant/an ice-cream/a plane journey/*a film)) ((🙂/*🙁))',
-            h: ['Nghe lại: quá nhiều lời thoại, không đủ cảnh hành động (action).', '“too much … not enough …” → vui hay buồn?'] },
-          { t: 'Speaker 6: ((a holiday/a bag/*a restaurant/an ice-cream/a plane journey/a film)) ((*🙂/🙁))',
-            h: ['Nghe lại: một nơi đông vừa đủ, không khí (atmosphere) dễ chịu.', '“just enough to create a good atmosphere” → vui hay buồn?'] },
+          { t: 'I can help you now. I’ve got ((*a little/little)) time before lunch.', h: 'Giúp được → <b>vẫn có</b> một ít thời gian.' },
+          { t: 'Sorry, I can’t help you. I’ve got ((a little/*little)) free time this week.', h: 'Không giúp được → <b>gần như không có</b> thời gian.' },
+          { t: '“Do you like your new school?” “Yes! I’ve already made ((*a few/few)) friends.”', h: 'Bạn này vui → <b>đã có</b> vài người bạn.' },
+          { t: 'Nam is lonely. He’s new here, so he has ((a few/*few)) friends.', h: 'Nam cô đơn → <b>gần như không có</b> bạn.' },
         ] },
 
-      /* Bài 4 (sách Ex 9) – chọn, KHÔNG có audio để nghe check */
+      /* Bài 5 (sách Ex 9) – chọn, KHÔNG có audio để nghe check */
       { id: '9', type: 'list',
         title: 'Too much, too many or enough?',
         how: 'Tap the correct option.',
@@ -735,11 +744,10 @@ const LESSONS = {
           { t: 'There isn’t ((sugar enough/*enough sugar)) to make a cake.', h: '“enough” đứng <b>trước</b> hay <b>sau</b> danh từ?' },
           { t: 'He’s got too ((*much/many)) {{spare time}}!', h: '“time” đếm được hay không đếm được?' },
           { t: 'Is there enough hot water ((*for/to)) me ((for/*to)) have a bath?', h: ['Trước <b>người</b> (me) dùng từ nào?', 'Trước <b>động từ</b> (have) dùng từ nào?'] },
-          { t: 'We don’t need any more paper. We’ve got ((*enough/enough paper)).', h: 'Câu trước đã nói “paper” rồi → không cần nhắc lại danh từ.' },
           { t: 'Don’t eat any more biscuits. You’ve already had ((too many biscuits/*too many)).', h: 'Câu trước đã nói “biscuits” rồi → không cần nhắc lại danh từ.' },
         ] },
 
-      /* Bài 5 (sách Ex 10) – gõ too much / too many / enough */
+      /* Bài 6 (sách Ex 10) – gõ too much / too many / enough */
       { id: '10', type: 'list',
         title: 'Complete the sentences',
         how: 'Complete the sentences with <i>too much</i>, <i>too many</i> or <i>enough</i>.',
@@ -750,53 +758,47 @@ const LESSONS = {
           { t: 'There aren’t [[enough]] books, I’m afraid. You’ll have to share.', h: 'Phải dùng chung → <b>không đủ</b> sách.' },
           { t: 'I’ve eaten [[too much]] chocolate! I feel ill!', h: '“chocolate” không đếm được. Ăn nhiều quá nên mệt.' },
           { t: 'You’ve put [[too many]] things in this suitcase. I can’t close it.', h: '“things” đếm được số nhiều. Không đóng được va li → quá nhiều.' },
-          { t: 'You can make a skirt with this {{material}}, but there isn’t [[enough]] for a dress.', h: 'Đủ may chân váy, nhưng may đầm thì <b>không đủ</b>.' },
         ] },
 
-      /* Bài 6 (sách Ex 11) – for hay to */
+      /* Bài 7 (bài nghe 2.2 = CD1 Track 07 của sách Ex 7 + 8; cô 30/12 rút gọn: chủ đề cho sẵn, nghe đúng lượng từ, câu theo audioscript TB) */
+      { id: '7', type: 'list', track: 'u2-ex7',
+        title: 'Too much or not enough?',
+        how: 'Listen to six people talking about different things. Tap the correct option.',
+        examples: [ '<b>Speaker 1 – a holiday:</b> There were ((*too many/not enough)) rainy days.' ],
+        items: [
+          { t: '<b>Speaker 2 – an ice-cream:</b> There ((is/*isn’t)) enough chocolate sauce.', h: 'Nghe lại động từ đứng ngay trước “enough”: có n’t không?' },
+          { t: '<b>Speaker 3 – a bag:</b> There’s ((*enough/not enough)) room for all the books.', h: 'Nghe lại: “It’s got … room for all my books.”' },
+          { t: '<b>Speaker 4 – a plane journey:</b> There were ((*too many/not many)) clouds.', h: 'Nghe lại: vì sao người này không nhìn thấy gì?' },
+          { t: '<b>Speaker 5 – a film:</b> There was ((*too much/not enough)) talking.', h: 'Nghe lại: người này nói 2 ý, về “talking” và về “action”.' },
+          { t: '<b>Speaker 6 – a restaurant:</b> There ((were/*weren’t)) too many people.', h: 'Nghe lại: “It was busy, but …”' },
+        ] },
+
+      /* Bài 8 (sách Ex 11) – for hay to */
       { id: '11', type: 'list',
         title: 'For or to?',
         how: 'Add <i>for</i> or <i>to</i> to these sentences.',
         examples: [ 'I hope we’ve got enough paint [[for]] this wall.' ],
         items: [
           { t: 'Is there enough {{room}} [[for]] my bag?', h: 'Phía sau là <b>danh từ</b> (my bag).' },
-          { t: 'There are enough chairs [[for]] ten people.', h: 'Phía sau là <b>người</b> (ten people).' },
           { t: 'There isn’t enough {{ink}} [[to]] print that.', h: 'Phía sau là <b>động từ</b> (print).' },
           { t: 'We haven’t got enough time [[to]] go to the shops and the museum.', h: 'Phía sau là <b>động từ</b> (go).' },
-          { t: 'I’m sorry, but I haven’t got enough [[for]] you.', h: 'Phía sau là <b>người</b> (you).' },
           { t: 'There wasn’t enough light [[for]] me [[to]] see the words on the page.', h: ['Phía sau là <b>người</b> (me).', 'Phía sau là <b>động từ</b> (see).'] },
         ] },
 
-      /* Bài 7 (sách Ex 13) – bảng câu hỏi, 12 chỗ trống */
+      /* Bài 9 (sách Ex 13) – bảng câu hỏi, 9 chỗ trống: ôn tổng hợp trong đoạn văn */
       { id: '13', type: 'text', drag: true,
         title: 'What’s right for you?',
         how: 'Read the questionnaire. Drag the words from the box into the gaps (use each word once).',
-        box: ['~lots of', 'a bit', 'little', 'many', 'any', 'a few', 'couple', 'a lot', 'too much', 'too many', 'enough', 'how much', 'how many'],
+        box: ['~lots of', 'a bit', 'little', 'many', 'a few', 'a lot', 'too many', 'enough', 'how much', 'how many'],
         paras: [
           { t: 'We’re all different. Some people love being with people and they need <span class="exv">lots of</span> friends. For them, ten friends isn’t [[enough]]. Other people don’t need [[many]] good friends – just two or three. For them, ten friends is [[too many]]. Choose the best answers for you, then compare your answers with [[a few]] different friends. You’ll be surprised at how different your answers are!',
             h: ['Người cần nhiều bạn: 10 người bạn là <b>chưa đủ</b>.', 'Câu phủ định (don’t need) + danh từ đếm được (friends).', 'Người chỉ cần 2–3 bạn: 10 người là <b>quá nhiều</b>.', 'Đếm được số nhiều, ý tích cực: <b>vài</b> người bạn.'] },
-          { t: '<b class="ph">1</b> Friends – [[how many]] do you need?<br>More than 50. · A few – three or four. · About fifteen. · A [[couple]] of really good friends.',
-            h: ['Hỏi số lượng, “friends” đếm được.', '“A … of” = 2 người bạn.'] },
+          { t: '<b class="ph">1</b> Friends – [[how many]] do you need?<br>More than 50. · A few – three or four. · About fifteen. · Just one or two.',
+            h: 'Hỏi số lượng, “friends” đếm được.' },
           { t: '<b class="ph">2</b> Sleep – [[how much]] do you need a night?<br>Nine hours. · Eight hours. · Seven hours. · Six hours.',
             h: 'Hỏi số lượng, “sleep” không đếm được.' },
           { t: '<b class="ph">3</b> Time alone, but not {{asleep}} – is it important to you?<br>Yes, I need [[a lot]] – about two hours a day.<br>I need [[a bit]] – about an hour a day.<br>No. I need very [[little]] – about half an hour a day, or less.',
             h: ['2 tiếng mỗi ngày → <b>nhiều</b> (đứng một mình, không có “of”).', '1 tiếng → <b>một chút</b> (đứng một mình, không có “of”).', '“very …” + ý tiêu cực: rất ít, gần như không cần.'] },
-          { t: '<b class="ph">4</b> Chocolate – how much do you eat a day?<br>[[Too much]]! I must try to stop. · A bit, but not much. · I don’t eat [[any]].',
-            h: ['Phải cố bỏ → ăn <b>quá nhiều</b> (chocolate không đếm được).', 'Câu phủ định: không ăn <b>chút nào</b>.'] },
-        ] },
-
-      /* Bài 8 (sách Ex 14 + 3 câu thêm từ bài nghe 2.4 = CD1 Track 09) */
-      { id: '14', type: 'list', track: 'u2-ex14',
-        title: 'Frank or Alison?',
-        how: 'Listen to Frank and Alison talking about their answers to the questionnaire. Tap <b>Frank</b> or <b>Alison</b>.',
-        examples: [ 'Who needs a lot of friends? → ((*Frank/Alison))' ],
-        items: [
-          { t: 'Who doesn’t need much sleep? → ((Frank/*Alison))', h: 'Nghe lại: ai ngủ khoảng 6–7 tiếng một đêm?' },
-          { t: 'Who thinks fifteen friends is a good number? → ((*Frank/Alison))', h: 'Nghe lại câu trả lời cho Question 1.' },
-          { t: 'Who needs a lot of time on his / her own every day? → ((Frank/*Alison))', h: 'Nghe lại: ai cần khoảng 2 tiếng mỗi ngày ở một mình?' },
-          { t: 'Who sometimes sleeps for nine or ten hours at the weekend? → ((*Frank/Alison))', h: 'Nghe lại: ai nói “That isn’t enough for me!” về giấc ngủ?' },
-          { t: 'Who eats some chocolate every day? → ((Frank/*Alison))', h: 'Nghe lại: ai nói “I do eat a bit every day”?' },
-          { t: 'Who doesn’t eat any chocolate? → ((*Frank/Alison))', h: 'Nghe lại: ai nói không thích sô-cô-la?' },
         ] },
     ],
   },
