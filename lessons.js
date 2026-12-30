@@ -805,7 +805,7 @@ const LESSONS = {
   5: {
     code: 'Unit 27', title: 'Present and past simple passive',
     quest: true, // thử kiểu từng câu 1 màn (cô chọn 29/12)
-    newWords: ['attach', 'deliver', 'customer', 'exist', 'invent', 'century'],
+    newWords: ['deliver', 'customer', 'exist', 'invent', 'century'],
     // Ô Grammar: tóm tắt thật ngắn, ví dụ KHÔNG trùng với câu / cụm trong bài tập
     grammar: `
       <h4>1. Chủ động hay bị động?</h4>
@@ -826,7 +826,23 @@ const LESSONS = {
         <li><b>first, often, usually, definitely…</b> đứng <b>giữa be và V3</b>: <i>This film was <b>first</b> shown in 2010.</i></li>
         <li>Động từ <b>không có tân ngữ</b> (happen, go, die…) <b>không</b> dùng bị động: <i>It <b>happened</b> last night.</i></li>
       </ul>`,
+    // Bài ≤ 30' (cô 29/12): bỏ sách Ex 2, 8, 10 (trùng dạng với Ex 4, 9), thêm 8 câu lặp lại tuần 2–4 ở đầu (warm: ô Grammar / New words hiện sau phần này)
     ex: [
+      /* Lặp lại: câu MỚI cho điểm đã học (tuần 4: lượng từ · tuần 3: V-ing / to V · tuần 2: mạo từ, some / any) */
+      { id: 'R', type: 'list', warm: true,
+        title: 'Warm-up: do you remember?',
+        how: 'Eight quick questions from Weeks 2, 3 and 4.',
+        items: [
+          { t: 'Hurry up! We don’t have ((*much/many)) time.', h: '“time” đếm được hay không đếm được?' },
+          { t: 'I really enjoy ((play/*playing)) badminton after school.', h: 'Sau <b>enjoy</b> dùng V-ing hay to V?' },
+          { t: 'Is there ((*any/a)) milk in the fridge?', h: '“milk” không đếm được → có dùng <b>a</b> được không?' },
+          { t: 'The bus was full. There were ((too much/*too many)) people on it.', h: '“people” đếm được, số nhiều.' },
+          { t: 'My brother plays ((*the/–)) guitar in a band.', h: 'Chơi <b>nhạc cụ</b>: play + … + tên nhạc cụ.' },
+          { t: 'I can’t buy this T-shirt. I don’t have [[enough]] money.', v: 'too much / enough', h: 'Không mua được vì tiền <b>không đủ</b>.' },
+          { t: 'My parents promised [[to buy]] me a new phone.', v: 'buy', h: 'Sau <b>promise</b> dùng V-ing hay to V?' },
+          { t: 'My mum is [[an]] engineer.', v: 'a / an', h: '“engineer” bắt đầu bằng âm gì?' },
+        ] },
+
       /* Bài 1 (sách Ex 1) */
       { id: '1', type: 'list',
         title: 'Active or passive?',
@@ -841,19 +857,6 @@ const LESSONS = {
           { t: 'Miss Brown teaches Class 4. ((*active/passive))', h: 'Chủ ngữ là người làm việc đó.' },
           { t: 'Who was it made by? ((active/*passive))', h: 'Tìm <b>be + V3</b> và <b>by</b>.' },
           { t: 'Who made it? ((*active/passive))', h: 'Trong câu có <b>be + V3</b> không?' },
-        ] },
-
-      /* Bài 2 (sách Ex 2) – kéo thả, KHÔNG có audio để nghe check */
-      { id: '2', type: 'text', drag: true, img: 'u27-luggage.jpg',
-        title: 'What happens to your luggage?',
-        how: 'Look at the pictures and drag the verbs into the text (use each one once).',
-        box: ['~is attached', 'are checked', 'is unloaded', 'is sorted', 'is collected', 'are loaded'],
-        paras: [
-          { t: 'What happens to your {{luggage}} when you travel by plane? Here’s how the system works.' },
-          { t: 'A special {{tag}} <span class="exv">is attached</span> to every piece of luggage at Departures. All the bags and suitcases [[are checked]] by a machine. The luggage [[is sorted]] and {{load|loaded}} onto a {{cart}} for the flight. All the bags and suitcases for the flight [[are loaded]] onto the aeroplane.',
-            h: ['Hình 1: nhân viên đang làm gì với túi? “bags and suitcases” là số nhiều.', 'Hình 2: vali được <b>phân loại</b> rồi mới chất lên xe. “luggage” không đếm được.', 'Hình 3: hành lý được đưa <b>lên</b> máy bay. Chủ ngữ số nhiều.'] },
-          { t: 'The luggage [[is unloaded]] at Arrivals. It [[is collected]] from the {{carousel}} by the passengers.',
-            h: ['Hình 4: máy bay đã tới, hành lý được đưa <b>xuống</b>.', 'Hình 5: hành khách <b>lấy</b> vali của mình.'] },
         ] },
 
       /* Bài 3 (sách Ex 4) */
@@ -872,26 +875,6 @@ const LESSONS = {
           { t: 'All the exam results [[are seen]] by the head teacher.', v: 'see', h: '“results” số nhiều. V3 của see là gì?' },
         ] },
 
-      /* Bài 4 (sách Ex 8) – chọn trong hội thoại, KHÔNG có audio để nghe check */
-      { id: '8', type: 'list', conv: true,
-        title: 'The old box',
-        how: 'Tap the correct options to complete the conversation.',
-        examples: [ '<b>Sam</b> What’s all that {{stuff}}?<br><b>Ted</b> I ((gave/*was given)) this old box …' ],
-        items: [
-          { t: '<b>Ted</b> … that ((*belonged/was belonged)) to my {{great-grandfather}}. He ((*was/was been)) a photographer.',
-            h: ['“belong to” (thuộc về) không có tân ngữ → có dùng bị động được không?', 'Ông <b>là</b> một thợ chụp ảnh: chỉ cần động từ be ở quá khứ.'] },
-          { t: '<b>Sam</b> Wow. What kind of photos ((*did he take/was he taken))?',
-            h: 'Ông <b>tự chụp</b> ảnh hay bị chụp?' },
-          { t: '<b>Ted</b> He was a {{journalist}}, so he ((often sent/*was often sent)) to different countries and he ((*took/was taken)) all kinds of photos.',
-            h: ['Nhà báo <b>được cử</b> đi các nước.', 'Ông <b>tự chụp</b> ảnh.'] },
-          { t: 'A lot of his {{professional}} photos ((sold/*were sold)) by one of my aunts last year, but this box ((kept/*was kept)) in the family because the pictures are more personal.',
-            h: ['Có “by one of my aunts” → ảnh tự bán hay <b>được bán</b>?', 'Chiếc hộp <b>được giữ</b> lại.'] },
-          { t: '<b>Sam</b> Oh, right.<br><b>Ted</b> Look at these photos. I’m pretty sure they ((took/*were taken)) in Japan.',
-            h: '“they” = những tấm ảnh. Ảnh <b>được chụp</b>.' },
-          { t: 'He ((*loved/was loved)) Japan, and he ((offered/*was offered)) a good job there, but he didn’t take it. I don’t know why.',
-            h: ['Ông <b>yêu</b> nước Nhật (ông tự làm).', 'Người khác mời ông làm việc → ông <b>được mời</b>.'] },
-        ] },
-
       /* Bài 5 (sách Ex 9) */
       { id: '9', type: 'list',
         title: 'Past simple: active or passive?',
@@ -908,20 +891,6 @@ const LESSONS = {
           { t: 'All the letters [[were definitely posted|definitely were posted]] a week ago.', v: 'definitely / post', h: 'Thư <b>được gửi</b>. “definitely” đứng giữa be và V3.' },
           { t: 'It [[wasn’t delivered|was not delivered]] yesterday.', v: 'not / deliver', h: 'Món hàng <b>không được giao</b>.' },
           { t: 'Computers [[didn’t exist|did not exist]] 200 years ago.', v: 'not / exist', h: '“exist” (tồn tại) không có tân ngữ → chủ động. Phủ định quá khứ đơn dùng trợ động từ nào?' },
-        ] },
-
-      /* Bài 6 (sách Ex 10) */
-      { id: '10', type: 'list',
-        title: 'Past simple passive questions',
-        how: 'Use the words in brackets to write past simple passive questions.',
-        examples: [ 'When and where [[were bicycles first ridden]]? (bicycles / first / ride)' ],
-        items: [
-          { t: 'In which {{decade}} [[were DVDs invented]]?', v: 'DVDs / invent', h: 'was / were + chủ ngữ + V3. “DVDs” số nhiều.' },
-          { t: 'Where [[were violins first made]]?', v: 'violins / first / make', h: '“violins” số nhiều. “first” đứng ngay trước V3.' },
-          { t: 'In which century [[was the first newspaper printed]]?', v: 'the first newspaper / print', h: 'Chủ ngữ số ít. print → V3?' },
-          { t: 'Where [[was football first played]]?', v: 'football / first / play', h: '“football” số ít. “first” đứng ngay trước V3.' },
-          { t: 'In which century [[was ice-cream first eaten|was ice cream first eaten]]?', v: 'ice-cream / first / eat', h: '“ice-cream” không đếm được. V3 của eat là gì?' },
-          { t: 'Where [[was coffee first drunk]]?', v: 'coffee / first / drink', h: '“coffee” không đếm được. V3 của drink là gì (không phải drank)?' },
         ] },
 
       /* Bài 7 (sách Ex 13) */
@@ -1262,7 +1231,18 @@ const VOCAB_LESSONS = {
     code: 'Unit 89', title: 'Adjectives', book: 'English Vocabulary in Use Pre-intermediate',
     // 2 bộ flashcards theo 2 buổi kiểm tra trên lớp (set: 1 | 2 trên mỗi thẻ)
     sets: ['Set 1 · Test 1', 'Set 2 · Test 2'],
-    rounds: ['mean', 'pic', 'form', 'ctx'], img: 'u89',
+    rounds: ['old', 'pic', 'form', 'ctx'], img: 'u89',
+    // Bài ≤ 30' (cô 29/12): bỏ vòng tự lật thẻ, thay bằng vòng 'old' = 8 từ tuần 1, 3, 4 trong câu MỚI (wk + k = thẻ gốc; w, vi: ghi đè khi thẻ gốc gồm 2 từ)
+    old: [
+      { wk: 4, k: 'proud', c: 'My little sister won a swimming medal. We’re all so [[proud]] of her!' },
+      { wk: 3, k: 'creative', c: 'An made a robot from old boxes. He’s very [[creative]].' },
+      { wk: 4, k: 'mood', c: 'Mum is in a good [[mood]] today – she is singing in the kitchen.' },
+      { wk: 1, k: 'strict', c: 'Our maths teacher is [[strict]] – nobody talks in her lessons.' },
+      { wk: 4, k: 'jealous', c: 'Don’t be [[jealous]]. You can use my new bike too!' },
+      { wk: 3, k: 'reliable', c: 'This bus is never late. It’s really [[reliable]].' },
+      { wk: 4, k: 'stress', c: 'Listening to music helps me forget the [[stress]] of exams.' },
+      { wk: 1, k: 'dead ≠ alive', w: 'alive', vi: 'còn sống', c: 'The fish is still [[alive]] – look, it’s moving!' },
+    ],
     story: {
       title: 'Our Trip to Da Lat',
       paras: [

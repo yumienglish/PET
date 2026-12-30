@@ -176,7 +176,7 @@ function bossPool(B){
     }
     if (typeof VOCAB_LESSONS !== 'undefined' && VOCAB_LESSONS[w]){
       const vs = typeof vocabState === 'function' ? vocabState(w) : {}, miss = {};
-      Object.keys(vs.res || {}).forEach(r => (vs.res[r].wrong || []).forEach(x => { miss[x.j] = (miss[x.j] || 0) + 1; }));
+      Object.keys(vs.res || {}).filter(r => r !== 'old').forEach(r => (vs.res[r].wrong || []).forEach(x => { miss[x.j] = (miss[x.j] || 0) + 1; }));
       vocabQs(w).forEach(q => {
         const n = miss[q.j] || 0;
         Object.assign(q, { id: `w${w}:${q.k}`, w, ult: n >= 2 });

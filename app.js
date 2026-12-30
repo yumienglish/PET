@@ -963,9 +963,9 @@ function qSync(){
     $$('[data-item]', cur.sec).forEach(el => { if (el === cur.el) after = true; else if (after || !cur.e.conv) el.classList.add('q-hide'); });
     if (pos > 1) $$('.example', cur.sec).forEach(x => x.classList.add('q-hide')); // câu mẫu chỉ hiện ở câu đầu
   }
-  // New words + Grammar: hiện ở câu đầu bài, sau đó ẩn, mở lại bằng nút 📘
+  // New words + Grammar: hiện ở câu đầu bài (sau phần warm-up lặp lại), sau đó ẩn, mở lại bằng nút 📘
   const gc = $('#guide');
-  if (gc){ if (!end && !Q_FB && !steps.some(qStepDone)) gc.classList.add('q-show'); else if (!gc.dataset.user) gc.classList.remove('q-show'); }
+  if (gc){ if (!end && !Q_FB && !cur.e.warm && !steps.some(s => !s.e.warm && qStepDone(s))) gc.classList.add('q-show'); else if (!gc.dataset.user) gc.classList.remove('q-show'); }
   const done = steps.filter(qStepDone).length;
   top.innerHTML = `<div class="qt-row"><span class="qt-ex">${end ? '🏁 Finished' : `Ex ${exNo(cur.e)}${inEx.length > 1 ? ` · ${pos}/${inEx.length}` : ''}`}</span>`
     + `<span class="qt-fire${(S.qs || 0) >= 2 ? ' hot' : ''}">🔥 ${S.qs || 0}</span>`

@@ -7,12 +7,13 @@
    Nạp TRƯỚC app.js, chỉ khai báo; app.js boot() gọi vocabBoot() khi có &m=vocab.
    ===================================================================== */
 const VMODE = new URLSearchParams(location.search).get('m') === 'vocab';
-// Các loại vòng. Bài nào cũng dùng VROUNDS (tính lại trong vocabBoot theo VL.rounds; không khai báo = 4 vòng gốc rec/mean/form/ctx).
+// Các loại vòng. Bài nào cũng dùng VROUNDS (tính lại trong vocabBoot theo VL.rounds; không khai báo = 4 vòng gốc rec/mean/form/ctx; 'old' = từ các tuần trước, cần VL.old).
 // 'pic' cần hình: img/vocab/<VL.img>/<khoá, dấu cách → ->.webp
 const VROUND_DEFS = [
   { id: 'rec', icon: '👀', name: 'Recognition', how: 'Look at the word and listen. Tap the correct meaning.', vi: 'Nhìn từ, nghe phát âm rồi chọn nghĩa đúng.' },
   { id: 'mean', icon: '🧠', name: 'Meaning recall', how: 'Read the word and the example. Say the meaning in your head, then flip the card and check. Be honest!',
     vi: 'Đọc từ và câu ví dụ, tự nhớ nghĩa trong đầu rồi lật thẻ để kiểm tra. Trung thực nhé!' },
+  { id: 'old', icon: '🔁', name: 'Do you remember?', how: 'These are words from earlier weeks. Read the meaning and the sentence. Type the word.', vi: 'Từ của các tuần trước. Đọc nghĩa và câu, rồi gõ từ còn thiếu.' },
   { id: 'pic', icon: '🖼️', name: 'Picture match', how: 'Listen and read the word. Tap the picture that shows it.', vi: 'Nghe và đọc từ, chạm vào hình đúng với từ đó.' },
   { id: 'form', icon: '⌨️', name: 'Form recall', how: 'Read the meaning. Type the missing English word or phrase.', vi: 'Đọc nghĩa rồi gõ từ / cụm từ tiếng Anh còn thiếu.' },
   { id: 'ctx', icon: '🧩', name: 'Context', how: 'Complete each sentence. Change the form if needed (die → died, let → lets…).', vi: 'Điền từ vào câu. Nhớ đổi dạng từ khi cần.' },
@@ -20,6 +21,9 @@ const VROUND_DEFS = [
 let VROUNDS = VROUND_DEFS.filter(r => r.id !== 'pic');
 let VL = null, VS = null, VG = null; // bài từ vựng, trạng thái đã lưu, vòng đang chơi
 const vres = id => (VS && VS.res && VS.res[id]) || { score: 0, total: 0, wrong: [] };
+// thẻ của 1 vòng: 'old' = từ các tuần trước (VL.old: {wk, k, c, w?, vi?} chồng lên thẻ gốc), vòng khác = từ của bài
+const voldCards = () => (VL.old || []).map(o => Object.assign({}, VOCAB_LESSONS[o.wk].cards.find(c => c.k === o.k), o));
+const vcards = R => R && R.id === 'old' ? voldCards() : VL.cards;
 const vimg = c => VL && VL.img ? `img/vocab/${VL.img}/${c.k.replace(/\s+/g, '-')}.webp` : '';
 // 2 thẻ gần nghĩa / cùng hình → không làm đáp án nhiễu của nhau
 const vnd = (a, b) => (a.nd || []).includes(b.k) || (b.nd || []).includes(a.k);
@@ -86,8 +90,8 @@ function vlearn(){
   vwrap(`<section class="card vx-learn">
       <div class="pl-tag">STEP 1 · READ & LEARN</div>
       <h2 class="vx-h">📖 ${esc(VL.story.title)}</h2>
-      <div class="vx-note">✍️ <b>Tap every yellow word</b> to see its meaning and hear it. <b>Copy each new word, its meaning and an example into your notebook.</b>
-        <span class="vx-vi">Bấm vào từng từ màu vàng để xem nghĩa, nghe đọc. Chép từ mới, nghĩa và 1 câu ví dụ vào vở để nhớ lâu.</span></div>
+      <div class="vx-note">✍️ <b>Tap every yellow word</b> to see its meaning and hear it. <b>${VL.old ? 'Copy each new word and its meaning into your notebook.' : 'Copy each new word, its meaning and an example into your notebook.'}</b>
+        <span class="vx-vi">Bấm vào từng từ màu vàng để xem nghĩa, nghe đọc. ${VL.old ? 'Chép từ mới và nghĩa vào vở.' : 'Chép từ mới, nghĩa và 1 câu ví dụ vào vở để nhớ lâu.'}</span></div>
       <div class="vx-story">${VL.story.paras.map(p => `<p>${vt(p)}</p>`).join('')}</div>
     </section>
     <section class="card vx-words">
@@ -134,20 +138,20 @@ function vintro(){
     <div class="pl-tag">${VG && VG.practice ? 'PRACTICE · ' : ''}ROUND ${i + 1} OF ${VROUNDS.length}</div>
     <div class="vx-big">${R.icon}</div><h2 class="vx-h">${R.name}</h2>
     <p class="vx-how">${R.how}<span class="vx-vi">${R.vi}</span></p>
-    <p class="muted small">${VL.cards.length} words · wrong answers come back at the end of the round.</p>
+    <p class="muted small">${vcards(R).length} words · wrong answers come back at the end of the round.</p>
     <button class="btn" id="vxStart" type="button">START ▶</button></section>`);
   $('#vxStart').onclick = () => { sfx('tick'); vround(i, VG && VG.practice); };
 }
 
 /* ---------- Một vòng chơi ---------- */
 function vround(i, practice){
-  VG = { i, R: VROUNDS[i], practice: !!practice, queue: shuffle(VL.cards.map((_, j) => j)), first: {}, tries: {}, lock: false };
+  VG = { i, R: VROUNDS[i], practice: !!practice, cards: vcards(VROUNDS[i]), queue: shuffle(vcards(VROUNDS[i]).map((_, j) => j)), first: {}, tries: {}, lock: false };
   vq();
 }
 function vprog(){
   const d = Object.keys(VG.first).length, ok = Object.values(VG.first).filter(x => x.ok).length, back = VG.queue.filter(j => VG.first[j]).length;
-  return `<div class="vx-top"><b>${VG.R.icon} ${VG.R.name}</b><span>${d}/${VL.cards.length} · ✅ ${ok}${back ? ` · 🔁 ${back}` : ''}</span></div>
-    <div class="vx-bar"><i style="width:${Math.round(d / VL.cards.length * 100)}%"></i></div>`;
+  return `<div class="vx-top"><b>${VG.R.icon} ${VG.R.name}</b><span>${d}/${VG.cards.length} · ✅ ${ok}${back ? ` · 🔁 ${back}` : ''}</span></div>
+    <div class="vx-bar"><i style="width:${Math.round(d / VG.cards.length * 100)}%"></i></div>`;
 }
 // ghi kết quả 1 lượt; sai lần đầu → đưa về cuối hàng (tối đa 1 lần)
 function vmark(j, ok, ans){
@@ -159,7 +163,7 @@ function vmark(j, ok, ans){
 function vnext(ms){ setTimeout(() => { VG.lock = false; vq(); }, ms); }
 function vq(){
   if (!VG.queue.length) return vroundEnd();
-  const j = VG.queue.shift(), c = VL.cards[j], again = !!VG.first[j];
+  const j = VG.queue.shift(), c = VG.cards[j], again = !!VG.first[j];
   VG.cur = j;
   const tagAgain = again ? '<div class="vx-again">🔁 Try this one again</div>' : '';
   const id = VG.R.id;
@@ -213,15 +217,16 @@ function vq(){
     };
     $('#vxShow').onclick = flip; $('#vxFlip').onclick = flip;
   } else {
-    const ctx = id === 'ctx', p = ctx ? cParts(c) : null, alts = ctx ? p.alts : fAlts(c);
-    const bank = ctx ? `<div class="vx-bank">${VL.cards.map(x => `<span>${esc(x.w)}</span>`).join('')}</div>` : '';
+    const old = id === 'old', ctx = id === 'ctx' || old, p = ctx ? cParts(c) : null, alts = ctx ? p.alts : fAlts(c);
+    const bank = ctx && !old ? `<div class="vx-bank">${VL.cards.map(x => `<span>${esc(x.w)}</span>`).join('')}</div>` : '';
     vwrap(`<section class="card vx-game">${vprog()}${tagAgain}
-      ${ctx ? `<div class="vx-sent">${esc(p.pre)}<input class="vx-in" id="vxIn" ${ia} aria-label="Answer">${esc(p.post)}</div>`
+      ${old ? `<div class="vx-mean">${esc(c.vi)}</div>` : ''}
+      ${ctx ? `<div class="vx-sent">${esc(p.pre)}<input class="vx-in" id="vxIn" ${ia} aria-label="Answer">${esc(p.post)}</div>${old ? `<div class="vx-pat">${fHint({ f: '{' + p.alts[0] + '}' })}</div>` : ''}`
         : `<div class="vx-mean">${esc(c.vi)}</div><div class="vx-en">${esc(c.en)}</div>
            <div class="vx-pat">${fHint(c)}</div><input class="vx-in wide" id="vxIn" ${ia} placeholder="Type the missing part" aria-label="Answer">`}
       <div class="vx-fb" id="vxFb"></div>
       <div class="vx-row"><button class="btn" id="vxCheck" type="button">CHECK ✔</button></div>
-      ${ctx ? `<details class="vx-bankd"><summary>📒 Word list</summary>${bank}</details>` : ''}</section>`);
+      ${bank ? `<details class="vx-bankd"><summary>📒 Word list</summary>${bank}</details>` : ''}</section>`);
     const inp = $('#vxIn'); setTimeout(() => inp.focus(), 50);
     let shown = false, firstAns = null;
     const check = () => {
@@ -247,7 +252,7 @@ function vq(){
 // kết thúc 1 vòng
 function vroundEnd(){
   const R = VG.R, js = Object.keys(VG.first).map(Number);
-  const score = js.filter(j => VG.first[j].ok).length, total = VL.cards.length;
+  const score = js.filter(j => VG.first[j].ok).length, total = VG.cards.length;
   const last = VG.i === VROUNDS.length - 1;
   if (!VG.practice){
     VS.res[R.id] = { score, total, wrong: js.filter(j => !VG.first[j].ok).map(j => ({ j, ans: VG.first[j].ans })) };
@@ -361,19 +366,19 @@ function vpayload(){
   const me = lsGet(ME_KEY) || {};
   const sections = VROUNDS.map((R, i) => ({ id: String(i + 1), title: `Round ${i + 1} · ${R.name}${R.id === 'mean' ? ' (học sinh tự đánh giá)' : ''}`,
     score: vres(R.id).score, total: vres(R.id).total }));
-  const q = { rec: c => `${c.w} → chọn nghĩa`, mean: c => `${c.w} → tự nhớ nghĩa`, pic: c => `${c.w} → chọn hình`, form: c => `${c.vi} → ${c.f.replace(/[{}]/g, '')}`, ctx: c => cPlain(c) };
-  const right = { rec: c => c.vi, mean: c => c.vi, pic: c => "hình “" + c.w + "”", form: c => fTarget(c), ctx: c => cParts(c).alts[0] };
+  const q = { rec: c => `${c.w} → chọn nghĩa`, mean: c => `${c.w} → tự nhớ nghĩa`, pic: c => `${c.w} → chọn hình`, form: c => `${c.vi} → ${c.f.replace(/[{}]/g, '')}`, ctx: c => cPlain(c), old: c => cPlain(c) };
+  const right = { rec: c => c.vi, mean: c => c.vi, pic: c => "hình “" + c.w + "”", form: c => fTarget(c), ctx: c => cParts(c).alts[0], old: c => `${cParts(c).alts[0]} – ${c.vi}` };
   const items = [];
-  VROUNDS.forEach((R, i) => vres(R.id).wrong.forEach(x => { const c = VL.cards[x.j];
+  VROUNDS.forEach((R, i) => vres(R.id).wrong.forEach(x => { const c = vcards(R)[x.j];
     items.push({ sec: String(i + 1), n: c.w, q: q[R.id](c), ans: x.ans, correct: right[R.id](c), ok: false }); }));
-  const hard = VL.cards.filter((c, j) => VROUNDS.filter(R => vres(R.id).wrong.some(x => x.j === j)).length >= 2).map(c => c.w);
+  const hard = VL.cards.filter((c, j) => VROUNDS.filter(R => R.id !== 'old' && vres(R.id).wrong.some(x => x.j === j)).length >= 2).map(c => c.w);
   return { app: 'btvn', unit: 'PET', title: `PET Vocab ${VL.code} ${VL.title} – Week ${WEEK_NO}`, name: VS.name || me.name || '', cls: VS.cls || me.cls || '',
     sid: VS.sid, redo: 0, attempt: 1, canRetry: false,
     startedAt: VS.startedAt, submittedAt: VS.r1.at, timeTakenSec: secsBetween(VS.startedAt, VS.r1.at), leaves: VS.r1.leaves,
     score: VS.r1.score, total: VS.r1.total, sections, items,
     extras: [{ label: 'Chép từ mới vào vở', text: VS.noted ? 'Học sinh đã bấm xác nhận đã chép ' + VL.cards.length + ' từ mới vào vở.' : 'Chưa xác nhận.' },
       { label: 'Từ sai từ 2 vòng trở lên (nên ôn lại)', text: hard.join(', ') || 'Không có' },
-      { label: 'Ghi chú', text: 'Mỗi vòng ' + VL.cards.length + ' từ. Bảng chỉ liệt kê các từ sai ở lần trả lời đầu (sau đó em được làm lại cuối vòng). Vòng 2 là học sinh tự đánh giá nhớ nghĩa.' }],
+      { label: 'Ghi chú', text: 'Mỗi vòng ' + VL.cards.length + ' từ' + (VL.old ? ' (vòng 1: ' + VL.old.length + ' từ của các tuần trước)' : '') + '. Bảng chỉ liệt kê các từ sai ở lần trả lời đầu (sau đó em được làm lại cuối vòng).' + (VROUNDS.some(R => R.id === 'mean') ? ' Vòng nhớ nghĩa là học sinh tự đánh giá.' : '') }],
     audios: [], wantsAudio: false, audio: null };
 }
 async function vsend(){
