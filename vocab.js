@@ -68,6 +68,7 @@ function vocabBoot(){
 
 /* ---------- vẽ trang theo bước ---------- */
 function vsteps(){
+  if (IS_TESTER) return vtSteps();
   const order = ['learn'].concat(VROUNDS.map(r => r.id), ['done']);
   const cur = VG && VG.practice ? 'done' : VS.phase, ci = order.indexOf(cur);
   const items = [['learn', '📖', 'Learn']].concat(VROUNDS.map((r, i) => [r.id, r.icon, 'Round ' + (i + 1)]), [['done', '🃏', 'Flashcards']]);
@@ -76,16 +77,42 @@ function vsteps(){
     return `<span class="vx-step ${st}"><i>${st === 'done' && id !== 'done' ? '✓' : st === 'lock' && id === 'done' ? '🔒' : ic}</i>${lb}</span>`; }).join('')}</div>`;
 }
 function vrender(){
+  if (IS_TESTER && !(VG && VG.practice)) return vtAll();
   if (VS.phase === 'learn') return vlearn();
   if (VS.phase === 'done' && !(VG && VG.practice)) return vdone();
   vintro();
+}
+/* 👁 tester (cô 30/12): 📋 All = mọi từ + mọi câu + đáp án trên 1 trang; bấm bước nào cũng vào thẳng, không khoá, không lưu, không gửi */
+let VT = 'all';
+const vtSteps = () => `<div class="vx-steps">${[['all', '📋', 'All'], ['learn', '📖', 'Learn']].concat(VROUNDS.map((r, i) => [r.id, r.icon, 'Round ' + (i + 1)]), [['done', '🃏', 'Flashcards']])
+  .map(([id, ic, lb]) => `<button type="button" class="vx-step vt ${VT === id ? 'on' : 'done'}" data-vt="${id}"><i>${ic}</i>${lb}</button>`).join('')}</div>`;
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-vt]'); if (b && VL) vtGo(b.dataset.vt); });
+function vtGo(id){
+  VT = id; VG = null;
+  if (id === 'all') return vtAll();
+  if (id === 'learn') return vlearn();
+  if (id === 'done'){ vwrap(vflashHtml()); return vflashBind(); }
+  VG = { i: VROUNDS.findIndex(r => r.id === id), practice: true }; vintro();
+}
+function vtAll(){
+  VT = 'all'; VG = null;
+  const sent = c => { const p = cParts(c); return `${esc(p.pre)}<b class="vt-a">${esc(p.alts[0])}</b>${esc(p.post)}${p.alts.length > 1 ? ` <small>(= ${p.alts.slice(1).map(esc).join(' / ')})</small>` : ''}`; };
+  const has = id => VROUNDS.some(r => r.id === id), rn = id => 'R' + (VROUNDS.findIndex(r => r.id === id) + 1);
+  vwrap(`<section class="card vx-learn"><h2 class="vx-h">📖 ${esc(VL.story.title)}</h2><div class="vx-story">${VL.story.paras.map(p => `<p>${vt(p)}</p>`).join('')}</div></section>
+    ${VL.old && has('old') ? `<section class="card vt-list"><h2 class="sech">🔁 ${rn('old')} · Earlier words <span class="cnt">${VL.old.length}</span></h2>${voldCards().map((c, i) => `<div class="vt-row"><b class="vt-n">${i + 1}</b><div><b class="vt-w">${esc(c.w)}</b> ${esc(c.vi)}<div>${sent(c)}</div></div></div>`).join('')}</section>` : ''}
+    <section class="card vt-list"><h2 class="sech">📒 Words and answers <span class="cnt">${VL.cards.length}</span></h2>
+    ${VL.cards.map((c, i) => `<div class="vt-row"><b class="vt-n">${i + 1}</b>${has('pic') && vimg(c) ? `<img src="${vimg(c)}" alt="" loading="lazy">` : ''}<div><b class="vt-w">${esc(c.w)}</b> <button class="vx-say" type="button" data-vsay="${i}" aria-label="Listen">🔊</button> <small>${esc(c.ipa)}</small>
+      <div>${esc(c.vi)} · ${esc(c.en)}</div><div class="vt-ex">“${esc(c.ex)}”</div>
+      ${has('form') ? `<div><i class="vt-r">${rn('form')}</i>${fHint(c)} → <b class="vt-a">${esc(fTarget(c))}</b>${(c.fa || []).length ? ` <small>(= ${c.fa.map(esc).join(' / ')})</small>` : ''}</div>` : ''}
+      ${has('ctx') ? `<div><i class="vt-r">${rn('ctx')}</i>${sent(c)}</div>` : ''}</div></div>`).join('')}</section>`);
+  $$('[data-vsay]').forEach(b => { b.onclick = () => { const c = VL.cards[+b.dataset.vsay]; say(c.say || c.w); }; });
 }
 const vwrap = html => { $('#app').innerHTML = vsteps() + html; window.scrollTo({ top: 0 }); };
 
 /* ---------- Bước 1: đọc truyện, bấm từ, chép vở ---------- */
 let vlearnBound = false, vupd = null;
 function vlearn(){
-  const n = VL.cards.filter(c => VS.seen[c.k]).length, all = n === VL.cards.length;
+  const n = VL.cards.filter(c => VS.seen[c.k]).length, all = IS_TESTER || n === VL.cards.length;
   const needName = !VS.name && !(typeof YA !== 'undefined' && YA && YA.me());
   vwrap(`<section class="card vx-learn">
       <div class="pl-tag">STEP 1 · READ & LEARN</div>
@@ -102,9 +129,10 @@ function vlearn(){
         <div class="field"><label for="vxCls">Class</label><input id="vxCls" placeholder="e.g. PET01"></div>` : ''}
       <label class="vx-check"><input type="checkbox" id="vxNoted"${VS.noted ? ' checked' : ''}${all ? '' : ' disabled'}> ✍️ I have copied all the new words into my notebook.</label>
       <div class="err" id="vxErr">${all ? '' : 'Check all the yellow words first (' + n + '/' + VL.cards.length + ').'}</div>
-      <button class="btn" id="vxGo" type="button"${all && VS.noted ? '' : ' disabled'}>START ROUND 1 ▶</button>
+      <button class="btn" id="vxGo" type="button"${IS_TESTER || all && VS.noted ? '' : ' disabled'}>START ROUND 1 ▶</button>
     </section>`);
   const upd = () => {
+    if (IS_TESTER) return;
     const k = VL.cards.filter(c => VS.seen[c.k]).length, ok = k === VL.cards.length;
     $('#vxSeen').textContent = k + '/' + VL.cards.length;
     $('#vxNoted').disabled = !ok; if (!ok) { $('#vxNoted').checked = false; VS.noted = false; }
@@ -122,6 +150,7 @@ function vlearn(){
   $$('.vx-chip').forEach(x => x.onclick = () => { const c = VL.cards.find(y => y.k === x.dataset.k); say(c.say || c.w); });
   $('#vxNoted').onchange = ev => { VS.noted = ev.target.checked; vsave(); upd(); };
   $('#vxGo').onclick = () => {
+    if (IS_TESTER) return vtGo(VROUNDS[0].id);
     if (needName){
       const nm = $('#vxName').value.trim(), cl = $('#vxCls').value.trim();
       if (nm.length < 2 || !cl){ $('#vxErr').textContent = 'Type your full name and class.'; return; }
@@ -145,6 +174,7 @@ function vintro(){
 
 /* ---------- Một vòng chơi ---------- */
 function vround(i, practice){
+  VT = VROUNDS[i].id;
   VG = { i, R: VROUNDS[i], practice: !!practice, cards: vcards(VROUNDS[i]), queue: shuffle(vcards(VROUNDS[i]).map((_, j) => j)), first: {}, tries: {}, lock: false };
   vq();
 }
@@ -269,7 +299,7 @@ function vroundEnd(){
       : `<button class="btn" id="vxNext" type="button">NEXT: ROUND ${VG.i + 2} · ${VROUNDS[VG.i + 1].name} ▶</button>`}</section>`);
   $('#vxNext').onclick = () => {
     if (last){ VG = null; return vrender(); }
-    if (VG.practice){ VG = { i: VG.i + 1, practice: true }; return vintro(); }
+    if (VG.practice){ VG = { i: VG.i + 1, practice: true }; VT = VROUNDS[VG.i].id; return vintro(); }
     VG = null; vintro();
   };
 }
