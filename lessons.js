@@ -1223,7 +1223,7 @@ const VOCAB_LESSONS = {
     code: 'Unit 89', title: 'Adjectives', book: 'English Vocabulary in Use Pre-intermediate',
     // 2 bộ flashcards theo 2 buổi kiểm tra trên lớp (set: 1 | 2 trên mỗi thẻ)
     sets: ['Set 1 · Test 1', 'Set 2 · Test 2'],
-    rounds: ['old', 'pic', 'form', 'ctx'], img: 'u89',
+    rounds: ['old', 'pic', 'form', 'ctx'], img: 'u89', learn: 'cards', // cô 2/1 (Duyệt hoi05): học từng từ một như tuần 4
     // Cô 30/12: mỗi bài vocab KHÔNG quá 20 từ mới → bỏ 7 từ trùng nghĩa: marvellous, terrific, dreadful, enormous, depressing, tiring, amazed
     // Bài ≤ 30' (cô 29/12): bỏ vòng tự lật thẻ, thay bằng vòng 'old' = 8 từ tuần 1, 3, 4 trong câu MỚI (wk + k = thẻ gốc; w, vi: ghi đè khi thẻ gốc gồm 2 từ)
     old: [
